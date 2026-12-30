@@ -2,7 +2,7 @@
 
 [![check](https://github.com/ibuilder/espalier/actions/workflows/check.yml/badge.svg)](https://github.com/ibuilder/espalier/actions/workflows/check.yml)
 
-A concept for a 151 m farm tower with a supermarket and marketplace at its feet, built to become something else if the farm ever fails. It comes with a full IFC model, 42 drawings, a live pro forma, a business plan and tested engineering sums, all generated from code through [Massing](https://github.com/ibuilder/massing). Free for anyone to use.
+A concept for a 151 m farm tower with a supermarket and marketplace at its feet, built to become something else if the farm ever fails. It comes with a full IFC model, 43 drawings, a live pro forma, a business plan and tested engineering sums, all generated from code through [Massing](https://github.com/ibuilder/massing). Free for anyone to use.
 
 **[See it live](https://ibuilder.github.io/espalier/)**: 3D tower with a sun control, [business plan](https://ibuilder.github.io/espalier/plan.html), [guide](https://ibuilder.github.io/espalier/guide.html), [IFC viewer](https://ibuilder.github.io/espalier/models.html), [drawings](https://ibuilder.github.io/espalier/drawings.html)
 
@@ -18,9 +18,10 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | Growing surface | 27 acres stacked on a four-acre site |
 | Food | 16.6 million lb a year, including greens for about 520,000 people |
 | Power | 74 million kWh a year, 88% from its own gas engines, 2% from solar |
+| Water | 174,000 gallons a day from the city, 44,000 to the sewer |
 | Cost | $611 million in 2026 dollars |
 | Operating profit | $45 million in a full year, before loan payments |
-| Return to owners | 3.1% a year in the base plan, 7.9% with grants and cheap loans |
+| Return to owners | 2.9% a year in the base plan, 7.6% with grants and cheap loans |
 
 ## What we found
 
@@ -37,13 +38,14 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | --- | --- |
 | [Overview](docs/guide/01-overview.md) | Size, numbers and how the design changed |
 | [Sun and glass](docs/guide/02-sun-and-glass.md) | Where the sun lands and which glass to use |
-| [Growing](docs/guide/03-growing.md) | Crops, yields, water and hydroponics |
-| [Energy](docs/guide/04-energy.md) | Cogeneration, solar, PoE and carbon |
-| [Structure and reuse](docs/guide/05-structure-and-reuse.md) | Frame, wind and the five lives of a hall |
-| [IFC model](docs/guide/06-models.md) | What is in the IFC file and how it was checked |
-| [Drawings](docs/guide/07-drawings.md) | Every sheet |
-| [From thesis to tower](docs/guide/08-thesis.md) | What changed since the 2021 thesis |
-| [Code and rebuilding](docs/guide/09-code.md) | Files and how to rebuild |
+| [Growing](docs/guide/03-growing.md) | Crops, yields and hydroponics |
+| [Water and sewer](docs/guide/04-water-and-sewer.md) | How much, from where, wells, and what goes to the sewer |
+| [Energy](docs/guide/05-energy.md) | Cogeneration, solar, PoE and carbon |
+| [Structure and reuse](docs/guide/06-structure-and-reuse.md) | Frame, wind and the five lives of a hall |
+| [IFC model](docs/guide/07-models.md) | What is in the IFC file and how it was checked |
+| [Drawings](docs/guide/08-drawings.md) | Every sheet |
+| [From thesis to tower](docs/guide/09-thesis.md) | What changed since the 2021 thesis |
+| [Code and rebuilding](docs/guide/10-code.md) | Files and how to rebuild |
 
 [Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
 
@@ -51,7 +53,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 ## Rebuild
 
-See [Code and rebuilding](docs/guide/09-code.md).
+See [Code and rebuilding](docs/guide/10-code.md).
 
 ## License
 

@@ -1,6 +1,6 @@
 # Drawings
 
-Forty-two sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.
+43 sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.
 
 | Sheet | Title |
 | --- | --- |
@@ -41,6 +41,7 @@ Forty-two sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pd
 | [M-201](../drawings/M-201.pdf) | Heat and cooling flow |
 | [M-301](../drawings/M-301.pdf) | Energy choices compared |
 | [P-101](../drawings/P-101.pdf) | Growing hall, water and drains |
+| [P-201](../drawings/P-201.pdf) | Water and sewer, whole building |
 | [FP-101](../drawings/FP-101.pdf) | Growing hall, sprinklers |
 | [E-001](../drawings/E-001.pdf) | Power one-line diagram |
 | [E-101](../drawings/E-101.pdf) | Growing hall, power and data |

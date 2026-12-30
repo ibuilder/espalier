@@ -12,6 +12,9 @@ def test_light_use():                                                      # gra
     c = f.CROPS["greens"]; g = c["y"]*1000/(c["ppfd"]*c["h"]*3600*365/1e6); assert 8 < g < 25
 def test_energy_balance(): e = f.energy(); assert abs(e["pv"]+e["chp"]+e["grid"]-e["total"]) < 1e-6 and e["chp"]*1e6/8760/9000 < .9 and e["absorption"] < e["heat"]
 def test_water(): w = f.water(); assert w["condensate"] < w["transpired"] and w["makeup"] < w["transpired"]
+def test_water_balance():
+    w = f.water(); into = w["city"]+w["rain_used"]; out = w["evap"]+w["sewer"]+.05*w["domestic"]+w["makeup"]; assert abs(into-out)/into < .001        # makeup leaves in the crop and as vapor the coils miss
+    e = f.energy(); assert w["reject"] > e["cooling"] and 1.0 < w["evap"]/w["reject"] < 1.5; assert w["tower"] > w["farm"]; assert f.water(own=False)["tower"] < w["tower"]
 def test_structure(): a = st.outrigger(); assert a["ratio2"] > 400 and st.slab()["ok"] and st.rack_load()[1] < 12 and st.reuse_load(2) < 12
 def test_workbook():
     m = F["money"]; assert abs(m["yoc"]-m["noi"]/m["t26"]) < 1e-9 and m["noi"] > 0 and m["wyoc"] > m["yoc"]

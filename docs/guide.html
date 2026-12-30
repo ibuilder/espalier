@@ -15,7 +15,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html" aria-current="page">Guide</a><a href="models.html">IFC model</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
-<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#ifc-model">IFC model</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
+<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#water-and-sewer">Water and sewer</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#ifc-model">IFC model</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
 <p>The name comes from espalier, the old craft of training fruit trees flat against a wall. This tower does the same to a farm.</p>
 <div class="wide"><table>
 <thead>
@@ -55,7 +55,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <ol>
 <li><strong>First try: ordinary 5 m floors.</strong> Seven tiers a floor, with tomato floors behind glass near the top. It cost $612 million and earned 3.4% on cost.</li>
 <li><strong>Sun study.</strong> Glass walls give a tall hall about a third of the light tomatoes need. The vines moved to the podium roof, where they get nearly all of it in summer.</li>
-<li><strong>Tall halls.</strong> Ten-metre rooms with 17 tiers and cranes need half the slabs and far fewer aisles. Growing surface rose by 44% for about the same money. Profit over cost more than doubled, to 7.4%.</li>
+<li><strong>Tall halls.</strong> Ten-metre rooms with 17 tiers and cranes need half the slabs and far fewer aisles. Growing surface rose by 44% for about the same money. Profit over cost more than doubled, to 7.3%.</li>
 <li><strong>A way out.</strong> Those tall halls also turned out to be the reusable part. One becomes two lab floors or three floors of homes.</li>
 </ol></section><section class="part" id="sun-and-glass"><h2>Sun and glass</h2>
 <p>All sums are for latitude 40.7 north, with typical monthly sunshine for the New York area. Swap in a weather file before real design.</p>
@@ -220,7 +220,131 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </ul>
 <h3>Watering</h3>
 <p>Trays flood for a few minutes, then drain. If a pump fails, roots stay damp for hours. Thin-film and mist systems grow a little faster but kill the crop quickly when they stop. Tomatoes and berries get drip lines.</p>
-<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="energy"><h2>Energy</h2>
+<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="water-and-sewer"><h2>Water and sewer</h2>
+<p>The building buys about <strong>174,000 gallons of city water a day</strong>, 64 million a year. About 80% of what it uses goes to the cooling towers, not the plants.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Use</th>
+<th style="text-align: right;">Gallons a day</th>
+<th style="text-align: right;">Million gallons a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cooling towers</td>
+<td style="text-align: right;">142,300</td>
+<td style="text-align: right;">51.9</td>
+</tr>
+<tr>
+<td>Farm, new water</td>
+<td style="text-align: right;">28,100</td>
+<td style="text-align: right;">10.3</td>
+</tr>
+<tr>
+<td>Market, kitchens, staff, visitors</td>
+<td style="text-align: right;">8,100</td>
+<td style="text-align: right;">3.0</td>
+</tr>
+<tr>
+<td><strong>Total used</strong></td>
+<td style="text-align: right;"><strong>178,600</strong></td>
+<td style="text-align: right;"><strong>65.2</strong></td>
+</tr>
+<tr>
+<td>Less rain caught and used</td>
+<td style="text-align: right;">4,200</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr>
+<td><strong>Bought from the city</strong></td>
+<td style="text-align: right;"><strong>174,300</strong></td>
+<td style="text-align: right;"><strong>63.6</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The waste stream from water cleaning, 9,400 gallons a day, feeds the cooling towers. It is counted once.</p>
+<h3>Water inside the farm</h3>
+<p>The plants breathe out 138,100 gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. That is why the farm needs only 28,100 gallons of new water a day.</p>
+<p>The same crops in a field would take about 539 million gallons a year. Even with the cooling towers, this building uses about 88% less.</p>
+<h3>Why the cooling towers drink so much</h3>
+<p>Every kilowatt-hour of lamp power ends up as heat. The towers get rid of 125 million kWh of heat a year by <a href="https://www.energy.gov/node/849241">evaporating water</a>. Evaporation takes 41.6 million gallons. Another 10.4 million is drained off so minerals do not build up.</p>
+<p>Running chillers on engine heat saves power but costs water. With electric chillers alone, the towers would need about 36% less.</p>
+<p><strong>The best way to cut this</strong> is hybrid coolers that run dry in cool months. They could roughly halve tower water, for more roof space, more cost and a little more power. They are not in the design or the budget yet.</p>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>City main.</strong> The <a href="https://ecode360.com/15509137">Town of Hempstead's Department of Water</a> serves East Meadow. Its water comes from wells in <a href="https://static1.squarespace.com/static/5b72eb5b8ab7222baffc8dbb/t/5d52bd9788d42a0001983acd/1565703580238/What+Does+Your+Water+Cost_+2019+CCE+8_9final+%28002%29.pdf">Long Island's aquifer</a>. An 8-inch main enters from the street.</li>
+<li><strong>Rain.</strong> The roofs and parking canopies catch about 2.2 million gallons a year. A 700 m³ tank in the lower basement holds it.</li>
+<li><strong>Condensate.</strong> 45.4 million gallons a year off the cooling coils, in its own tank.</li>
+</ul>
+<h3>Is there a well?</h3>
+<p><strong>No. The design has no well.</strong> Three ways to add one:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Well</th>
+<th>What it would do</th>
+<th>What it takes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small, 45 gallons a minute or less</td>
+<td>Up to 64,800 gallons a day, about 46% of cooling-tower water</td>
+<td>Below the size that needs a state Long Island well permit. Driller reports and local approval still apply</td>
+</tr>
+<tr>
+<td>Large supply well</td>
+<td>All tower water, 99 gallons a minute on average and roughly twice that on hot days</td>
+<td>A state permit, pumping tests and a case for taking aquifer water</td>
+</tr>
+<tr>
+<td>Open-loop cooling wells</td>
+<td>Send heat into the aquifer and return the same water. Nearly no water used up</td>
+<td>About 5.4 thousand gallons a minute at a 10 °C rise. Many wells, a state permit, and likely too much for four acres</td>
+</tr>
+</tbody>
+</table></div>
+<p>The state regulates Long Island wells <a href="https://dec.ny.gov/environmental-protection/water/water-quantity">over 45 gallons a minute</a> on one property. The rule <a href="https://dec.ny.gov/environmental-protection/water/water-quantity/water-well-contractor-program">covers open-loop cooling wells</a> too. The first one is worth asking about. Water for crops would still be cleaned and tested.</p>
+<h3>Sewer</h3>
+<p>About <strong>44,000 gallons a day</strong> leaves for the public sewer through an 8-inch line. The rest evaporates or leaves in the food.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align: right;">Gallons a day</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cooling-tower drain</td>
+<td style="text-align: right;">28,500</td>
+<td>Minerals, treatment chemicals</td>
+</tr>
+<tr>
+<td>Restrooms, kitchens, cleaning</td>
+<td style="text-align: right;">7,700</td>
+<td>Ordinary sewage; kitchens drain through grease traps</td>
+</tr>
+<tr>
+<td>Spent nutrient water</td>
+<td style="text-align: right;">7,900</td>
+<td>Nitrogen, phosphorus, potassium salts</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Where it goes.</strong> Nassau County's system, most likely the Cedar Creek plant in Wantagh. Confirm this first. The county's two big plants each treat <a href="https://www.nassaucountyny.gov/1882/Wastewater-Management-Program">about 58 million gallons a day</a> and are allowed 70 and 72, so space at the plant is not the problem. The local pipe might be.</li>
+<li><strong>Permit.</strong> Tower drain and nutrient water are not household sewage. Expect a county <a href="https://www.nassaucountyny.gov/1874/Permits-Fees">industrial waste discharge permit</a>, a meter and a sampling point.</li>
+<li><strong>Never to the ground.</strong> Nitrogen is already a problem in the aquifer people drink from. No septic system, no drain field.</li>
+<li><strong>Better:</strong> strip and reuse the nutrients first. Priced later.</li>
+</ul>
+<h3>Storm water</h3>
+<p>Roofs drain to the rain tank. The tank overflow, paving and plaza drain to rain gardens, then an 18-inch storm line. No storm water goes to the sanitary sewer.</p>
+<h3>What it costs</h3>
+<p>About $0.54 million a year for water and sewer together, at $6 and $10 per 1,000 gallons. Both prices are estimates.</p>
+<p>These are yearly averages from published rules of thumb, not a plumbing design. A summer day could need half again as much.</p></section><section class="part" id="energy"><h2>Energy</h2>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -259,12 +383,48 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </tr>
 </tbody>
 </table></div>
+<p>The highest load is about 10 megawatts. The yearly total is about what 7,000 average American homes use.</p>
+<h3>Where the power comes from</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align: right;">Million kWh a year</th>
+<th style="text-align: right;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three gas engines on the ground floor</td>
+<td style="text-align: right;">65.5</td>
+<td style="text-align: right;">88%</td>
+</tr>
+<tr>
+<td>PSEG Long Island grid</td>
+<td style="text-align: right;">7.3</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td>Solar panels</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">2%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Gas.</strong> The engines burn about 553 billion Btu a year, roughly 534 million cubic feet, from a 6-inch high-pressure National Grid line.</li>
+<li><strong>Grid.</strong> Two separate 13.2 kV feeds. They cover peaks and engine repairs.</li>
+<li><strong>Inside.</strong> Power leaves the main switchgear at 13.2 kV. Transformers on two mechanical floors drop it to 480 volts for the lamps.</li>
+<li><strong>If one engine stops,</strong> the grid covers the gap, or a third of the halls go dark.</li>
+<li><strong>If both feeds fail,</strong> the engines carry the farm and drop load in steps.</li>
+<li><strong>If everything fails,</strong> a 1.5 megawatt safety generator runs the fire pump, smoke fans, exit lights, two lifts and water pumps. Crops last about a day in the dark.</li>
+</ul>
 <h3>Own power plant</h3>
 <p>Three 3 MW gas engines run day and night. Performance comes from a <a href="https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf">US Department of Energy fact sheet</a>: 40.4% of the fuel becomes power and most of the rest becomes hot water. Absorption chillers turn that heat into 58% of the building's cooling.</p>
 <ul>
-<li>Own plant, a year: $10.0 million</li>
-<li>All from the grid, a year: $14.7 million</li>
-<li>Payback on the engines: about 6 years</li>
+<li>Own plant, a year, with water and sewer: $10.6 million</li>
+<li>All from the grid, a year, with water and sewer: $15.1 million</li>
+<li>Payback on the engines: about 7 years</li>
 </ul>
 <p>If gas doubles, profit drops to $39 million.</p>
 <h3>Other sources</h3>
@@ -347,7 +507,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <li>Growing surface in the model matches the sums within 1%.</li>
 </ul>
 <p>The collision check covers what is modeled. Small pipes, wiring, hangers and controls are not.</p></section><section class="part" id="drawings"><h2>Drawings</h2>
-<p>Forty-two sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
+<p>43 sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -503,6 +663,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tr>
 <td><a href="drawings/P-101.pdf">P-101</a></td>
 <td>Growing hall, water and drains</td>
+</tr>
+<tr>
+<td><a href="drawings/P-201.pdf">P-201</a></td>
+<td>Water and sewer, whole building</td>
 </tr>
 <tr>
 <td><a href="drawings/FP-101.pdf">FP-101</a></td>

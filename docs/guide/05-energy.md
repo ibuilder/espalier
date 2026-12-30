@@ -10,13 +10,30 @@
 | Cold rooms | 0.8 |
 | **Total** | **74.2** |
 
+The highest load is about 10 megawatts. The yearly total is about what 7,000 average American homes use.
+
+## Where the power comes from
+
+| Source | Million kWh a year | Share |
+| --- | ---: | ---: |
+| Three gas engines on the ground floor | 65.5 | 88% |
+| PSEG Long Island grid | 7.3 | 10% |
+| Solar panels | 1.4 | 2% |
+
+- **Gas.** The engines burn about 553 billion Btu a year, roughly 534 million cubic feet, from a 6-inch high-pressure National Grid line.
+- **Grid.** Two separate 13.2 kV feeds. They cover peaks and engine repairs.
+- **Inside.** Power leaves the main switchgear at 13.2 kV. Transformers on two mechanical floors drop it to 480 volts for the lamps.
+- **If one engine stops,** the grid covers the gap, or a third of the halls go dark.
+- **If both feeds fail,** the engines carry the farm and drop load in steps.
+- **If everything fails,** a 1.5 megawatt safety generator runs the fire pump, smoke fans, exit lights, two lifts and water pumps. Crops last about a day in the dark.
+
 ## Own power plant
 
 Three 3 MW gas engines run day and night. Performance comes from a [US Department of Energy fact sheet](https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf): 40.4% of the fuel becomes power and most of the rest becomes hot water. Absorption chillers turn that heat into 58% of the building's cooling.
 
-- Own plant, a year: $10.0 million
-- All from the grid, a year: $14.7 million
-- Payback on the engines: about 6 years
+- Own plant, a year, with water and sewer: $10.6 million
+- All from the grid, a year, with water and sewer: $15.1 million
+- Payback on the engines: about 7 years
 
 If gas doubles, profit drops to $39 million.
 

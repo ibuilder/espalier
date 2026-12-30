@@ -43,11 +43,21 @@ def pv(prog=TOWER):
     aw = 25*42*1.45; roof = 700.; pod = 420.; car = 2600.; kwp = lambda a: a*.215; pr = .84                 # awnings on the south face, tower roof, podium edge, parking canopies
     g = (kwp(aw)*sun.year(35, 0)*.90 + kwp(roof+pod)*sun.year(10, 0) + kwp(car)*sun.year(7, 0))*pr/1e6; return dict(awning=aw, roof=roof, podium=pod, car=car, kwp=kwp(aw+roof+pod+car), gwh=g)
 # ---- water
-def water(prog=TOWER):
+GAL = 3.785
+def water(prog=TOWER, own=True):
+    """Whole-building water balance, million litres a year. own=False is the all-grid case, with electric chillers only."""
     kg = harvest(prog); veg = sum(kg.values()); need = kg["greens"]*3.0+kg["herbs"]*5+kg["berries"]*12+kg["mushrooms"]*2+(kg["tomato"]+kg["pepcuc"])*15; tr = (kg["greens"]*22+kg["herbs"]*40+kg["berries"]*60+(kg["tomato"]+kg["pepcuc"])*22)
-    rain = (GFA_POD + 2600)*1.10*.85*1000                                   # litres: 1.10 m of rain a year, 85% caught
+    rain = (GFA_POD + 2600)*1.10*.85*1000; rain_used = rain*.70             # litres: 1.10 m of rain a year, 85% caught, 70% of that used before the tank overflows
     dom = (areas(prog)["podium"]*1.6 + 230*45)*365
-    return dict(makeup=need/1e6, transpired=tr/1e6, condensate=tr*.90/1e6, rain=rain/1e6, domestic=dom/1e6, city=max(0, need-rain*.7)/1e6+dom/1e6, field=kg["greens"]*250/1e6+(veg-kg["greens"])*180/1e6)   # million litres
+    e = energy(prog); ab = e["absorption"] if own else 0; el = (e["cooling"]-ab)/COP_E
+    reject = e["cooling"] + el + ab/COP_A                                    # GWh a year sent to the cooling towers: room heat, chiller power, and the engine heat that drives the absorption machines
+    evap = reject*1e6*3.6/2.43*.85                                           # litres: 2.43 MJ evaporates a litre; 15% of the heat leaves dry in cold weather, an estimate
+    blow = evap/(5-1); tower = evap + blow                                   # five cycles of concentration
+    bleed = .05*(tr+need); farm = need + bleed                               # a twentieth of the nutrient water is dumped so salts do not build up, an estimate
+    ro = farm/.75; brine = ro - farm                                         # reverse osmosis passes three quarters; the rest feeds the cooling towers
+    city = ro - rain_used + max(0, tower - brine) + dom; sewer = dom*.95 + blow + bleed
+    R = dict(makeup=need, transpired=tr, condensate=tr*.90, rain=rain, rain_used=rain_used, domestic=dom, bleed=bleed, farm=farm, brine=brine, evap=evap, blowdown=blow, tower=tower, city=city, sewer=sewer, field=kg["greens"]*250+(veg-kg["greens"])*180); R = {k: v/1e6 for k, v in R.items()}
+    R["reject"] = reject; R["gpd"] = city/365/GAL; R["sewer_gpd"] = sewer/365/GAL; R["tower_gpm"] = tower/365/1440/GAL; R["mgal"] = city/GAL/1e6; R["sewer_mgal"] = sewer/GAL/1e6; return R
 # ---- the town
 TOWN_POP = 11000
 BASKET = {  # lb a person a year: (amount, crop, note)
