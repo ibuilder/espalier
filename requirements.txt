@@ -14,4 +14,4 @@ pytest==9.1.1
 playwright==1.63.0
 openpyxl==3.1.5
 Markdown==3.11
-Pillow==13.0.0.post1
+Pillow==13.0.0
