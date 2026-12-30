@@ -1,0 +1,33 @@
+# Code and rebuilding
+
+| Path | What it holds |
+| --- | --- |
+| `espalier/program.py` | Site, floors, rooms, rack layout. Change this first |
+| `espalier/sun.py` | Sun on every face, by month |
+| `espalier/farm.py` | Crops, energy, water, glass, the town |
+| `espalier/structure.py` | Wind, columns, slab, foundation |
+| `espalier/model.py`, `geo.py` | The IFC model |
+| `proforma.py` | The workbook, and every what-if run |
+| `draw.py` | The drawing set |
+| `tools/` | Web model, pictures, text and site |
+| `tests/` | Checks on the sums and the model |
+
+```sh
+git clone https://github.com/ibuilder/espalier && cd espalier
+git clone --depth 1 https://github.com/ibuilder/massing
+pip install -r requirements.txt
+export PYTHONPATH=massing/services/data/src:.
+python proforma.py            # workbook and docs/figures.json; needs LibreOffice
+python build.py               # IFC, a few seconds
+python tests/clash.py         # collisions
+python tools/export.py        # 3D page
+python draw.py                # drawings, about three minutes
+python tools/text.py && python tools/site.py
+python -m pytest tests
+```
+
+## Try your own town
+
+- Change `SITE` in `program.py` and the sunshine list in `sun.py`.
+- Change gas, power and wage prices on the Inputs sheet.
+- Drop halls from the `TOWER` list to make it shorter.

@@ -1,0 +1,55 @@
+<style>
+#head{padding:26px var(--g) 18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 40px;align-items:end}#head p{margin:0;color:var(--soft)}@media(max-width:760px){#head{grid-template-columns:1fr}}
+#stage{position:relative;height:min(76vh,820px);min-height:440px;background:#cfe4ec}#stage canvas{display:block;touch-action:pan-y}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#16261c;padding:16px;font-weight:700}
+#card{position:absolute;left:12px;bottom:12px;max-width:min(340px,calc(100% - 24px));background:#fff;color:#16261c;padding:12px 16px;border-radius:4px;font-size:15px;line-height:1.4}#card b{display:block;font:700 19px/1.2 var(--h)}#card span{display:block}#card small{display:block;font-size:13px;margin-top:4px;color:#50665a}
+#ctl{padding:16px var(--g) 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px 36px;align-items:end;background:var(--panel);border-bottom:1px solid var(--line)}.row{display:flex;flex-wrap:wrap;gap:8px}.row[hidden]{display:none}#ctl label{font-weight:700}#ctl select{width:100%}
+#key{grid-column:1/-1;align-items:center;gap:6px 18px;font-size:14px;font-weight:700}#key span::before{content:"";display:inline-block;width:22px;height:5px;background:var(--c);margin-right:7px;vertical-align:middle}#sunsay{grid-column:1/-1;margin:0;color:var(--soft);max-width:none}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:30px 48px;margin-top:22px}.two{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}.find h3{margin-bottom:6px}.find p{margin:0}
+.night{background:#1d1330;color:#f3ecf7}.night p,.night figcaption{color:#cdbfd9}.night a{color:#f29bd0}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:28px 48px;align-items:center}.split img{width:100%;height:auto;display:block}
+.hall{display:flex;height:74px;margin:22px 0 6px;border:1.5px solid var(--ink)}.hall i{border-right:1.5px solid var(--bg)}.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 20px;padding:0;list-style:none}.lg li::before{content:"";display:inline-block;width:14px;height:14px;background:var(--c);margin-right:7px;vertical-align:-2px}
+.bars{display:grid;gap:12px;margin:22px 0 14px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px}.bars i{grid-column:1/-1;height:14px;background:var(--leaf);width:var(--w)}.bars .base i{background:var(--glow)}.bars .low i{background:var(--brick)}.bars b{font-variant-numeric:tabular-nums}
+#shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}#shots figure{flex:0 0 min(820px,88vw);scroll-snap-align:start;margin:0}#shots img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}#shots figcaption{padding-top:8px;font-weight:700}
+.get{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}.get li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0;align-items:center}.get a{font-weight:700;font-size:18px}.get span{grid-column:1;color:var(--soft)}.get b{grid-column:2;grid-row:1/3}.get b a{font-size:16px}
+</style>
+<header id="head"><h1>A farm tower that grows salad greens for {people} people</h1><p>Espalier is an open concept for a 151 m vertical farm over a supermarket and marketplace on Long Island. Drag to turn it. Tap any part.</p></header>
+<div id="stage"><div id="load"><p id="msg">Loading the tower</p></div><div id="card" hidden><b></b><span></span><small></small></div></div>
+<div id="ctl">
+<div class="row" id="modes" role="group" aria-label="View"><button data-m="whole" aria-pressed="true">Whole</button><button data-m="open" aria-pressed="false">Walls off</button><button data-m="svc" aria-pressed="false">Pipes and power</button><button id="night" aria-pressed="false">Night</button></div>
+<label>Go to a floor<select id="go"></select></label>
+<div><div class="row" id="months" role="group" aria-label="Month"><button data-v="0" aria-pressed="false">December</button><button data-v="1" aria-pressed="false">March</button><button data-v="2" aria-pressed="true">June</button></div></div>
+<label>Time of day, <span id="hourv">10:30</span><input type="range" id="hour" min="5" max="20" step=".5" value="10.5"></label>
+<p id="sunsay" role="status"></p>
+<div class="row" id="key" hidden><span style="--c:#2a7fc4">Chilled water</span><span style="--c:#2fae8a">Nutrient water</span><span style="--c:#8a6a3a">Drains</span><span style="--c:#d8262c">Sprinklers</span><span style="--c:#e8b100">Lamp power</span><span style="--c:#8a4fd0">Data and PoE</span><span style="--c:#7cc3dc">Fresh air</span></div>
+</div>
+<section class="band"><h2>It makes a profit. It is still a hard investment.</h2>
+<p>In a full year the tower would earn about {noi} in operating profit on {sales} of sales. But it costs {t26} to build, so owners would see only {irr} a year. Nobody should build it on those terms.</p>
+<div class="find">
+<div><h3>What would make it work</h3><p>Grants for 15% of the cost and a 5.25% loan lift owners to {girr} a year. Add better yields and cheaper racks and it reaches {best}.</p></div>
+<div><h3>What would sink it</h3><p>If greens sell for 15% less, owners lose money. So the first step is a rented test hall and signed buyers, not a tower.</p></div>
+<div><h3>What a warehouse does better</h3><p>The same racks in a tall warehouse would cost {wtot}. The tower only wins where there is no land, or where the market, jobs and teaching are the point.</p></div></div>
+<h3 style="margin-top:40px">Yearly profit as a share of cost</h3><div class="bars">{bars}</div>
+<p><a href="espalier-pro-forma.xlsx" download>Change the numbers yourself in the workbook</a></p></section>
+<section class="band alt"><h2>An average American town needs a third of one hall</h2>
+<p>That is 11,000 people and their salad greens, herbs, berries and mushrooms. Tomatoes, peppers and cucumbers need sun, so they take {gh} m² of greenhouse as well.</p>
+<div class="hall" role="img" aria-label="One growing hall, with the share an average town would use">{hall}</div><ul class="lg">{halllg}</ul>
+<div class="find"><div><h3>A town should build low</h3><p>One plain building would do it for about {town}, or {townp} a person, once. No skyscraper needed.</p></div>
+<div><h3>Lamps cannot grow dinner</h3><p>A full diet under lamps would take about {kwh} kWh a person every day, several times what a person's home uses. Grain, beans and potatoes belong in fields.</p></div>
+<div><h3>Hunger is about money</h3><p><a href="https://www.cbpp.org/blog/food-insecurity-remained-high-in-2024-administration-ends-data-collection-before-snap-cuts">47.9 million Americans</a> lived in homes short of food in 2024. So a tenth of the greens, {food} lb a year, goes to food banks at cost, through a depot on the ground floor.</p></div></div></section>
+<section class="band night"><div class="split"><figure style="margin:0"><img src="img/hall.jpg" width="1300" height="900" loading="lazy" alt="A growing hall with the walls off: racks seventeen tiers high under pink light, with chillers and nutrient tanks on the floor below"></figure>
+<div><h2>Nine sealed halls, seventeen tiers high</h2><p>Cranes move the trays, so people seldom go in. Roots sit in shallow water that floods, drains and gets used again. The air coolers catch about 90% of what the leaves breathe out.</p><p>If the farm fails, a hall can become two floors of labs or classrooms, or three floors of homes. The brackets and doorways for those floors are built in on day one.</p><p><a href="guide.html#structure-and-reuse">How the reuse works</a></p></div></div></section>
+<section class="band"><h2>Sun, glass and power</h2><div class="find two">
+<div><h3>Glass goes on the roof, not the walls</h3><p>Sun through a window reaches only the first half metre of a rack. So the halls are solid, and the tomatoes grow in a greenhouse on the market roof, under double low-iron glass that scatters the light. <a href="guide.html#sun-and-glass">Sun study</a></p></div>
+<div><h3>It runs its own power plant</h3><p>Three gas engines make {chp}% of the power. Their waste heat drives {abs}% of the cooling. That saves {save} a year over the grid. Solar covers only {pv}%. <a href="guide.html#energy">Energy choices</a></p></div>
+<div><h3>Data cable runs the building, not the lamps</h3><p>Power over Ethernet suits room lights, cameras, sensors and locks. Grow lamps stay on 480-volt power, which wastes about half as much.</p></div>
+<div><h3>Carbon is the weak point</h3><p>The engines give off about {co2} metric tons of CO2 a year. Field lettuce trucked across the country does better until the power is clean.</p></div></div></section>
+<section class="band alt"><h2>From the drawing set</h2><div id="shots" tabindex="0" aria-label="Drawing sheets">{shots}</div><p style="margin-top:16px"><a href="drawings.html">See all {sheets} sheets</a></p></section>
+<section class="band"><h2>Take all of it, free</h2><p>MIT license. Use it, change it, build on it.</p><ul class="get">
+<li><a href="plan.html">Business plan</a><span>Need, market, rivals, money, steps and risks</span></li>
+<li><a href="guide.html">Guide</a><span>Sun, crops, energy, structure, and what changed since the 2021 thesis</span></li>
+<li><a href="espalier-pro-forma.xlsx" download>Pro forma</a><span>Working Excel file, 12 sheets</span><b>{mbx}</b></li>
+<li><a href="drawings.html">Drawings</a><span>{sheets} sheets at 11 x 17</span><b><a href="drawings/espalier-plan-set.pdf" download>{mbp} PDF</a></b></li>
+<li><a href="models.html">IFC model</a><span>{parts} parts, for Revit, Archicad or Solibri</span><b><a href="ifc/espalier-tower.ifc" download>{mbi} IFC</a></b></li>
+<li><a href="https://github.com/ibuilder/espalier">Source code</a><span>Python that builds every part, sheet and number, through <a href="https://github.com/ibuilder/massing" style="font-size:inherit">Massing</a></span></li></ul></section>
+<section class="band alt"><h2>What this is not</h2><p>This is a concept, not a design to build from. No engineer, architect, code official, grower or lender has reviewed it. The four-acre parcel is made up. Many prices are estimates, and they are marked in the workbook. It is not investment advice.</p><p>It began as Matthew Emma's 2021 Georgetown thesis. <a href="guide.html#from-thesis-to-tower">See what changed</a></p></section>
+<script src="vendor/three-147.min.js"></script><script src="vendor/OrbitControls-147.js"></script><script src="viewer.js"></script>

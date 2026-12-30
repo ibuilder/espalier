@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espalier guide</title>
+<meta name="description" content="Sun, crops, energy, structure, model and drawings of the Espalier farm tower."><meta property="og:title" content="Espalier guide"><meta property="og:description" content="Sun, crops, energy, structure, model and drawings of the Espalier farm tower."><meta property="og:image" content="https://ibuilder.github.io/espalier/cover.jpg"><meta property="og:url" content="https://ibuilder.github.io/espalier/guide.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Public+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--g:max(16px,calc((100vw - 1200px)/2));--h:"Bricolage Grotesque","Public Sans",sans-serif;--bg:light-dark(#f5f9f4,#101a14);--ink:light-dark(#16261c,#eaf3ea);--soft:light-dark(#50665a,#a9bdae);--line:light-dark(#cddccf,#31463a);--leaf:light-dark(#3c8a45,#6cbf72);--glow:light-dark(#c2328a,#ec6fb8);--brick:light-dark(#a94f2e,#de8a66);--link:light-dark(#1d6b36,#8fd79a);--panel:light-dark(#ffffff,#18261d);--alt:light-dark(#e6f0e4,#16241b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:21px}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--link)}.band{padding:clamp(36px,5.5vw,72px) var(--g)}.alt{background:var(--alt)}
+button,select,input{font:700 16px "Public Sans",system-ui,sans-serif}button,select{min-height:44px;padding:0 15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:#1f4a2c;border-color:#1f4a2c;color:#fff}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--leaf);display:block}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a2c}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:700;color:#fff}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html" aria-current="page">Guide</a><a href="models.html">IFC model</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
+<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#ifc-model">IFC model</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
+<p>The name comes from espalier, the old craft of training fruit trees flat against a wall. This tower does the same to a farm.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Height</td>
+<td>151 m, as tall as 30 storeys</td>
+</tr>
+<tr>
+<td>Floor area</td>
+<td>504,526 sq ft, plus the roof greenhouse</td>
+</tr>
+<tr>
+<td>Growing surface</td>
+<td>110,835 m², 27 acres, on a four-acre site</td>
+</tr>
+<tr>
+<td>Food sold</td>
+<td>16.6 million lb a year</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>74 million kWh a year</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>$611 million in 2026 dollars</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How the design got here</h3>
+<ol>
+<li><strong>First try: ordinary 5 m floors.</strong> Seven tiers a floor, with tomato floors behind glass near the top. It cost $612 million and earned 3.4% on cost.</li>
+<li><strong>Sun study.</strong> Glass walls give a tall hall about a third of the light tomatoes need. The vines moved to the podium roof, where they get nearly all of it in summer.</li>
+<li><strong>Tall halls.</strong> Ten-metre rooms with 17 tiers and cranes need half the slabs and far fewer aisles. Growing surface rose by 44% for about the same money. Profit over cost more than doubled, to 7.4%.</li>
+<li><strong>A way out.</strong> Those tall halls also turned out to be the reusable part. One becomes two lab floors or three floors of homes.</li>
+</ol></section><section class="part" id="sun-and-glass"><h2>Sun and glass</h2>
+<p>All sums are for latitude 40.7 north, with typical monthly sunshine for the New York area. Swap in a weather file before real design.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Face</th>
+<th style="text-align: right;">Sun a year, kWh a m²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South</td>
+<td style="text-align: right;">1,084</td>
+</tr>
+<tr>
+<td>East</td>
+<td style="text-align: right;">870</td>
+</tr>
+<tr>
+<td>West</td>
+<td style="text-align: right;">869</td>
+</tr>
+<tr>
+<td>North</td>
+<td style="text-align: right;">481</td>
+</tr>
+<tr>
+<td>Flat roof</td>
+<td style="text-align: right;">1,450</td>
+</tr>
+<tr>
+<td>PV awning, 35 degrees</td>
+<td style="text-align: right;">1,620</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>South wall.</strong> Strongest in winter, when the sun is low. At noon in June only 30% of the sun's strength lands on it.</li>
+<li><strong>East and west.</strong> Low, hot morning and evening sun. The concrete cores stand here, so it does no harm.</li>
+<li><strong>Roof.</strong> The best place for plants that need sun. The podium roof lies south of the tower, clear of its shadow.</li>
+</ul>
+<h3>Which glass</h3>
+<p>The value below is the lamp power a square metre saves in a year, less heat lost and heat to be removed, before the cost of the glass.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Skin</th>
+<th style="text-align: right;">On the greenhouse roof</th>
+<th style="text-align: right;">On a hall wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single low-iron, anti-reflective</td>
+<td style="text-align: right;">$75</td>
+<td style="text-align: right;">-$13</td>
+</tr>
+<tr>
+<td>Double low-iron, diffuse, anti-reflective</td>
+<td style="text-align: right;">$83</td>
+<td style="text-align: right;">-$11</td>
+</tr>
+<tr>
+<td>Double low-iron, diffuse, soft low-e</td>
+<td style="text-align: right;">$82</td>
+<td style="text-align: right;">-$7</td>
+</tr>
+<tr>
+<td>Triple low-iron, two low-e</td>
+<td style="text-align: right;">$73</td>
+<td style="text-align: right;">-$6</td>
+</tr>
+<tr>
+<td>Office low-e, neutral</td>
+<td style="text-align: right;">$68</td>
+<td style="text-align: right;">-$4</td>
+</tr>
+<tr>
+<td>ETFE cushion, three layer</td>
+<td style="text-align: right;">$82</td>
+<td style="text-align: right;">-$10</td>
+</tr>
+<tr>
+<td>See-through solar glass, 40% open</td>
+<td style="text-align: right;">$37</td>
+<td style="text-align: right;">-$4</td>
+</tr>
+<tr>
+<td>Insulated opaque panel</td>
+<td style="text-align: right;">-$1</td>
+<td style="text-align: right;">$0</td>
+</tr>
+<tr>
+<td>Insulated panel with solar awning</td>
+<td style="text-align: right;">-$1</td>
+<td style="text-align: right;">$10</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Greenhouse roof:</strong> double low-iron glass with a diffuse, anti-reflective surface and a laminated inner pane. Dutch tests found such glass can pass <a href="https://core.ac.uk/works/17488033">83 to 85% of scattered light</a>, as much as old single glass, with about half the heat loss. Diffuse glass also <a href="https://edepot.wur.nl/692982">raises yield</a>.</li>
+<li><strong>Growing halls:</strong> no windows, apart from a narrow slot so people can see in. Sun reaches only the first half metre of rack, and brings heat.</li>
+<li><strong>South side of the halls:</strong> solar awnings at 35 degrees.</li>
+<li><strong>Market, lab, restaurant:</strong> ordinary low-e office glass.</li>
+</ul></section><section class="part" id="growing"><h2>Growing</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Crop</th>
+<th style="text-align: right;">Yield, kg a m² a year</th>
+<th style="text-align: right;">Tiers</th>
+<th>Why this number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leafy greens</td>
+<td style="text-align: right;">82.5</td>
+<td style="text-align: right;">17</td>
+<td>Midpoint of the published vertical-farm average, 60 to 105 kg</td>
+</tr>
+<tr>
+<td>Herbs</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">17</td>
+<td>Basil-type crops give under half the weight of lettuce</td>
+</tr>
+<tr>
+<td>Strawberries</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">5</td>
+<td>Estimate. Few farms publish</td>
+</tr>
+<tr>
+<td>Mushrooms</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">4</td>
+<td>Oyster and lion's mane on bought-in blocks, ten cycles a year. Estimate</td>
+</tr>
+<tr>
+<td>Tomatoes</td>
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">1</td>
+<td>Heated, lit greenhouses reach 60 or more</td>
+</tr>
+<tr>
+<td>Peppers and cucumbers</td>
+<td style="text-align: right;">40.0</td>
+<td style="text-align: right;">1</td>
+<td>Half peppers near 28 kg, half cucumbers near 52 kg</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Is hydroponics worth it?</h3>
+<p>For leafy greens in a building, yes.</p>
+<ul>
+<li><strong>Water.</strong> A 2025 review puts lettuce at <a href="https://link.springer.com/article/10.1007/s13593-025-01055-w">about 140 g grown per litre</a>, or 7 litres a kg. Here the crops breathe out 191 million litres a year and the cooling coils catch about 172 million of it for reuse.</li>
+<li><strong>Weight.</strong> No soil means racks average 5.1 kPa across the hall, well under the floor's 12.</li>
+<li><strong>Cleanliness.</strong> No soil pests, so no need for the pesticides the thesis worried about.</li>
+<li><strong>The price is power.</strong> Published farms use <a href="https://arpi.unipi.it/handle/11568/1297547">10 to 18 kWh a kg</a>. This design counts on 8.3. That is good, not normal.</li>
+</ul>
+<h3>Watering</h3>
+<p>Trays flood for a few minutes, then drain. If a pump fails, roots stay damp for hours. Thin-film and mist systems grow a little faster but kill the crop quickly when they stop. Tomatoes and berries get drip lines.</p>
+<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="energy"><h2>Energy</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Use</th>
+<th style="text-align: right;">Million kWh a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crop lamps</td>
+<td style="text-align: right;">54.3</td>
+</tr>
+<tr>
+<td>Nursery</td>
+<td style="text-align: right;">3.3</td>
+</tr>
+<tr>
+<td>Fans and pumps</td>
+<td style="text-align: right;">4.9</td>
+</tr>
+<tr>
+<td>Chillers</td>
+<td style="text-align: right;">6.8</td>
+</tr>
+<tr>
+<td>Market and building</td>
+<td style="text-align: right;">4.2</td>
+</tr>
+<tr>
+<td>Cold rooms</td>
+<td style="text-align: right;">0.8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>74.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Own power plant</h3>
+<p>Three 3 MW gas engines run day and night. Performance comes from a <a href="https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf">US Department of Energy fact sheet</a>: 40.4% of the fuel becomes power and most of the rest becomes hot water. Absorption chillers turn that heat into 58% of the building's cooling.</p>
+<ul>
+<li>Own plant, a year: $10.0 million</li>
+<li>All from the grid, a year: $14.7 million</li>
+<li>Payback on the engines: about 6 years</li>
+</ul>
+<p>If gas doubles, profit drops to $39 million.</p>
+<h3>Other sources</h3>
+<p>Sheet M-301 compares ten. Solar gives 2%, because a tower has little roof. It also <a href="https://www.seia.org/initiatives/finance-tax">missed the July 4, 2026 start date</a> for the federal credit. <a href="https://www.grantthornton.com/insights/alerts/tax/2025/insights/energy-incentives-under-obbba-what-you-need-to-know">Fuel cells still earn 30%</a>. A small reactor suited our <a href="https://github.com/ibuilder/ondine">undersea station</a>; it does not suit a suburb.</p>
+<h3>Can data cable (PoE) run the lamps?</h3>
+<p>It can. One port gives up to 71 watts and a square metre of greens needs about 85. But it would take over 15,000 ports a hall, cost more and lose about twice the power of a 480-volt rail. So PoE runs everything small: room lights, cameras, sensors, valves, locks and tills. The lamps run on busway and take orders over the network. Sheet E-102 has the sums.</p>
+<h3>Carbon</h3>
+<p>About 29,400 metric tons of CO2 a year, near 3.5 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.</p></section><section class="part" id="structure-and-reuse"><h2>Structure and reuse</h2>
+<p>Concrete frame. Two cores at the ends hold the stairs, lifts and pipes and resist the wind, so the 42 by 28 m hall between them has only six columns.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slab</td>
+<td>350 mm, post-tensioned, with drop panels</td>
+</tr>
+<tr>
+<td>Floor strength</td>
+<td>12 kPa, 250 lb a sq ft</td>
+</tr>
+<tr>
+<td>Full racks</td>
+<td>5.1 kPa on average</td>
+</tr>
+<tr>
+<td>Sway at the top in design wind</td>
+<td>76 mm, first-pass estimate</td>
+</tr>
+<tr>
+<td>Mat foundation</td>
+<td>66 by 38 m, 2.8 m thick, 7,022 m³</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Reuse</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Turn a hall into</th>
+<th>Added floors</th>
+<th>Load against 12 kPa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labs, workshops, school</td>
+<td>One, at 5 m</td>
+<td>8.8</td>
+</tr>
+<tr>
+<td>Homes</td>
+<td>Two, at 3.3 m</td>
+<td>About 12, right at the limit</td>
+</tr>
+<tr>
+<td>Data or cold storage</td>
+<td>None</td>
+<td>Check the equipment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Brackets for the first new floor are cast into the outer columns. Doorways at the 5 m level are formed in both cores and blocked up. Wall panels are 3 m cassettes on hooks; glass ones fit the same hooks. Homes also need a light court cut through the slabs, so the cables in the concrete must leave room for it now.</p>
+<p>These are hand formulas. A structural engineer must redo them.</p></section><section class="part" id="ifc-model"><h2>IFC model</h2>
+<p>One IFC4 file, <a href="ifc/espalier-tower.ifc">espalier-tower.ifc</a>, 8,731 parts on 22 levels. It opens in Revit, Archicad, Solibri, BlenderBIM or the <a href="models.html">viewer on this site</a>.</p>
+<ul>
+<li><strong>Coordinates:</strong> metres. x runs east, y north, z up from the street. The tower's southwest corner is 0, 0.</li>
+<li><strong>Data:</strong> each part has a <code>Massing_Espalier</code> property set with its group, plus loads, areas, watts or ratings. Walls, slabs, columns and doors also carry the standard IFC sets.</li>
+<li><strong>Systems:</strong> 11 networks, such as chilled water, nutrient water, sprinklers, lamp power, and data and PoE.</li>
+<li><strong>Small file:</strong> equal parts share one shape, so 30 storeys fit in 6 MB.</li>
+</ul>
+<h3>Checks</h3>
+<ul>
+<li>The file passes IFC schema validation and Massing's rule check.</li>
+<li>2,219 close pairs of services, racks and structure tested: 0 collisions. Pipes through walls and slabs are counted as sleeves.</li>
+<li>Growing surface in the model matches the sums within 1%.</li>
+</ul>
+<p>The collision check covers what is modeled. Small pipes, wiring, hangers and controls are not.</p></section><section class="part" id="drawings"><h2>Drawings</h2>
+<p>Forty-two sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="drawings/G-001.pdf">G-001</a></td>
+<td>Cover and sheet list</td>
+</tr>
+<tr>
+<td><a href="drawings/G-002.pdf">G-002</a></td>
+<td>What is on each floor</td>
+</tr>
+<tr>
+<td><a href="drawings/G-003.pdf">G-003</a></td>
+<td>Code and safety basis</td>
+</tr>
+<tr>
+<td><a href="drawings/G-004.pdf">G-004</a></td>
+<td>How the sun hits the building</td>
+</tr>
+<tr>
+<td><a href="drawings/C-101.pdf">C-101</a></td>
+<td>Site plan</td>
+</tr>
+<tr>
+<td><a href="drawings/C-102.pdf">C-102</a></td>
+<td>Site utilities</td>
+</tr>
+<tr>
+<td><a href="drawings/C-103.pdf">C-103</a></td>
+<td>Building it: site logistics</td>
+</tr>
+<tr>
+<td><a href="drawings/C-104.pdf">C-104</a></td>
+<td>Schedule from idea to full harvest</td>
+</tr>
+<tr>
+<td><a href="drawings/A-101.pdf">A-101</a></td>
+<td>Ground floor, the market</td>
+</tr>
+<tr>
+<td><a href="drawings/A-102.pdf">A-102</a></td>
+<td>Second floor, food hall and packing</td>
+</tr>
+<tr>
+<td><a href="drawings/A-103.pdf">A-103</a></td>
+<td>Third floor, nursery and roof greenhouse</td>
+</tr>
+<tr>
+<td><a href="drawings/A-104.pdf">A-104</a></td>
+<td>Mechanical floor, typical of two</td>
+</tr>
+<tr>
+<td><a href="drawings/A-105.pdf">A-105</a></td>
+<td>Growing hall, typical of nine</td>
+</tr>
+<tr>
+<td><a href="drawings/A-106.pdf">A-106</a></td>
+<td>Strawberries</td>
+</tr>
+<tr>
+<td><a href="drawings/A-107.pdf">A-107</a></td>
+<td>Mushrooms</td>
+</tr>
+<tr>
+<td><a href="drawings/A-108.pdf">A-108</a></td>
+<td>Crop lab, leased</td>
+</tr>
+<tr>
+<td><a href="drawings/A-109.pdf">A-109</a></td>
+<td>Sky garden, restaurant and lookout</td>
+</tr>
+<tr>
+<td><a href="drawings/A-110.pdf">A-110</a></td>
+<td>Rooftop plant and crown</td>
+</tr>
+<tr>
+<td><a href="drawings/A-111.pdf">A-111</a></td>
+<td>First basement</td>
+</tr>
+<tr>
+<td><a href="drawings/A-112.pdf">A-112</a></td>
+<td>Second basement, tanks</td>
+</tr>
+<tr>
+<td><a href="drawings/A-201.pdf">A-201</a></td>
+<td>South and east elevations</td>
+</tr>
+<tr>
+<td><a href="drawings/A-202.pdf">A-202</a></td>
+<td>North and west elevations</td>
+</tr>
+<tr>
+<td><a href="drawings/A-301.pdf">A-301</a></td>
+<td>Long section, looking north</td>
+</tr>
+<tr>
+<td><a href="drawings/A-302.pdf">A-302</a></td>
+<td>Cross section, looking west</td>
+</tr>
+<tr>
+<td><a href="drawings/A-501.pdf">A-501</a></td>
+<td>Wall sections</td>
+</tr>
+<tr>
+<td><a href="drawings/A-601.pdf">A-601</a></td>
+<td>One hall, five lives</td>
+</tr>
+<tr>
+<td><a href="drawings/AG-101.pdf">AG-101</a></td>
+<td>Racks, lamps and cranes</td>
+</tr>
+<tr>
+<td><a href="drawings/AG-102.pdf">AG-102</a></td>
+<td>What grows here and why</td>
+</tr>
+<tr>
+<td><a href="drawings/AG-103.pdf">AG-103</a></td>
+<td>The nutrient water loop</td>
+</tr>
+<tr>
+<td><a href="drawings/S-101.pdf">S-101</a></td>
+<td>Foundation plan</td>
+</tr>
+<tr>
+<td><a href="drawings/S-102.pdf">S-102</a></td>
+<td>Growing hall framing</td>
+</tr>
+<tr>
+<td><a href="drawings/S-201.pdf">S-201</a></td>
+<td>Wind, columns and stiffness</td>
+</tr>
+<tr>
+<td><a href="drawings/S-501.pdf">S-501</a></td>
+<td>Structural details</td>
+</tr>
+<tr>
+<td><a href="drawings/M-101.pdf">M-101</a></td>
+<td>Growing hall, cooling and air</td>
+</tr>
+<tr>
+<td><a href="drawings/M-201.pdf">M-201</a></td>
+<td>Heat and cooling flow</td>
+</tr>
+<tr>
+<td><a href="drawings/M-301.pdf">M-301</a></td>
+<td>Energy choices compared</td>
+</tr>
+<tr>
+<td><a href="drawings/P-101.pdf">P-101</a></td>
+<td>Growing hall, water and drains</td>
+</tr>
+<tr>
+<td><a href="drawings/FP-101.pdf">FP-101</a></td>
+<td>Growing hall, sprinklers</td>
+</tr>
+<tr>
+<td><a href="drawings/E-001.pdf">E-001</a></td>
+<td>Power one-line diagram</td>
+</tr>
+<tr>
+<td><a href="drawings/E-101.pdf">E-101</a></td>
+<td>Growing hall, power and data</td>
+</tr>
+<tr>
+<td><a href="drawings/E-102.pdf">E-102</a></td>
+<td>Can data cable run the grow lights?</td>
+</tr>
+<tr>
+<td><a href="drawings/E-103.pdf">E-103</a></td>
+<td>Where the energy goes</td>
+</tr>
+</tbody>
+</table></div></section><section class="part" id="from-thesis-to-tower"><h2>From thesis to tower</h2>
+<p>This project starts from Matthew Emma's 2021 Georgetown thesis, <em>The Conversion of Retail Using the Vertical Farm Method of Indoor Agriculture</em>. Its last pages look ahead to "a thirty story (or more) size vertical farm". This is that building, with the numbers done again.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Thesis</th>
+<th>Espalier</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building</td>
+<td>Old Home Depot and Modell's, one floor, 249,749 sq ft</td>
+<td>New 151 m tower, 30 storeys tall, on a two-storey market</td>
+<td>You asked for the skyscraper the thesis conclusion pointed to</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>Rent white boxes to five farms</td>
+<td>Own and run the farm, rent out the market</td>
+<td>AeroFarms and Plenty went through bankruptcy and Bowery closed. A rent roll of farm tenants is too risky</td>
+</tr>
+<tr>
+<td>Running costs</td>
+<td>The OPEX tab adds up to minus $398,300 a month</td>
+<td>Every cost is positive and shown</td>
+<td>A full year of solar savings, $1.8 million, was taken off every month. The Net Operating Income tab then showed the result as income</td>
+</tr>
+<tr>
+<td>Electric bill</td>
+<td>$203,564 a day for one 40,000 sq ft farm, then used as a month</td>
+<td>About $0.60 per lb sold, worked out from lamp physics</td>
+<td>The scale-up to 40,000 sq ft multiplied the price as well as the power. The right figure was about $2,500 a day</td>
+</tr>
+<tr>
+<td>Wind</td>
+<td>1,161 turbines, $5.8 million, 2% of on-site power</td>
+<td>None</td>
+<td>Same finding as the Master Builder review of the thesis</td>
+</tr>
+<tr>
+<td>Solar</td>
+<td>$8.2 million of panels, 18 million kWh a year</td>
+<td>1.1 MW, about 2% of the tower's power</td>
+<td>A tower has little roof for its floor area. Panels go on awnings and parking canopies</td>
+</tr>
+<tr>
+<td>Batteries</td>
+<td>Seven at $15,000 each for twelve hours</td>
+<td>Fire pumps and safety on a generator; growing rooms ride through a dark day</td>
+<td>Twelve hours of farm power would take about 100 MWh</td>
+</tr>
+<tr>
+<td>Yield</td>
+<td>ZipGrow towers, 5.5 lb of greens each, every 4.5 weeks</td>
+<td>82.5 kg a m² a year, midpoint of the 2025 review</td>
+<td>Published numbers from many farms</td>
+</tr>
+<tr>
+<td>Herb price</td>
+<td>$24 a lb wholesale, 60% of towers</td>
+<td>$13 a lb, one hall in nine</td>
+<td>A town uses under a pound of fresh herbs per person a year</td>
+</tr>
+<tr>
+<td>Fish</td>
+<td>Koi or tilapia feed the plants</td>
+<td>A small fish hall in the basement, on its own water loop</td>
+<td>Good for teaching. One shared loop would put the whole farm at risk from one sick tank</td>
+</tr>
+<tr>
+<td>Vacancy</td>
+<td>0%</td>
+<td>8% on rents, three years to fill the farm</td>
+<td>New businesses do not open full</td>
+</tr>
+<tr>
+<td>Sale</td>
+<td>6.14% cap rate</td>
+<td>9.5%</td>
+<td>A one-purpose building sells for less</td>
+</tr>
+<tr>
+<td>Return to owners</td>
+<td>17% a year</td>
+<td>See the Summary sheet</td>
+<td>The thesis figure came from the errors above</td>
+</tr>
+</tbody>
+</table></div>
+<p>What held up: the site logic, the market downstairs, rain capture, grey water, and the idea that a farm can be a kind of real estate. What did not: the energy sums, the operating costs, and the tenants.</p></section><section class="part" id="code-and-rebuilding"><h2>Code and rebuilding</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>espalier/program.py</code></td>
+<td>Site, floors, rooms, rack layout. Change this first</td>
+</tr>
+<tr>
+<td><code>espalier/sun.py</code></td>
+<td>Sun on every face, by month</td>
+</tr>
+<tr>
+<td><code>espalier/farm.py</code></td>
+<td>Crops, energy, water, glass, the town</td>
+</tr>
+<tr>
+<td><code>espalier/structure.py</code></td>
+<td>Wind, columns, slab, foundation</td>
+</tr>
+<tr>
+<td><code>espalier/model.py</code>, <code>geo.py</code></td>
+<td>The IFC model</td>
+</tr>
+<tr>
+<td><code>proforma.py</code></td>
+<td>The workbook, and every what-if run</td>
+</tr>
+<tr>
+<td><code>draw.py</code></td>
+<td>The drawing set</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>Web model, pictures, text and site</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Checks on the sums and the model</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-sh">git clone https://github.com/ibuilder/espalier &amp;&amp; cd espalier
+git clone --depth 1 https://github.com/ibuilder/massing
+pip install -r requirements.txt
+export PYTHONPATH=massing/services/data/src:.
+python proforma.py            # workbook and docs/figures.json; needs LibreOffice
+python build.py               # IFC, a few seconds
+python tests/clash.py         # collisions
+python tools/export.py        # 3D page
+python draw.py                # drawings, about three minutes
+python tools/text.py &amp;&amp; python tools/site.py
+python -m pytest tests
+</code></pre>
+<h3>Try your own town</h3>
+<ul>
+<li>Change <code>SITE</code> in <code>program.py</code> and the sunshine list in <code>sun.py</code>.</li>
+<li>Change gas, power and wage prices on the Inputs sheet.</li>
+<li>Drop halls from the <code>TOWER</code> list to make it shorter.</li>
+</ul></section></main>
+</body></html>

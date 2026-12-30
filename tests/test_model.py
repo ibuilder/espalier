@@ -1,0 +1,17 @@
+"""Checks on the IFC file: schema, Massing's rules, floor count and collisions."""
+import sys, pathlib; sys.path[:0] = [".", "tests"]
+import ifcopenshell, ifcopenshell.validate as v, pytest
+from espalier import program as p
+M = ifcopenshell.open("docs/ifc/espalier-tower.ifc")
+def test_schema(): l = v.json_logger(); v.validate(M, l); assert not l.statements, l.statements[:2]
+def test_massing_rules():
+    from aec_data import validate as mv
+    assert mv.validate(M)["status"] == "pass"
+def test_storeys(): assert len(M.by_type("IfcBuildingStorey")) == len(p.levels())+1 and p.height() == 151 and p.modules() == 30
+def test_growing_surface():
+    import ifcopenshell.util.element as ue
+    from espalier import farm as f
+    got = sum(ue.get_psets(e)["Massing_Espalier"]["GrowingArea_m2"] for e in M.by_type("IfcFurniture") if "Growing rack" in e.Name); want = sum(n*f.surface(k) for k, n in f.floors().items() if k not in ("tomato", "pepcuc")); assert abs(got/want-1) < .01
+def test_collisions():
+    import clash
+    C, ex, sl, t, n = clash.run(); assert not C, C

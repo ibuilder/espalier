@@ -1,0 +1,21 @@
+{
+ "clashes": 0,
+ "tested": 2219,
+ "parts": 5476,
+ "sleeves": {
+  "poe through slab": 20,
+  "power through slab": 20,
+  "sprinkler through core": 18,
+  "air through core": 18,
+  "air through partition": 18,
+  "chw through core": 22,
+  "nutrient through core": 11,
+  "drain through core": 11,
+  "poe through core": 11,
+  "poe through partition": 11,
+  "power through core": 11,
+  "flue through core": 1,
+  "flue through slab": 1,
+  "flue through partition": 1
+ }
+}

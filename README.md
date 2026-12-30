@@ -1,0 +1,58 @@
+# Espalier
+
+[![check](https://github.com/ibuilder/espalier/actions/workflows/check.yml/badge.svg)](https://github.com/ibuilder/espalier/actions/workflows/check.yml)
+
+A concept for a 151 m farm tower with a supermarket and marketplace at its feet, built to become something else if the farm ever fails. It comes with a full IFC model, 42 drawings, a live pro forma, a business plan and tested engineering sums, all generated from code through [Massing](https://github.com/ibuilder/massing). Free for anyone to use.
+
+**[See it live](https://ibuilder.github.io/espalier/)**: 3D tower with a sun control, [business plan](https://ibuilder.github.io/espalier/plan.html), [guide](https://ibuilder.github.io/espalier/guide.html), [IFC viewer](https://ibuilder.github.io/espalier/models.html), [drawings](https://ibuilder.github.io/espalier/drawings.html)
+
+![The tower](docs/cover.jpg)
+
+**Not for construction.** No engineer, architect, grower or lender has reviewed it. The parcel is made up.
+
+## At a glance
+
+|  |  |
+| --- | --- |
+| Height | 151 m, as tall as 30 storeys |
+| Growing surface | 27 acres stacked on a four-acre site |
+| Food | 16.6 million lb a year, including greens for about 520,000 people |
+| Power | 74 million kWh a year, 88% from its own gas engines, 2% from solar |
+| Cost | $611 million in 2026 dollars |
+| Operating profit | $45 million in a full year, before loan payments |
+| Return to owners | 3.1% a year in the base plan, 7.9% with grants and cheap loans |
+
+## What we found
+
+- **It runs at a profit, but it is a poor investment without help.** The same racks in a tall warehouse cost about half as much.
+- **An average American town does not need a tower.** One low building for about $23 million would grow the salad crops for 11,000 people.
+- **Lamps cannot feed people calories.** A full diet grown indoors would take about 117 kWh a person a day.
+- **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.
+- **An on-site plant pays here.** The farm needs power and cooling around the clock, and engines give both.
+- **Hunger is about money.** A tenth of the greens goes to food banks at cost, and the model shows what that costs.
+
+## Guide
+
+| Page |  |
+| --- | --- |
+| [Overview](docs/guide/01-overview.md) | Size, numbers and how the design changed |
+| [Sun and glass](docs/guide/02-sun-and-glass.md) | Where the sun lands and which glass to use |
+| [Growing](docs/guide/03-growing.md) | Crops, yields, water and hydroponics |
+| [Energy](docs/guide/04-energy.md) | Cogeneration, solar, PoE and carbon |
+| [Structure and reuse](docs/guide/05-structure-and-reuse.md) | Frame, wind and the five lives of a hall |
+| [IFC model](docs/guide/06-models.md) | What is in the IFC file and how it was checked |
+| [Drawings](docs/guide/07-drawings.md) | Every sheet |
+| [From thesis to tower](docs/guide/08-thesis.md) | What changed since the 2021 thesis |
+| [Code and rebuilding](docs/guide/09-code.md) | Files and how to rebuild |
+
+[Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
+
+[What is built and what is missing](CAPABILITIES.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+## Rebuild
+
+See [Code and rebuilding](docs/guide/09-code.md).
+
+## License
+
+MIT. Use it, change it, build on it. Third-party licenses are in `docs/vendor/`. Not engineering, legal or investment advice.
