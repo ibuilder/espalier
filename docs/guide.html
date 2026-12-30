@@ -15,7 +15,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html" aria-current="page">Guide</a><a href="models.html">IFC model</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
-<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#water-and-sewer">Water and sewer</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#ifc-model">IFC model</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
+<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#what-it-grows-and-feeds">What it grows and feeds</a></li><li><a href="#water-and-sewer">Water and sewer</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#ifc-model">IFC model</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
 <p>The name comes from espalier, the old craft of training fruit trees flat against a wall. This tower does the same to a farm.</p>
 <div class="wide"><table>
 <thead>
@@ -43,11 +43,11 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </tr>
 <tr>
 <td>Power</td>
-<td>74 million kWh a year</td>
+<td>75 million kWh a year</td>
 </tr>
 <tr>
 <td>Cost</td>
-<td>$611 million in 2026 dollars</td>
+<td>$616 million in 2026 dollars</td>
 </tr>
 </tbody>
 </table></div>
@@ -216,12 +216,168 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <li><strong>Water.</strong> A 2025 review puts lettuce at <a href="https://link.springer.com/article/10.1007/s13593-025-01055-w">about 140 g grown per litre</a>, or 7 litres a kg. Here the crops breathe out 191 million litres a year and the cooling coils catch about 172 million of it for reuse.</li>
 <li><strong>Weight.</strong> No soil means racks average 5.1 kPa across the hall, well under the floor's 12.</li>
 <li><strong>Cleanliness.</strong> No soil pests, so no need for the pesticides the thesis worried about.</li>
-<li><strong>The price is power.</strong> Published farms use <a href="https://arpi.unipi.it/handle/11568/1297547">10 to 18 kWh a kg</a>. This design counts on 8.3. That is good, not normal.</li>
+<li><strong>The price is power.</strong> Published farms use <a href="https://arpi.unipi.it/handle/11568/1297547">10 to 18 kWh a kg</a>. This design counts on 8.4. That is good, not normal.</li>
 </ul>
 <h3>Watering</h3>
 <p>Trays flood for a few minutes, then drain. If a pump fails, roots stay damp for hours. Thin-film and mist systems grow a little faster but kill the crop quickly when they stop. Tomatoes and berries get drip lines.</p>
-<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="water-and-sewer"><h2>Water and sewer</h2>
-<p>The building buys about <strong>174,000 gallons of city water a day</strong>, 64 million a year. About 80% of what it uses goes to the cooling towers, not the plants.</p>
+<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="what-it-grows-and-feeds"><h2>What it grows and feeds</h2>
+<p>In a full year the building sells <strong>16.6 million lb of food</strong>, about 45,600 lb every day.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Crop</th>
+<th style="text-align: right;">Grown, lb</th>
+<th style="text-align: right;">Sold, lb</th>
+<th style="text-align: right;">Sold a day, lb</th>
+<th style="text-align: right;">Servings a year</th>
+<th style="text-align: right;">People it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leafy greens</td>
+<td style="text-align: right;">16,603,000</td>
+<td style="text-align: right;">14,943,000</td>
+<td style="text-align: right;">40,940</td>
+<td style="text-align: right;">79.7 million</td>
+<td style="text-align: right;">522,500</td>
+</tr>
+<tr>
+<td>Herbs</td>
+<td style="text-align: right;">880,000</td>
+<td style="text-align: right;">748,000</td>
+<td style="text-align: right;">2,050</td>
+<td style="text-align: right;">22.6 million</td>
+<td style="text-align: right;">935,500</td>
+</tr>
+<tr>
+<td>Strawberries</td>
+<td style="text-align: right;">259,000</td>
+<td style="text-align: right;">220,000</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">0.7 million</td>
+<td style="text-align: right;">27,500</td>
+</tr>
+<tr>
+<td>Mushrooms</td>
+<td style="text-align: right;">592,000</td>
+<td style="text-align: right;">533,000</td>
+<td style="text-align: right;">1,460</td>
+<td style="text-align: right;">2.9 million</td>
+<td style="text-align: right;">204,900</td>
+</tr>
+<tr>
+<td>Tomatoes</td>
+<td style="text-align: right;">115,000</td>
+<td style="text-align: right;">106,000</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">0.3 million</td>
+<td style="text-align: right;">5,600</td>
+</tr>
+<tr>
+<td>Peppers and cucumbers</td>
+<td style="text-align: right;">92,000</td>
+<td style="text-align: right;">85,000</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">0.3 million</td>
+<td style="text-align: right;">4,500</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;">18,543,000</td>
+<td style="text-align: right;">16,636,000</td>
+<td style="text-align: right;">45,580</td>
+<td style="text-align: right;">106.5 million</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>"People it covers" means everyone in that group could eat as much of that food as the average American does. The groups overlap, so do not add them up.</p>
+<h3>The greens, hall by hall</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Crop</th>
+<th style="text-align: right;">Halls</th>
+<th style="text-align: right;">Sold, lb a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baby lettuce mixes</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3,736,000</td>
+</tr>
+<tr>
+<td>Romaine and butterhead</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3,736,000</td>
+</tr>
+<tr>
+<td>Spinach</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,868,000</td>
+</tr>
+<tr>
+<td>Baby kale and chard</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,868,000</td>
+</tr>
+<tr>
+<td>Arugula and mustards</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,868,000</td>
+</tr>
+<tr>
+<td>Bok choy, tatsoi and other Asian greens</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,868,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a planting plan, with every hall at the same average yield. Real yields differ: spinach is slower than lettuce. Any hall can switch crops within weeks.</p>
+<h3>Where the greens go</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Buyer</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: right;">Lb a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grocery chains, packed</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">9.7 million</td>
+</tr>
+<tr>
+<td>Restaurants, schools, hospitals</td>
+<td style="text-align: right;">17%</td>
+<td style="text-align: right;">2.5 million</td>
+</tr>
+<tr>
+<td>The supermarket downstairs</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">1.2 million</td>
+</tr>
+<tr>
+<td>Food banks, at cost</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">1.5 million</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Packs.</strong> Grocers would take about 85,000 five-ounce packs a day. That is the real test of this business.</li>
+<li><strong>Share of the county.</strong> The greens equal 37% of what <a href="https://www.census.gov/quickfacts/nassaucountynewyork">Nassau County's 1.4 million people</a> eat. One building cannot win that much of one county, so it must also sell in Queens, Brooklyn and Suffolk.</li>
+<li><strong>Trucks.</strong> Three or four truckloads leave each day.</li>
+<li><strong>Food banks.</strong> 1.5 million lb a year. By the usual 1.2 lb a meal that counts as 1.2 million meals, but only by weight.</li>
+<li><strong>Loss.</strong> About 1.9 million lb is trimmed or unsold each year. It goes to the digester or to compost.</li>
+</ul>
+<h3>What it does not feed</h3>
+<p>Greens are mostly water. Everything sold here holds the full calories of only about 1,700 people. It gives vitamins and fiber, not a diet.</p></section><section class="part" id="water-and-sewer"><h2>Water and sewer</h2>
+<p>The building buys about <strong>67,000 gallons of city water a day</strong>, 24.5 million a year. A small well pumps about 32,400 more for the roof coolers.</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -232,9 +388,9 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </thead>
 <tbody>
 <tr>
-<td>Cooling towers</td>
-<td style="text-align: right;">142,300</td>
-<td style="text-align: right;">51.9</td>
+<td>Roof coolers</td>
+<td style="text-align: right;">66,900</td>
+<td style="text-align: right;">24.4</td>
 </tr>
 <tr>
 <td>Farm, new water</td>
@@ -248,8 +404,13 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </tr>
 <tr>
 <td><strong>Total used</strong></td>
-<td style="text-align: right;"><strong>178,600</strong></td>
-<td style="text-align: right;"><strong>65.2</strong></td>
+<td style="text-align: right;"><strong>103,100</strong></td>
+<td style="text-align: right;"><strong>37.6</strong></td>
+</tr>
+<tr>
+<td>Less well water</td>
+<td style="text-align: right;">32,400</td>
+<td style="text-align: right;">11.8</td>
 </tr>
 <tr>
 <td>Less rain caught and used</td>
@@ -258,56 +419,86 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </tr>
 <tr>
 <td><strong>Bought from the city</strong></td>
-<td style="text-align: right;"><strong>174,300</strong></td>
-<td style="text-align: right;"><strong>63.6</strong></td>
+<td style="text-align: right;"><strong>67,200</strong></td>
+<td style="text-align: right;"><strong>24.5</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>The waste stream from water cleaning, 9,400 gallons a day, feeds the cooling towers. It is counted once.</p>
+<p>Reject water from the water-cleaning plant feeds the coolers when they run wet. In cold months some of it goes to the sewer instead, about 700 gallons a day on average.</p>
 <h3>Water inside the farm</h3>
-<p>The plants breathe out 138,100 gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. That is why the farm needs only 28,100 gallons of new water a day.</p>
-<p>The same crops in a field would take about 539 million gallons a year. Even with the cooling towers, this building uses about 88% less.</p>
-<h3>Why the cooling towers drink so much</h3>
-<p>Every kilowatt-hour of lamp power ends up as heat. The towers get rid of 125 million kWh of heat a year by <a href="https://www.energy.gov/node/849241">evaporating water</a>. Evaporation takes 41.6 million gallons. Another 10.4 million is drained off so minerals do not build up.</p>
-<p>Running chillers on engine heat saves power but costs water. With electric chillers alone, the towers would need about 36% less.</p>
-<p><strong>The best way to cut this</strong> is hybrid coolers that run dry in cool months. They could roughly halve tower water, for more roof space, more cost and a little more power. They are not in the design or the budget yet.</p>
-<h3>Where it comes from</h3>
+<p>The plants breathe out 138,100 gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. So the farm needs only 28,100 gallons of new water a day.</p>
+<p>The same crops in a field would take about 539 million gallons a year. This building takes 93% less, well water included.</p>
+<h3>Hybrid roof coolers</h3>
+<p>Every kilowatt-hour of lamp power ends up as heat. The roof gets rid of 125 million kWh of it a year. Plain cooling towers do that by <a href="https://www.energy.gov/node/849241">evaporating water</a>, all year.</p>
+<p>The twelve hybrid coolers have a dry coil that works first. Water is sprayed only when the air is too warm. In this model they are all dry below 5 °C and all wet above 22 °C, and shed 53% of the year's heat without water. A US national lab that tried the idea on its data center <a href="https://www.nrel.gov/docs/fy18osti/70433.pdf">halved its water use in the first year</a>. Its climate is drier than Long Island's, so test this with a full weather file.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Plain towers, no well</th>
+<th style="text-align: right;">Hybrid, no well</th>
+<th style="text-align: right;">Hybrid and well</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>City water, gallons a day</td>
+<td style="text-align: right;">175,000</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">67,000</td>
+</tr>
+<tr>
+<td>Well water, gallons a day</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32,000</td>
+</tr>
+<tr>
+<td>Sent to sewer, gallons a day</td>
+<td style="text-align: right;">44,000</td>
+<td style="text-align: right;">30,000</td>
+<td style="text-align: right;">30,000</td>
+</tr>
+<tr>
+<td>Building cost, all in</td>
+<td style="text-align: right;">$611.0 million</td>
+<td style="text-align: right;">$615.2 million</td>
+<td style="text-align: right;">$615.6 million</td>
+</tr>
+<tr>
+<td>Operating profit a year</td>
+<td style="text-align: right;">$44.83 million</td>
+<td style="text-align: right;">$44.79 million</td>
+<td style="text-align: right;">$44.85 million</td>
+</tr>
+<tr>
+<td>Owners' return a year</td>
+<td style="text-align: right;">2.9%</td>
+<td style="text-align: right;">2.7%</td>
+<td style="text-align: right;">2.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The coolers do not pay for themselves.</strong> They add about $4.2 million with design and contingency, and the water they save is worth about the same as the extra fan power. The reason to buy them is supply: a water district is far more likely to say yes to 67,000 gallons a day than to 175,000.</p>
+<p><strong>The well does pay.</strong> It adds about $0.5 million with design and contingency, and saves about $59,000 a year.</p>
+<p>Both have an on and off switch on the Inputs sheet.</p>
+<h3>The small well</h3>
+<ul>
+<li><strong>Size.</strong> 45 gallons a minute, the most the state allows on one property <a href="https://dec.ny.gov/environmental-protection/water/water-quantity">before it asks for a Long Island well permit</a>. It is pumped about four hours in five.</li>
+<li><strong>Use.</strong> Roof coolers only. It never touches crops, kitchens or taps. Its pipes are separate and marked.</li>
+<li><strong>Season.</strong> It works hardest from April to October. In winter the coolers need almost no water.</li>
+<li><strong>County rule.</strong> Nassau's ordinance was written <a href="https://semspub.epa.gov/work/02/112793.pdf">to stop private drinking-water wells where public water is available</a>. It does not clearly speak to a cooling well. Ask the county health department and the town water department first.</li>
+<li><strong>Pollution.</strong> Parts of Nassau's aquifer carry <a href="https://pubs.usgs.gov/wri/1990/4182/report.pdf">industrial solvents</a>. A polluted well would put solvents into the air at the roof, and pumping can move a plume. Test before drilling the real well.</li>
+<li><strong>Fallback.</strong> If the answer is no, city water takes over. The building then buys 100,000 gallons a day.</li>
+</ul>
+<h3>Where the rest comes from</h3>
 <ul>
 <li><strong>City main.</strong> The <a href="https://ecode360.com/15509137">Town of Hempstead's Department of Water</a> serves East Meadow. Its water comes from wells in <a href="https://static1.squarespace.com/static/5b72eb5b8ab7222baffc8dbb/t/5d52bd9788d42a0001983acd/1565703580238/What+Does+Your+Water+Cost_+2019+CCE+8_9final+%28002%29.pdf">Long Island's aquifer</a>. An 8-inch main enters from the street.</li>
 <li><strong>Rain.</strong> The roofs and parking canopies catch about 2.2 million gallons a year. A 700 m³ tank in the lower basement holds it.</li>
 <li><strong>Condensate.</strong> 45.4 million gallons a year off the cooling coils, in its own tank.</li>
 </ul>
-<h3>Is there a well?</h3>
-<p><strong>No. The design has no well.</strong> Three ways to add one:</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Well</th>
-<th>What it would do</th>
-<th>What it takes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Small, 45 gallons a minute or less</td>
-<td>Up to 64,800 gallons a day, about 46% of cooling-tower water</td>
-<td>Below the size that needs a state Long Island well permit. Driller reports and local approval still apply</td>
-</tr>
-<tr>
-<td>Large supply well</td>
-<td>All tower water, 99 gallons a minute on average and roughly twice that on hot days</td>
-<td>A state permit, pumping tests and a case for taking aquifer water</td>
-</tr>
-<tr>
-<td>Open-loop cooling wells</td>
-<td>Send heat into the aquifer and return the same water. Nearly no water used up</td>
-<td>About 5.4 thousand gallons a minute at a 10 °C rise. Many wells, a state permit, and likely too much for four acres</td>
-</tr>
-</tbody>
-</table></div>
-<p>The state regulates Long Island wells <a href="https://dec.ny.gov/environmental-protection/water/water-quantity">over 45 gallons a minute</a> on one property. The rule <a href="https://dec.ny.gov/environmental-protection/water/water-quantity/water-well-contractor-program">covers open-loop cooling wells</a> too. The first one is worth asking about. Water for crops would still be cleaned and tested.</p>
 <h3>Sewer</h3>
-<p>About <strong>44,000 gallons a day</strong> leaves for the public sewer through an 8-inch line. The rest evaporates or leaves in the food.</p>
+<p>About <strong>30,000 gallons a day</strong> leaves for the public sewer through an 8-inch line. The rest evaporates or leaves in the food.</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -318,33 +509,32 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </thead>
 <tbody>
 <tr>
-<td>Cooling-tower drain</td>
-<td style="text-align: right;">28,500</td>
+<td>Cooler drain and winter reject water</td>
+<td style="text-align: right;">14,000</td>
 <td>Minerals, treatment chemicals</td>
-</tr>
-<tr>
-<td>Restrooms, kitchens, cleaning</td>
-<td style="text-align: right;">7,700</td>
-<td>Ordinary sewage; kitchens drain through grease traps</td>
 </tr>
 <tr>
 <td>Spent nutrient water</td>
 <td style="text-align: right;">7,900</td>
 <td>Nitrogen, phosphorus, potassium salts</td>
 </tr>
+<tr>
+<td>Restrooms, kitchens, cleaning</td>
+<td style="text-align: right;">7,700</td>
+<td>Ordinary sewage; kitchens drain through grease traps</td>
+</tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>Where it goes.</strong> Nassau County's system, most likely the Cedar Creek plant in Wantagh. Confirm this first. The county's two big plants each treat <a href="https://www.nassaucountyny.gov/1882/Wastewater-Management-Program">about 58 million gallons a day</a> and are allowed 70 and 72, so space at the plant is not the problem. The local pipe might be.</li>
-<li><strong>Permit.</strong> Tower drain and nutrient water are not household sewage. Expect a county <a href="https://www.nassaucountyny.gov/1874/Permits-Fees">industrial waste discharge permit</a>, a meter and a sampling point.</li>
+<li><strong>Permit.</strong> Cooler drain and nutrient water are not household sewage. Expect a county <a href="https://www.nassaucountyny.gov/1874/Permits-Fees">industrial waste discharge permit</a>, a meter and a sampling point.</li>
 <li><strong>Never to the ground.</strong> Nitrogen is already a problem in the aquifer people drink from. No septic system, no drain field.</li>
-<li><strong>Better:</strong> strip and reuse the nutrients first. Priced later.</li>
 </ul>
 <h3>Storm water</h3>
 <p>Roofs drain to the rain tank. The tank overflow, paving and plaza drain to rain gardens, then an 18-inch storm line. No storm water goes to the sanitary sewer.</p>
 <h3>What it costs</h3>
-<p>About $0.54 million a year for water and sewer together, at $6 and $10 per 1,000 gallons. Both prices are estimates.</p>
-<p>These are yearly averages from published rules of thumb, not a plumbing design. A summer day could need half again as much.</p></section><section class="part" id="energy"><h2>Energy</h2>
+<p>About $0.26 million a year for water and sewer together, at $6 and $10 per 1,000 gallons. Both prices are estimates.</p>
+<p>These are averages from published rules of thumb, not a plumbing design. Sheets P-201 and M-202 show the flows and the months.</p></section><section class="part" id="energy"><h2>Energy</h2>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -366,8 +556,8 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <td style="text-align: right;">4.9</td>
 </tr>
 <tr>
-<td>Chillers</td>
-<td style="text-align: right;">6.8</td>
+<td>Chillers and roof coolers</td>
+<td style="text-align: right;">7.5</td>
 </tr>
 <tr>
 <td>Market and building</td>
@@ -379,7 +569,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>74.2</strong></td>
+<td style="text-align: right;"><strong>75.0</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -396,23 +586,23 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tbody>
 <tr>
 <td>Three gas engines on the ground floor</td>
-<td style="text-align: right;">65.5</td>
+<td style="text-align: right;">66.3</td>
 <td style="text-align: right;">88%</td>
 </tr>
 <tr>
 <td>PSEG Long Island grid</td>
-<td style="text-align: right;">7.3</td>
+<td style="text-align: right;">7.4</td>
 <td style="text-align: right;">10%</td>
 </tr>
 <tr>
 <td>Solar panels</td>
-<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">1.3</td>
 <td style="text-align: right;">2%</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Gas.</strong> The engines burn about 553 billion Btu a year, roughly 534 million cubic feet, from a 6-inch high-pressure National Grid line.</li>
+<li><strong>Gas.</strong> The engines burn about 560 billion Btu a year, roughly 540 million cubic feet, from a 6-inch high-pressure National Grid line.</li>
 <li><strong>Grid.</strong> Two separate 13.2 kV feeds. They cover peaks and engine repairs.</li>
 <li><strong>Inside.</strong> Power leaves the main switchgear at 13.2 kV. Transformers on two mechanical floors drop it to 480 volts for the lamps.</li>
 <li><strong>If one engine stops,</strong> the grid covers the gap, or a third of the halls go dark.</li>
@@ -422,9 +612,9 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <h3>Own power plant</h3>
 <p>Three 3 MW gas engines run day and night. Performance comes from a <a href="https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf">US Department of Energy fact sheet</a>: 40.4% of the fuel becomes power and most of the rest becomes hot water. Absorption chillers turn that heat into 58% of the building's cooling.</p>
 <ul>
-<li>Own plant, a year, with water and sewer: $10.6 million</li>
-<li>All from the grid, a year, with water and sewer: $15.1 million</li>
-<li>Payback on the engines: about 7 years</li>
+<li>Own plant, a year, with water and sewer: $10.4 million</li>
+<li>All from the grid, a year, with water and sewer: $15.0 million</li>
+<li>Payback on the engines: about 6 years</li>
 </ul>
 <p>If gas doubles, profit drops to $39 million.</p>
 <h3>Other sources</h3>
@@ -432,7 +622,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <h3>Can data cable (PoE) run the lamps?</h3>
 <p>It can. One port gives up to 71 watts and a square metre of greens needs about 85. But it would take over 15,000 ports a hall, cost more and lose about twice the power of a 480-volt rail. So PoE runs everything small: room lights, cameras, sensors, valves, locks and tills. The lamps run on busway and take orders over the network. Sheet E-102 has the sums.</p>
 <h3>Carbon</h3>
-<p>About 29,400 metric tons of CO2 a year, near 3.5 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.</p></section><section class="part" id="structure-and-reuse"><h2>Structure and reuse</h2>
+<p>About 29,700 metric tons of CO2 a year, near 3.5 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.</p></section><section class="part" id="structure-and-reuse"><h2>Structure and reuse</h2>
 <p>Concrete frame. Two cores at the ends hold the stairs, lifts and pipes and resist the wind, so the 42 by 28 m hall between them has only six columns.</p>
 <div class="wide"><table>
 <thead>
@@ -492,22 +682,227 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </tbody>
 </table></div>
 <p>Brackets for the first new floor are cast into the outer columns. Doorways at the 5 m level are formed in both cores and blocked up. Wall panels are 3 m cassettes on hooks; glass ones fit the same hooks. Homes also need a light court cut through the slabs, so the cables in the concrete must leave room for it now.</p>
-<p>These are hand formulas. A structural engineer must redo them.</p></section><section class="part" id="ifc-model"><h2>IFC model</h2>
-<p>One IFC4 file, <a href="ifc/espalier-tower.ifc">espalier-tower.ifc</a>, 8,731 parts on 22 levels. It opens in Revit, Archicad, Solibri, BlenderBIM or the <a href="models.html">viewer on this site</a>.</p>
+<p>These are hand formulas. A structural engineer must redo them.</p></section><section class="part" id="jobs"><h2>Jobs</h2>
+<p>Once the farm is full, about <strong>519 full-time jobs</strong> sit in and around the building. About <strong>317</strong> are on the farm company's own payroll.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th style="text-align: right;">Jobs</th>
+<th style="text-align: right;">Cost per job, with benefits</th>
+<th>Employer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seeding, nursery and transplanting</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">$58,900</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Tray crane and robot operators</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">$58,900</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Crop care and scouting</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">$58,900</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Harvest and packing</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">$58,900</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Cleaning and food-safe washing</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">$58,900</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Head growers and plant scientists</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">$145,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Food safety and quality lab</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">$110,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Sales, customer service, logistics</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">$125,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Automation, data and network</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">$150,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Finance, people, training, management</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">$160,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Engine, chiller and water plant operators</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">$135,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Mechanics, electricians, lift and rack technicians</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">$125,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Security, cleaning and grounds</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">$72,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Teaching kitchen, tours and events</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">$78,000</td>
+<td>Farm</td>
+</tr>
+<tr>
+<td>Supermarket</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">$58,000</td>
+<td>Tenants</td>
+</tr>
+<tr>
+<td>Marketplace, 18 stalls</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">$55,000</td>
+<td>Tenants</td>
+</tr>
+<tr>
+<td>Food hall kitchens</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">$55,000</td>
+<td>Tenants</td>
+</tr>
+<tr>
+<td>Restaurant</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">$60,000</td>
+<td>Tenants</td>
+</tr>
+<tr>
+<td>Crop lab tenants</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">$140,000</td>
+<td>Tenants</td>
+</tr>
+<tr>
+<td>Food bank depot</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">$65,000</td>
+<td>Tenants</td>
+</tr>
+<tr>
+<td>Delivery drivers</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">$95,000</td>
+<td>Contractors</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>519</strong></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>One job is 1,900 paid hours a year. Shops and kitchens hire part-timers, so more people than this would work here.</li>
+<li>Farm crews cost $31 an hour with taxes and benefits. That is about $24 to $25 in pay.</li>
+<li>Some store and restaurant jobs would move from other businesses nearby. The farm jobs are the clearly new ones.</li>
+<li>We did not count jobs at suppliers, because that needs a regional economic model.</li>
+</ul>
+<h3>How they are counted</h3>
+<ul>
+<li><strong>Farm crews</strong> come from hours of work per kg of each crop, the same hours that drive labor cost in the workbook.</li>
+<li><strong>Supermarket</strong> uses <a href="https://fmi.org/our-research/food-industry-facts">industry averages</a> for sales per square foot and sales per hour worked.</li>
+<li><strong>Everyone else</strong> is a staffing plan, an estimate.</li>
+<li>The Jobs sheet checks that payroll fits inside the budget lines. It does, with room for parts, marketing and testing.</li>
+</ul>
+<h3>The number to doubt</h3>
+<p>This plan sells about 52,500 lb for each farm-company job. AeroFarms' Virginia farm was announced at <a href="https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/">more than 3 million lb a year</a> and <a href="https://foodinstitute.com/?p=533284">158 jobs</a>, or about 19,000 lb a job. So this farm must be <strong>2.8 times as productive per worker</strong>, thanks to cranes, taller halls and packing machines.</p>
+<p>If it were staffed at their rate, it would need about 880 people. Operating profit would drop to $12 million a year, too little to pay the loan. More jobs and a working business pull against each other here. The test hall has to prove the crew size as well as the yield.</p>
+<h3>Hiring over time</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th style="text-align: right;">Farm company jobs</th>
+<th>What is happening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2032</td>
+<td style="text-align: right;">27</td>
+<td>Growers, engineers and trainers hired early</td>
+</tr>
+<tr>
+<td>2033</td>
+<td style="text-align: right;">189</td>
+<td>Market opens, first halls planted</td>
+</tr>
+<tr>
+<td>2034</td>
+<td style="text-align: right;">266</td>
+<td>70% of full harvest</td>
+</tr>
+<tr>
+<td>2035</td>
+<td style="text-align: right;">300</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>2036</td>
+<td style="text-align: right;">317</td>
+<td>Full</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Building it</h3>
+<ul>
+<li>About 1.25 million hours of craft work, or 690 jobs lasting one year.</li>
+<li>About 170 workers on site on average over four years, and near 310 at the busiest.</li>
+<li>About 130 one-year jobs in design and management.</li>
+</ul>
+<p>These come from the labor share of each cost at $115 an hour with benefits. That works out to 2.5 hours a square foot. Estimates.</p></section><section class="part" id="ifc-model"><h2>IFC model</h2>
+<p>One IFC4 file, <a href="ifc/espalier-tower.ifc">espalier-tower.ifc</a>, 8,816 parts on 22 levels. It opens in Revit, Archicad, Solibri, BlenderBIM or the <a href="models.html">viewer on this site</a>.</p>
 <ul>
 <li><strong>Coordinates:</strong> metres. x runs east, y north, z up from the street. The tower's southwest corner is 0, 0.</li>
 <li><strong>Data:</strong> each part has a <code>Massing_Espalier</code> property set with its group, plus loads, areas, watts or ratings. Walls, slabs, columns and doors also carry the standard IFC sets.</li>
-<li><strong>Systems:</strong> 11 networks, such as chilled water, nutrient water, sprinklers, lamp power, and data and PoE.</li>
+<li><strong>Systems:</strong> 12 networks, such as chilled water, nutrient water, sprinklers, lamp power, and data and PoE.</li>
 <li><strong>Small file:</strong> equal parts share one shape, so 30 storeys fit in 6 MB.</li>
 </ul>
 <h3>Checks</h3>
 <ul>
 <li>The file passes IFC schema validation and Massing's rule check.</li>
-<li>2,219 close pairs of services, racks and structure tested: 0 collisions. Pipes through walls and slabs are counted as sleeves.</li>
+<li>2,469 close pairs of services, plant, racks and frame tested: 0 collisions. Pipes through walls and slabs are counted as sleeves.</li>
 <li>Growing surface in the model matches the sums within 1%.</li>
 </ul>
-<p>The collision check covers what is modeled. Small pipes, wiring, hangers and controls are not.</p></section><section class="part" id="drawings"><h2>Drawings</h2>
-<p>43 sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
+<p>The check also tests racks, plant and furniture against the frame. It covers what is modeled. Small pipes, wiring, hangers and controls are not.</p></section><section class="part" id="drawings"><h2>Drawings</h2>
+<p>46 sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -531,6 +926,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tr>
 <td><a href="drawings/G-004.pdf">G-004</a></td>
 <td>How the sun hits the building</td>
+</tr>
+<tr>
+<td><a href="drawings/G-005.pdf">G-005</a></td>
+<td>Who works here</td>
 </tr>
 <tr>
 <td><a href="drawings/C-101.pdf">C-101</a></td>
@@ -633,6 +1032,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <td>The nutrient water loop</td>
 </tr>
 <tr>
+<td><a href="drawings/AG-104.pdf">AG-104</a></td>
+<td>What it grows in a year</td>
+</tr>
+<tr>
 <td><a href="drawings/S-101.pdf">S-101</a></td>
 <td>Foundation plan</td>
 </tr>
@@ -655,6 +1058,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tr>
 <td><a href="drawings/M-201.pdf">M-201</a></td>
 <td>Heat and cooling flow</td>
+</tr>
+<tr>
+<td><a href="drawings/M-202.pdf">M-202</a></td>
+<td>Roof coolers and well, month by month</td>
 </tr>
 <tr>
 <td><a href="drawings/M-301.pdf">M-301</a></td>
@@ -801,6 +1208,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tr>
 <td><code>espalier/farm.py</code></td>
 <td>Crops, energy, water, glass, the town</td>
+</tr>
+<tr>
+<td><code>espalier/people.py</code></td>
+<td>Produce, buyers, jobs</td>
 </tr>
 <tr>
 <td><code>espalier/structure.py</code></td>

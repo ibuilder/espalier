@@ -1,5 +1,5 @@
 {
- "elements": 8731,
+ "elements": 8816,
  "classes": {
   "IfcBeam": 1,
   "IfcBuildingElementProxy": 237,
@@ -16,7 +16,7 @@
   "IfcCivilElement": 11,
   "IfcSensor": 264,
   "IfcChiller": 6,
-  "IfcCoolingTower": 6,
+  "IfcCoolingTower": 12,
   "IfcEngine": 3,
   "IfcHeatExchanger": 5,
   "IfcSolarDevice": 27,
@@ -24,10 +24,10 @@
   "IfcUnitaryEquipment": 468,
   "IfcElectricDistributionBoard": 5,
   "IfcFan": 1,
-  "IfcPump": 14,
+  "IfcPump": 15,
   "IfcCableCarrierSegment": 75,
   "IfcDuctSegment": 94,
-  "IfcPipeSegment": 979,
+  "IfcPipeSegment": 1057,
   "IfcTank": 20,
   "IfcAirTerminal": 42,
   "IfcFireSuppressionTerminal": 1730,
@@ -39,11 +39,12 @@
   "IfcTransportElement": 76
  },
  "systems": {
-  "Chilled water": 654,
+  "Chilled water": 648,
   "Nutrient water": 208,
   "Sprinklers": 2151,
   "Water": 47,
   "Drain and return": 142,
+  "Condenser water": 91,
   "Lighting power": 153,
   "Data and PoE": 523,
   "Fresh air and CO2": 121,

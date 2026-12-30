@@ -28,36 +28,49 @@ def harvest(prog=TOWER): return {k: n*surface(k)*CROPS[k]["y"] for k, n in floor
 # ---- energy
 FAN = .085; COP_E = 5.0; COP_A = .72                                        # fans and pumps as a share of lamp power; electric and absorption chillers
 ENG = dict(eff=.404, btu=3412/.404, heat=9.65e6/2970/3412, cost17=2350, om17=.014, co2=988)   # 3 MW lean-burn engine, US DOE fact sheet: heat is kWh of hot water per kWh of power
+# Hybrid roof coolers: a dry coil first, wet only when the air is too warm. Typical monthly mean air temperature near the site, C.
+AIR = [.6, 1.7, 5.1, 10.4, 15.8, 21.2, 24.6, 24.0, 20.3, 14.2, 8.6, 3.7]; T_DRY, T_WET, SPREAD = 5.0, 22.0, 5.0; DRY_FAN = .012   # all dry below 5 C, all wet above 22 C, hours spread 5 C around the mean; extra fan kWh per kWh shed dry
+def dry_month(m):
+    """Share of that month's heat the coolers shed without water."""
+    n = 0; w = 0
+    for i in range(-30, 31): z = i/10; g = math.exp(-z*z/2); T = AIR[m]+SPREAD*z; n += g; w += g*min(1, max(0, (T_WET-T)/(T_WET-T_DRY)))
+    return w/n
+DRY = [dry_month(m) for m in range(12)]
+from .sun import DAYS as _D
+DRY_YEAR = sum(a*b for a, b in zip(DRY, _D))/365
 def energy(prog=TOWER):
     n = floors(prog); lamp = {k: v*surface(k)*lamp_kwh(k)/1e6 for k, v in n.items()}; L = sum(lamp.values())                       # GWh
     nurs = .06*L; farm = L + nurs; fans = FAN*farm; g = areas(prog); bld = (g["podium"]*170 + count("lab", prog)*GFA_TOWER*220 + count("sky", prog)*GFA_TOWER*260 + g["tower"]*30 + g["basement"]*60)/1e6; cold = .035*harvest(prog)["greens"]*2.2/1e6 + .25
     cool_th = farm*1.04 + fans + .35*bld                                     # GWh of heat to remove
     use0 = farm + fans + bld + cold; peak = farm*1e6/(16*365)*.80/1000 + (fans+bld+cold)*1e6/8760/1000*1.4        # MW, with a fifth of the rooms dark at any hour
     p = pv(prog); gen_share = .90; x = use0*1.05
-    for _ in range(30): chp = gen_share*(x - p["gwh"]); ab = min(chp*ENG["heat"]*COP_A*.85, cool_th*.95); el = (cool_th-ab)/COP_E; x = use0 + el + ab*.03
+    for _ in range(30): chp = gen_share*(x - p["gwh"]); ab = min(chp*ENG["heat"]*COP_A*.85, cool_th*.95); el = (cool_th-ab)/COP_E; shed = cool_th+el+ab/COP_A; hyb = shed*DRY_YEAR*DRY_FAN; x = use0 + el + ab*.03 + hyb
     kg = harvest(prog)
     fuel = chp*1e6*ENG["btu"]/1e6                                            # MMBtu a year
-    return dict(lamp=lamp, lamps=L, nursery=nurs, fans=fans, building=bld, cold=cold, cooling=cool_th, absorption=ab, chillers=el+ab*.03, total=x, pv=p["gwh"], chp=chp, grid=x-chp-p["gwh"], peak=peak+el*1e6/8760/1000*1.3, fuel=fuel, heat=chp*ENG["heat"], co2_chp=chp*1e6*ENG["co2"]/2204.62/1000,
-        per_kg_greens=(lamp_kwh("greens")*(1+.06)*(1+FAN+1.04/COP_E*(1-ab/cool_th)))/CROPS["greens"]["y"], per_kg_greens_grid=(lamp_kwh("greens")*1.06*(1+FAN+1.04/COP_E))/CROPS["greens"]["y"])
+    return dict(lamp=lamp, lamps=L, nursery=nurs, fans=fans, building=bld, cold=cold, cooling=cool_th, absorption=ab, chillers=el+ab*.03+hyb, coolers=hyb, total=x, pv=p["gwh"], chp=chp, grid=x-chp-p["gwh"], peak=peak+el*1e6/8760/1000*1.3, fuel=fuel, heat=chp*ENG["heat"], co2_chp=chp*1e6*ENG["co2"]/2204.62/1000,
+        peak_shed=shed*1e6/8760*1.35, per_kg_greens=(lamp_kwh("greens")*(1+.06)*(1+FAN+1.04/COP_E*(1-ab/cool_th)+hyb/farm))/CROPS["greens"]["y"], per_kg_greens_grid=(lamp_kwh("greens")*1.06*(1+FAN+1.04/COP_E+hyb/farm))/CROPS["greens"]["y"])
 def pv(prog=TOWER):
-    aw = 25*42*1.45; roof = 700.; pod = 420.; car = 2600.; kwp = lambda a: a*.215; pr = .84                 # awnings on the south face, tower roof, podium edge, parking canopies
+    aw = 25*42*1.45; roof = 340.; pod = 420.; car = 2600.; kwp = lambda a: a*.215; pr = .84                 # awnings on the south face, tower roof clear of the coolers, podium edge, parking canopies
     g = (kwp(aw)*sun.year(35, 0)*.90 + kwp(roof+pod)*sun.year(10, 0) + kwp(car)*sun.year(7, 0))*pr/1e6; return dict(awning=aw, roof=roof, podium=pod, car=car, kwp=kwp(aw+roof+pod+car), gwh=g)
 # ---- water
 GAL = 3.785
-def water(prog=TOWER, own=True):
-    """Whole-building water balance, million litres a year. own=False is the all-grid case, with electric chillers only."""
+WELL_GPM = 45.0; WELL_USE = .80                                            # the state permit starts above 45 gallons a minute; pumped four hours in five
+def water(prog=TOWER, own=True, hybrid=True, well=True):
+    """Whole-building water balance, million litres a year, worked month by month. own=False is the all-grid case with electric chillers only."""
     kg = harvest(prog); veg = sum(kg.values()); need = kg["greens"]*3.0+kg["herbs"]*5+kg["berries"]*12+kg["mushrooms"]*2+(kg["tomato"]+kg["pepcuc"])*15; tr = (kg["greens"]*22+kg["herbs"]*40+kg["berries"]*60+(kg["tomato"]+kg["pepcuc"])*22)
     rain = (GFA_POD + 2600)*1.10*.85*1000; rain_used = rain*.70             # litres: 1.10 m of rain a year, 85% caught, 70% of that used before the tank overflows
     dom = (areas(prog)["podium"]*1.6 + 230*45)*365
     e = energy(prog); ab = e["absorption"] if own else 0; el = (e["cooling"]-ab)/COP_E
-    reject = e["cooling"] + el + ab/COP_A                                    # GWh a year sent to the cooling towers: room heat, chiller power, and the engine heat that drives the absorption machines
-    evap = reject*1e6*3.6/2.43*.85                                           # litres: 2.43 MJ evaporates a litre; 15% of the heat leaves dry in cold weather, an estimate
-    blow = evap/(5-1); tower = evap + blow                                   # five cycles of concentration
+    reject = e["cooling"] + el + ab/COP_A                                    # GWh a year sent to the roof: room heat, chiller power, and the engine heat that drives the absorption machines
     bleed = .05*(tr+need); farm = need + bleed                               # a twentieth of the nutrient water is dumped so salts do not build up, an estimate
-    ro = farm/.75; brine = ro - farm                                         # reverse osmosis passes three quarters; the rest feeds the cooling towers
-    city = ro - rain_used + max(0, tower - brine) + dom; sewer = dom*.95 + blow + bleed
-    R = dict(makeup=need, transpired=tr, condensate=tr*.90, rain=rain, rain_used=rain_used, domestic=dom, bleed=bleed, farm=farm, brine=brine, evap=evap, blowdown=blow, tower=tower, city=city, sewer=sewer, field=kg["greens"]*250+(veg-kg["greens"])*180); R = {k: v/1e6 for k, v in R.items()}
-    R["reject"] = reject; R["gpd"] = city/365/GAL; R["sewer_gpd"] = sewer/365/GAL; R["tower_gpm"] = tower/365/1440/GAL; R["mgal"] = city/GAL/1e6; R["sewer_mgal"] = sewer/GAL/1e6; return R
+    ro = farm/.75; brine = ro - farm                                         # reverse osmosis passes three quarters; the rest feeds the coolers when they run wet
+    evap = blow = tower = pumped = fresh = spill = 0.; months = []
+    for m, d in enumerate(sun.DAYS):
+        ev = reject*1e6*d/365*(1-(DRY[m] if hybrid else 0))*3.6/2.43*.85; bl = ev/(5-1); t = ev+bl; b_ = min(t, brine*d/365); w = min(t-b_, WELL_GPM*WELL_USE*1440*d*GAL) if well else 0.     # 2.43 MJ evaporates a litre; five cycles of concentration
+        evap += ev; blow += bl; tower += t; pumped += w; fresh += t-b_-w; spill += brine*d/365-b_; months.append((t/1e6, w/1e6, b_/1e6, (t-b_-w)/1e6))
+    city = ro - rain_used + fresh + dom; sewer = dom*.95 + blow + bleed + spill
+    R = dict(makeup=need, transpired=tr, condensate=tr*.90, rain=rain, rain_used=rain_used, domestic=dom, bleed=bleed, farm=farm, brine=brine, spill=spill, evap=evap, blowdown=blow, tower=tower, well=pumped, fresh=fresh, city=city, sewer=sewer, field=kg["greens"]*250+(veg-kg["greens"])*180); R = {k: v/1e6 for k, v in R.items()}
+    R["months"] = months; R["reject"] = reject; R["gpd"] = city/365/GAL; R["sewer_gpd"] = sewer/365/GAL; R["tower_gpm"] = tower/365/1440/GAL; R["mgal"] = city/GAL/1e6; R["sewer_mgal"] = sewer/GAL/1e6; return R
 # ---- the town
 TOWN_POP = 11000
 BASKET = {  # lb a person a year: (amount, crop, note)

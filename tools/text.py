@@ -6,8 +6,9 @@ F = json.load(open("docs/figures.json")); M = F["money"]; E = F["energy"]; W = F
 m = lambda v: f"${v/1e6:,.0f} million"; m1 = lambda v: f"${v/1e6:,.1f} million"; n0 = lambda v: f"{v:,.0f}"; pc = lambda v: "none" if isinstance(v, str) else f"{v*100:.1f}%"; ge = round(F["feeds"]["Lettuce and other greens"], -4); sf = sum(v for k, v in F["areas"].items() if k != "greenhouse")*p.SF
 def table(h, rows, right=()): return "| "+" | ".join(h)+" |\n| "+" | ".join("---:" if i in right else "---" for i in range(len(h)))+" |\n"+"\n".join("| "+" | ".join(map(str, r))+" |" for r in rows)+"\n"
 SRC = dict(usda="https://ers.usda.gov/publications/113622", cbpp="https://www.cbpp.org/blog/food-insecurity-remained-high-in-2024-administration-ends-data-collection-before-snap-cuts", nassau="https://lilifepolitics.com/?p=22761", li="https://patch.com/new-york/hauppauge/food-demand-li-cares-pantries-has-increased-30-2023-org", town="https://nlc.org/wp-content/uploads/2024/10/NLC100-Brief-1-Final-1.pdf", census="https://www.census.gov/library/stories/2020/05/america-a-nation-of-small-towns.html", veg="https://ers.usda.gov/data-products/charts-of-note/112836", lettuce="https://www.expanamarkets.com/insights/article/us-fresh-vegetable-consumption-declines-in-2024/", state="https://datarootlabs.com/blog/state-of-vertical-farming-2027", acres="https://verticalfarming.blog/80-acres-farms-shuts-down/", review="https://link.springer.com/article/10.1007/s13593-025-01055-w", energy="https://arpi.unipi.it/handle/11568/1297547", price="https://agfundernews.com/behind-the-greens-why-hydroponic-lettuce-is-not-competitive-yet", share="https://producebusiness.com/the-state-of-controlled-environmental-agriculture/", chp="https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf", psc="https://greencalculus.com/data/pseg-long-island-electricity-rates/", gas="https://commercialenergyadvisors.com/states/new-york/", rlb="https://www.irecruit.co/guides/high-rise-construction-cost", fmi="https://www.fmi.org/our-research/supermarket-facts", led="https://www.nature.com/articles/s41438-020-0283-7", glass="https://core.ac.uk/works/17488033", diffuse="https://edepot.wur.nl/692982", credits="https://www.grantthornton.com/insights/alerts/tax/2025/insights/energy-incentives-under-obbba-what-you-need-to-know", solar="https://www.seia.org/initiatives/finance-tax", mush="https://extension.psu.edu/specialty-mushrooms-on-the-rise-insights-from-the-2025-usda-report", numc="https://en.wikipedia.com/wiki/List_of_tallest_buildings_on_Long_Island", imports="https://ers.usda.gov/sites/default/files/_laserfiche/outlooks/114097/VGS-378.pdf?v=77857")
-SRC.update(dec="https://dec.ny.gov/environmental-protection/water/water-quantity", townwater="https://ecode360.com/15509137", nassewer="https://www.nassaucountyny.gov/1882/Wastewater-Management-Program", sewfee="https://www.nassaucountyny.gov/1874/Permits-Fees", tower="https://www.energy.gov/node/849241", sole="https://static1.squarespace.com/static/5b72eb5b8ab7222baffc8dbb/t/5d52bd9788d42a0001983acd/1565703580238/What+Does+Your+Water+Cost_+2019+CCE+8_9final+%28002%29.pdf", geo="https://dec.ny.gov/environmental-protection/water/water-quantity/water-well-contractor-program")
+SRC.update(nrel="https://www.nrel.gov/docs/fy18osti/70433.pdf", ordin="https://semspub.epa.gov/work/02/112793.pdf", plume="https://pubs.usgs.gov/wri/1990/4182/report.pdf", aero="https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/", aerojobs="https://foodinstitute.com/?p=533284", nassaupop="https://www.census.gov/quickfacts/nassaucountynewyork", fmi2="https://fmi.org/our-research/food-industry-facts", dec="https://dec.ny.gov/environmental-protection/water/water-quantity", townwater="https://ecode360.com/15509137", nassewer="https://www.nassaucountyny.gov/1882/Wastewater-Management-Program", sewfee="https://www.nassaucountyny.gov/1874/Permits-Fees", tower="https://www.energy.gov/node/849241", sole="https://static1.squarespace.com/static/5b72eb5b8ab7222baffc8dbb/t/5d52bd9788d42a0001983acd/1565703580238/What+Does+Your+Water+Cost_+2019+CCE+8_9final+%28002%29.pdf", geo="https://dec.ny.gov/environmental-protection/water/water-quantity/water-well-contractor-program")
 K3 = lambda v: f"{round(v, -3):,.0f}"; mg = lambda ml: f"{ml/3.785:.1f}"; DAY = lambda ml: f"{round(ml*1e6/365/3.785, -2):,.0f}"
+PR = F["produce"]; PT = PR["total"]; PC = PR["crops"]; J = F["jobs"]; BJ = F["build"]; LQ = F["labor"]; PL = F["water_plain"]; PN = F["water_nowell"]; k2 = lambda v: f"{round(v, -2):,.0f}"; mm = lambda v: f"{v/1e6:.1f} million"
 L = lambda k, t: f"[{t}]({SRC[k]})"
 hungry = M["foodlb"]/28.6
 PLAN = f"""# Espalier business plan
@@ -40,6 +41,11 @@ The average American city or town had {L('town', 'about 11,000 people')} in 2020
 
 **Nobody should grow a whole diet under lamps.** Every calorie for one person would take about {C['kwh_day']:.0f} kWh a day, ${C['cost']:.0f} of power at Long Island prices. For the town that is {C['mw']:.0f} megawatts, day and night. Grain, beans, potatoes, onions and most fruit stay in fields. The marketplace buys them from regional farms.
 
+## What it sells
+
+{table(['Crop', 'Sold, lb a year', 'People it covers'], [(c['name'], n0(round(c['sold'], -3)), k2(c['people'])) for c in PC.values()], (1, 2))}
+That is {k2(PT['day'])} lb a day. Grocers alone would take about {n0(round(PT['packs_day'], -3))} five-ounce packs a day, so sales matter as much as growing. The greens equal {PT['nassau']*100:.0f}% of what Nassau County eats.
+
 ## The building
 
 {table(['Part', 'What is there'], [('Two basements', 'Water tanks, cold store, water treatment, a small fish hall'), ('Ground floor', 'Supermarket, 18-stall marketplace, food bank depot, docks, engine room'), ('Second floor', 'Food hall, teaching kitchen, community hall, packing hall'), ('Podium roof', f"{n0(round(p.GH_M2, -1))} m² greenhouse for tomatoes, peppers and cucumbers"), ('Tower, floors 3 to 4', 'Nursery, mechanical floor'), ('Tower, floors 5 to 23', 'Nine tall growing halls: eight of greens, one of herbs, with a mechanical floor between'), ('Tower, floors 24 to 26', 'Strawberries, mushrooms, leased crop lab'), ('Top', 'Restaurant, lookout, rooftop plant')])}
@@ -68,11 +74,11 @@ That is a better plan, not a proof. **A skyscraper is still the most expensive w
 
 ## Water and sewer
 
-{table(['', 'Gallons a day'], [('City water bought', K3(W['gpd'])), ('of what is used, cooling towers', DAY(W['tower'])), ('of what is used, crops', DAY(W['farm'])), ('Sent to sewer', K3(W['sewer_gpd']))], (1,))}
-- **Source:** the Town of Hempstead main, plus rain and water caught off the cooling coils. There is no well in the design. A small one could supply part of the cooling water.
-- **Sewer:** the county system, with a discharge permit for tower drain and nutrient water.
-- **Cost:** about ${M['waterc']/1e6:.2f} million a year, an estimate.
-- **Risk:** the water district may not want a customer this large. Hybrid coolers that run dry in cool months could cut the biggest use about in half.
+{table(['', 'Gallons a day'], [('City water bought', K3(W['gpd'])), ('Pumped from a small well, for the roof coolers', K3(W['well']*1e6/365/3.785)), ('Sent to sewer', K3(W['sewer_gpd']))], (1,))}
+- **Coolers.** Twelve hybrid roof coolers run dry in cool weather. With plain cooling towers and no well the building would buy {K3(PL['gpd'])} gallons a day.
+- **Do they pay?** The well does. The coolers do not. They are there so the water district can say yes.
+- **Approvals.** The well stays at the 45 gallons a minute the state allows without its permit, but the county and town must still agree. The sewer needs a county discharge permit.
+- **Cost.** About ${M['waterc']/1e6:.2f} million a year, an estimate.
 
 ## Money
 
@@ -90,13 +96,18 @@ Nothing is funded and nobody has been asked.
 ## Steps
 
 {table(['When', 'Step', 'Go on only if'], [('2027 to mid-2028', 'Test hall in a rented warehouse', 'Greens sell at $7 a lb or more, at 80 kg a m²'), ('2027 to 2029', 'Contracts, land, rezoning, utility letters', 'Most of the greens are under contract'), ('2028 to 2029', 'Design and full-scale fire test of loaded racks', 'The fire official accepts tall halls'), ('2030', 'Close the loan, dig', 'Costs hold within 10%'), ('2033', 'Market opens, first halls planted', ''), ('2036', 'Full harvest', '')])}
-## People
+## People and jobs
 
-About {n0(round(M['labor']/31/1900, -1))} farm jobs, from tray technicians to growers, at an average of $31 an hour with benefits. Add building, office, market and restaurant staff. Cranes do the lifting, so many jobs suit people who cannot do field work. Hire the head grower, the food safety lead and the sales lead during the test hall.
+{table(['', 'Full-time jobs'], [('Farm crews', f"{J['by']['Farm']:.0f}"), ('Growers, food safety, sales, technicians, management', f"{J['by']['Farm office']:.0f}"), ('Plant operators, repairs, security, teaching', f"{J['by']['Building']:.0f}"), ('Supermarket, stalls, kitchens, lab, food bank', f"{J['by']['Tenants']:.0f}"), ('Delivery drivers', f"{J['by']['Contractors']:.0f}"), ('**Total**', f"**{J['total']:.0f}**")], (1,))}
+Building it takes about {BJ['craft_hours']/1e6:.2f} million craft hours, an average of {round(BJ['avg'], -1):.0f} workers on site for four years.
+
+**The crew size is the weakest number in this plan.** It needs each worker to be {LQ['ratio']:.1f} times as productive as the plan for {L('aero', "AeroFarms' Virginia farm")}. At their rate the farm would need about {round(LQ['need'], -1):.0f} people, and profit would drop to {m(CASE["Staffed at AeroFarms' Virginia rate"]['noi'])}, too little to pay the loan. The test hall must prove it.
+
+Hire the head grower, the food safety lead and the sales lead during the test hall.
 
 ## Main risks
 
-{table(['Risk', 'What we do about it'], [('Greens price falls 15%', f"Profit drops to {m(CASE['Greens price 15% lower']['noi'])} and owners lose money. Fix prices in contracts before building"), ('Yield comes in low', 'Prove it for a year in the test hall'), ('Fire rules block 17-tier halls', 'Test first. Fallback is 5 m halls, which lose money at high-rise prices'), ('Power, gas, water or sewer cannot serve the site', 'Letters from all four before land'), ('The town says no to a tower', f"The tallest building in the county is {L('numc', '91 m')}, in the same hamlet. This one is 151 m. Look at denser towns too"), ('Plant disease', 'Halls are sealed from each other; water loops are split by mechanical floor')])}
+{table(['Risk', 'What we do about it'], [('Greens price falls 15%', f"Profit drops to {m(CASE['Greens price 15% lower']['noi'])} and owners lose money. Fix prices in contracts before building"), ('Yield comes in low', 'Prove it for a year in the test hall'), ('The farm needs more workers than planned', 'Time every task in the test hall. Buy the cranes and packing line only after that'), ('Fire rules block 17-tier halls', 'Test first. Fallback is 5 m halls, which lose money at high-rise prices'), ('Power, gas, water or sewer cannot serve the site', 'Letters from all four before land'), ('The town says no to a tower', f"The tallest building in the county is {L('numc', '91 m')}, in the same hamlet. This one is 151 m. Look at denser towns too"), ('Plant disease', 'Halls are sealed from each other; water loops are split by mechanical floor')])}
 ## What has not been done
 
 No architect, engineer, code official, grower, lender or buyer has reviewed this. The parcel is made up. Prices marked as estimates in the workbook are judgment. This is not investment advice.
@@ -145,47 +156,76 @@ Trays flood for a few minutes, then drain. If a pump fails, roots stay damp for 
 
 Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.
 """),
-("04-water-and-sewer", "Water and sewer", f"""The building buys about **{K3(W['gpd'])} gallons of city water a day**, {W['mgal']:.0f} million a year. About {W['tower']/(W['tower']+W['farm']+W['domestic'])*100:.0f}% of what it uses goes to the cooling towers, not the plants.
+("04-what-it-feeds", "What it grows and feeds", f"""In a full year the building sells **{mm(PT['sold'])} lb of food**, about {k2(PT['day'])} lb every day.
 
-{table(['Use', 'Gallons a day', 'Million gallons a year'], [('Cooling towers', DAY(W['tower']), mg(W['tower'])), ('Farm, new water', DAY(W['farm']), mg(W['farm'])), ('Market, kitchens, staff, visitors', DAY(W['domestic']), mg(W['domestic'])), ('**Total used**', '**'+DAY(W['tower']+W['farm']+W['domestic'])+'**', '**'+mg(W['tower']+W['farm']+W['domestic'])+'**'), ('Less rain caught and used', DAY(W['rain_used']), mg(W['rain_used'])), ('**Bought from the city**', '**'+DAY(W['city'])+'**', '**'+mg(W['city'])+'**')], (1, 2))}
-The waste stream from water cleaning, {DAY(W['brine'])} gallons a day, feeds the cooling towers. It is counted once.
+{table(['Crop', 'Grown, lb', 'Sold, lb', 'Sold a day, lb', 'Servings a year', 'People it covers'], [(c['name'], n0(round(c['grown'], -3)), n0(round(c['sold'], -3)), n0(round(c['day'], -1)), mm(c['servings']), k2(c['people'])) for c in PC.values()]+[('**Total**', n0(round(PT['grown'], -3)), n0(round(PT['sold'], -3)), n0(round(PT['day'], -1)), mm(PT['servings']), '')], (1, 2, 3, 4, 5))}
+"People it covers" means everyone in that group could eat as much of that food as the average American does. The groups overlap, so do not add them up.
+
+## The greens, hall by hall
+
+{table(['Crop', 'Halls', 'Sold, lb a year'], [(n, h, n0(round(v, -3))) for n, h, v in PR['plan']], (1, 2))}
+This is a planting plan, with every hall at the same average yield. Real yields differ: spinach is slower than lettuce. Any hall can switch crops within weeks.
+
+## Where the greens go
+
+{table(['Buyer', 'Share', 'Lb a year'], [(n, f"{PR['channels'][k]/PC['greens']['sold']*100:.0f}%", mm(PR['channels'][k])) for n, k in (('Grocery chains, packed', 'grocery'), ('Restaurants, schools, hospitals', 'food_service'), ('The supermarket downstairs', 'own_store'), ('Food banks, at cost', 'food_bank'))], (1, 2))}
+- **Packs.** Grocers would take about {n0(round(PT['packs_day'], -3))} five-ounce packs a day. That is the real test of this business.
+- **Share of the county.** The greens equal {PT['nassau']*100:.0f}% of what {L('nassaupop', "Nassau County's 1.4 million people")} eat. One building cannot win that much of one county, so it must also sell in Queens, Brooklyn and Suffolk.
+- **Trucks.** Three or four truckloads leave each day.
+- **Food banks.** {mm(PR['channels']['food_bank'])} lb a year. By the usual 1.2 lb a meal that counts as {mm(PT['meals'])} meals, but only by weight.
+- **Loss.** About {mm(PT['waste'])} lb is trimmed or unsold each year. It goes to the digester or to compost.
+
+## What it does not feed
+
+Greens are mostly water. Everything sold here holds the full calories of only about {k2(PT['kcal_people'])} people. It gives vitamins and fiber, not a diet.
+"""),
+("05-water-and-sewer", "Water and sewer", f"""The building buys about **{K3(W['gpd'])} gallons of city water a day**, {W['mgal']:.1f} million a year. A small well pumps about {DAY(W['well'])} more for the roof coolers.
+
+{table(['Use', 'Gallons a day', 'Million gallons a year'], [('Roof coolers', DAY(W['tower']), mg(W['tower'])), ('Farm, new water', DAY(W['farm']), mg(W['farm'])), ('Market, kitchens, staff, visitors', DAY(W['domestic']), mg(W['domestic'])), ('**Total used**', '**'+DAY(W['tower']+W['farm']+W['domestic'])+'**', '**'+mg(W['tower']+W['farm']+W['domestic'])+'**'), ('Less well water', DAY(W['well']), mg(W['well'])), ('Less rain caught and used', DAY(W['rain_used']), mg(W['rain_used'])), ('**Bought from the city**', '**'+DAY(W['city'])+'**', '**'+mg(W['city'])+'**')], (1, 2))}
+Reject water from the water-cleaning plant feeds the coolers when they run wet. In cold months some of it goes to the sewer instead, about {DAY(W['spill'])} gallons a day on average.
 
 ## Water inside the farm
 
-The plants breathe out {DAY(W['transpired'])} gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. That is why the farm needs only {DAY(W['farm'])} gallons of new water a day.
+The plants breathe out {DAY(W['transpired'])} gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. So the farm needs only {DAY(W['farm'])} gallons of new water a day.
 
-The same crops in a field would take about {W['field']/3.785:.0f} million gallons a year. Even with the cooling towers, this building uses about {(1-W['city']/W['field'])*100:.0f}% less.
+The same crops in a field would take about {W['field']/3.785:.0f} million gallons a year. This building takes {(1-(W['city']+W['well'])/W['field'])*100:.0f}% less, well water included.
 
-## Why the cooling towers drink so much
+## Hybrid roof coolers
 
-Every kilowatt-hour of lamp power ends up as heat. The towers get rid of {W['reject']:.0f} million kWh of heat a year by {L('tower', 'evaporating water')}. Evaporation takes {mg(W['evap'])} million gallons. Another {mg(W['blowdown'])} million is drained off so minerals do not build up.
+Every kilowatt-hour of lamp power ends up as heat. The roof gets rid of {W['reject']:.0f} million kWh of it a year. Plain cooling towers do that by {L('tower', 'evaporating water')}, all year.
 
-Running chillers on engine heat saves power but costs water. With electric chillers alone, the towers would need about {(1-f.water(own=False)['tower']/W['tower'])*100:.0f}% less.
+The twelve hybrid coolers have a dry coil that works first. Water is sprayed only when the air is too warm. In this model they are all dry below 5 °C and all wet above 22 °C, and shed {F['dry_year']*100:.0f}% of the year's heat without water. A US national lab that tried the idea on its data center {L('nrel', 'halved its water use in the first year')}. Its climate is drier than Long Island's, so test this with a full weather file.
 
-**The best way to cut this** is hybrid coolers that run dry in cool months. They could roughly halve tower water, for more roof space, more cost and a little more power. They are not in the design or the budget yet.
+{table(['', 'Plain towers, no well', 'Hybrid, no well', 'Hybrid and well'], [('City water, gallons a day', K3(PL['gpd']), K3(PN['gpd']), K3(W['gpd'])), ('Well water, gallons a day', '0', '0', K3(W['well']*1e6/365/3.785)), ('Sent to sewer, gallons a day', K3(PL['sewer_gpd']), K3(PN['sewer_gpd']), K3(W['sewer_gpd'])), ('Building cost, all in', m1(CASE['Plain cooling towers, no well']['t26']), m1(CASE['Hybrid coolers, no well']['t26']), m1(M['t26'])), ('Operating profit a year', f"${CASE['Plain cooling towers, no well']['noi']/1e6:.2f} million", f"${CASE['Hybrid coolers, no well']['noi']/1e6:.2f} million", f"${M['noi']/1e6:.2f} million"), ("Owners' return a year", pc(CASE['Plain cooling towers, no well']['irr']), pc(CASE['Hybrid coolers, no well']['irr']), pc(M['irr']))], (1, 2, 3))}
+**The coolers do not pay for themselves.** They add about {m1(CASE['Hybrid coolers, no well']['t26']-CASE['Plain cooling towers, no well']['t26'])} with design and contingency, and the water they save is worth about the same as the extra fan power. The reason to buy them is supply: a water district is far more likely to say yes to {K3(W['gpd'])} gallons a day than to {K3(PL['gpd'])}.
 
-## Where it comes from
+**The well does pay.** It adds about {m1(M['t26']-CASE['Hybrid coolers, no well']['t26'])} with design and contingency, and saves about ${(M['noi']-CASE['Hybrid coolers, no well']['noi'])/1e3:,.0f},000 a year.
+
+Both have an on and off switch on the Inputs sheet.
+
+## The small well
+
+- **Size.** 45 gallons a minute, the most the state allows on one property {L('dec', 'before it asks for a Long Island well permit')}. It is pumped about four hours in five.
+- **Use.** Roof coolers only. It never touches crops, kitchens or taps. Its pipes are separate and marked.
+- **Season.** It works hardest from April to October. In winter the coolers need almost no water.
+- **County rule.** Nassau's ordinance was written {L('ordin', 'to stop private drinking-water wells where public water is available')}. It does not clearly speak to a cooling well. Ask the county health department and the town water department first.
+- **Pollution.** Parts of Nassau's aquifer carry {L('plume', 'industrial solvents')}. A polluted well would put solvents into the air at the roof, and pumping can move a plume. Test before drilling the real well.
+- **Fallback.** If the answer is no, city water takes over. The building then buys {K3(PN['gpd'])} gallons a day.
+
+## Where the rest comes from
 
 - **City main.** The {L('townwater', "Town of Hempstead's Department of Water")} serves East Meadow. Its water comes from wells in {L('sole', "Long Island's aquifer")}. An 8-inch main enters from the street.
 - **Rain.** The roofs and parking canopies catch about {mg(W['rain'])} million gallons a year. A 700 m³ tank in the lower basement holds it.
 - **Condensate.** {mg(W['condensate'])} million gallons a year off the cooling coils, in its own tank.
 
-## Is there a well?
-
-**No. The design has no well.** Three ways to add one:
-
-{table(['Well', 'What it would do', 'What it takes'], [('Small, 45 gallons a minute or less', f"Up to 64,800 gallons a day, about {64800/(W['tower']*1e6/365/3.785)*100:.0f}% of cooling-tower water", 'Below the size that needs a state Long Island well permit. Driller reports and local approval still apply'), ('Large supply well', f"All tower water, {W['tower_gpm']:.0f} gallons a minute on average and roughly twice that on hot days", 'A state permit, pumping tests and a case for taking aquifer water'), ('Open-loop cooling wells', 'Send heat into the aquifer and return the same water. Nearly no water used up', f"About {W['reject']*1e6/8760/11.63*4.403/1000:.1f} thousand gallons a minute at a 10 °C rise. Many wells, a state permit, and likely too much for four acres")])}
-The state regulates Long Island wells {L('dec', 'over 45 gallons a minute')} on one property. The rule {L('geo', 'covers open-loop cooling wells')} too. The first one is worth asking about. Water for crops would still be cleaned and tested.
-
 ## Sewer
 
 About **{K3(W['sewer_gpd'])} gallons a day** leaves for the public sewer through an 8-inch line. The rest evaporates or leaves in the food.
 
-{table(['Source', 'Gallons a day', 'What is in it'], [('Cooling-tower drain', DAY(W['blowdown']), 'Minerals, treatment chemicals'), ('Restrooms, kitchens, cleaning', DAY(W['domestic']*.95), 'Ordinary sewage; kitchens drain through grease traps'), ('Spent nutrient water', DAY(W['bleed']), 'Nitrogen, phosphorus, potassium salts')], (1,))}
+{table(['Source', 'Gallons a day', 'What is in it'], [('Cooler drain and winter reject water', DAY(W['blowdown']+W['spill']), 'Minerals, treatment chemicals'), ('Spent nutrient water', DAY(W['bleed']), 'Nitrogen, phosphorus, potassium salts'), ('Restrooms, kitchens, cleaning', DAY(W['domestic']*.95), 'Ordinary sewage; kitchens drain through grease traps')], (1,))}
 - **Where it goes.** Nassau County's system, most likely the Cedar Creek plant in Wantagh. Confirm this first. The county's two big plants each treat {L('nassewer', 'about 58 million gallons a day')} and are allowed 70 and 72, so space at the plant is not the problem. The local pipe might be.
-- **Permit.** Tower drain and nutrient water are not household sewage. Expect a county {L('sewfee', 'industrial waste discharge permit')}, a meter and a sampling point.
+- **Permit.** Cooler drain and nutrient water are not household sewage. Expect a county {L('sewfee', 'industrial waste discharge permit')}, a meter and a sampling point.
 - **Never to the ground.** Nitrogen is already a problem in the aquifer people drink from. No septic system, no drain field.
-- **Better:** strip and reuse the nutrients first. Priced later.
 
 ## Storm water
 
@@ -195,9 +235,9 @@ Roofs drain to the rain tank. The tank overflow, paving and plaza drain to rain 
 
 About ${M['waterc']/1e6:.2f} million a year for water and sewer together, at $6 and $10 per 1,000 gallons. Both prices are estimates.
 
-These are yearly averages from published rules of thumb, not a plumbing design. A summer day could need half again as much.
+These are averages from published rules of thumb, not a plumbing design. Sheets P-201 and M-202 show the flows and the months.
 """),
-("05-energy", "Energy", f"""{table(['Use', 'Million kWh a year'], [('Crop lamps', f"{E['lamps']:.1f}"), ('Nursery', f"{E['nursery']:.1f}"), ('Fans and pumps', f"{E['fans']:.1f}"), ('Chillers', f"{E['chillers']:.1f}"), ('Market and building', f"{E['building']:.1f}"), ('Cold rooms', f"{E['cold']:.1f}"), ('**Total**', f"**{E['total']:.1f}**")], (1,))}
+("06-energy", "Energy", f"""{table(['Use', 'Million kWh a year'], [('Crop lamps', f"{E['lamps']:.1f}"), ('Nursery', f"{E['nursery']:.1f}"), ('Fans and pumps', f"{E['fans']:.1f}"), ('Chillers and roof coolers', f"{E['chillers']:.1f}"), ('Market and building', f"{E['building']:.1f}"), ('Cold rooms', f"{E['cold']:.1f}"), ('**Total**', f"**{E['total']:.1f}**")], (1,))}
 The highest load is about {E['peak']:.0f} megawatts. The yearly total is about what 7,000 average American homes use.
 
 ## Where the power comes from
@@ -232,7 +272,7 @@ It can. One port gives up to 71 watts and a square metre of greens needs about {
 
 About {n0(round(E['co2_chp'], -2))} metric tons of CO2 a year, near {E['co2_chp']*1000/sum(F['harvest'].values()):.1f} kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.
 """),
-("06-structure-and-reuse", "Structure and reuse", f"""Concrete frame. Two cores at the ends hold the stairs, lifts and pipes and resist the wind, so the 42 by 28 m hall between them has only six columns.
+("07-structure-and-reuse", "Structure and reuse", f"""Concrete frame. Two cores at the ends hold the stairs, lifts and pipes and resist the wind, so the 42 by 28 m hall between them has only six columns.
 
 {table(['', ''], [('Slab', '350 mm, post-tensioned, with drop panels'), ('Floor strength', '12 kPa, 250 lb a sq ft'), ('Full racks', '5.1 kPa on average'), ('Sway at the top in design wind', f"{F['structure']['drift2']:.0f} mm, first-pass estimate"), ('Mat foundation', f"66 by 38 m, 2.8 m thick, {n0(F['foundation']['concrete'])} m³")])}
 ## Reuse
@@ -242,7 +282,39 @@ Brackets for the first new floor are cast into the outer columns. Doorways at th
 
 These are hand formulas. A structural engineer must redo them.
 """),
-("07-models", "IFC model", f"""One IFC4 file, [espalier-tower.ifc](../ifc/espalier-tower.ifc), {n0(B['elements'])} parts on {B['storeys']} levels. It opens in Revit, Archicad, Solibri, BlenderBIM or the [viewer on this site](../models.html).
+("08-jobs", "Jobs", f"""Once the farm is full, about **{J['total']:.0f} full-time jobs** sit in and around the building. About **{J['own']:.0f}** are on the farm company's own payroll.
+
+{table(['Work', 'Jobs', 'Cost per job, with benefits', 'Employer'], [(n, f"{c:.0f}", f"${w:,.0f}", {'Farm office': 'Farm', 'Building': 'Farm'}.get(who, who)) for n, c, w, who, why in J['rows']]+[('**Total**', f"**{J['total']:.0f}**", '', '')], (1, 2))}
+- One job is 1,900 paid hours a year. Shops and kitchens hire part-timers, so more people than this would work here.
+- Farm crews cost $31 an hour with taxes and benefits. That is about $24 to $25 in pay.
+- Some store and restaurant jobs would move from other businesses nearby. The farm jobs are the clearly new ones.
+- We did not count jobs at suppliers, because that needs a regional economic model.
+
+## How they are counted
+
+- **Farm crews** come from hours of work per kg of each crop, the same hours that drive labor cost in the workbook.
+- **Supermarket** uses {L('fmi2', 'industry averages')} for sales per square foot and sales per hour worked.
+- **Everyone else** is a staffing plan, an estimate.
+- The Jobs sheet checks that payroll fits inside the budget lines. It does, with room for parts, marketing and testing.
+
+## The number to doubt
+
+This plan sells about {k2(LQ['ours'])} lb for each farm-company job. AeroFarms' Virginia farm was announced at {L('aero', 'more than 3 million lb a year')} and {L('aerojobs', '158 jobs')}, or about {k2(LQ['theirs'])} lb a job. So this farm must be **{LQ['ratio']:.1f} times as productive per worker**, thanks to cranes, taller halls and packing machines.
+
+If it were staffed at their rate, it would need about {round(LQ['need'], -1):.0f} people. Operating profit would drop to {m(CASE["Staffed at AeroFarms' Virginia rate"]['noi'])} a year, too little to pay the loan. More jobs and a working business pull against each other here. The test hall has to prove the crew size as well as the yield.
+
+## Hiring over time
+
+{table(['Year', 'Farm company jobs', 'What is happening'], [('2032', '27', 'Growers, engineers and trainers hired early'), ('2033', '189', 'Market opens, first halls planted'), ('2034', '266', '70% of full harvest'), ('2035', '300', '90%'), ('2036', '317', 'Full')], (1,))}
+## Building it
+
+- About {BJ['craft_hours']/1e6:.2f} million hours of craft work, or {round(BJ['craft'], -1):.0f} jobs lasting one year.
+- About {round(BJ['avg'], -1):.0f} workers on site on average over four years, and near {round(BJ['peak'], -1):.0f} at the busiest.
+- About {round(BJ['pro'], -1):.0f} one-year jobs in design and management.
+
+These come from the labor share of each cost at $115 an hour with benefits. That works out to {BJ['per_sf']:.1f} hours a square foot. Estimates.
+"""),
+("09-models", "IFC model", f"""One IFC4 file, [espalier-tower.ifc](../ifc/espalier-tower.ifc), {n0(B['elements'])} parts on {B['storeys']} levels. It opens in Revit, Archicad, Solibri, BlenderBIM or the [viewer on this site](../models.html).
 
 - **Coordinates:** metres. x runs east, y north, z up from the street. The tower's southwest corner is 0, 0.
 - **Data:** each part has a `Massing_Espalier` property set with its group, plus loads, areas, watts or ratings. Walls, slabs, columns and doors also carry the standard IFC sets.
@@ -252,23 +324,23 @@ These are hand formulas. A structural engineer must redo them.
 ## Checks
 
 - The file passes IFC schema validation and Massing's rule check.
-- {n0(K['tested'])} close pairs of services, racks and structure tested: {K['clashes']} collisions. Pipes through walls and slabs are counted as sleeves.
+- {n0(K['tested'])} close pairs of services, plant, racks and frame tested: {K['clashes']} collisions. Pipes through walls and slabs are counted as sleeves.
 - Growing surface in the model matches the sums within 1%.
 
-The collision check covers what is modeled. Small pipes, wiring, hangers and controls are not.
+The check also tests racks, plant and furniture against the frame. It covers what is modeled. Small pipes, wiring, hangers and controls are not.
 """),
-("08-drawings", "Drawings", f"{len(DR)} sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.\n\n"+table(["Sheet", "Title"], [(f"[{a}](../drawings/{a}.pdf)", b) for a, b in DR])),
-("09-thesis", "From thesis to tower", f"""This project starts from Matthew Emma's 2021 Georgetown thesis, *The Conversion of Retail Using the Vertical Farm Method of Indoor Agriculture*. Its last pages look ahead to "a thirty story (or more) size vertical farm". This is that building, with the numbers done again.
+("10-drawings", "Drawings", f"{len(DR)} sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.\n\n"+table(["Sheet", "Title"], [(f"[{a}](../drawings/{a}.pdf)", b) for a, b in DR])),
+("11-thesis", "From thesis to tower", f"""This project starts from Matthew Emma's 2021 Georgetown thesis, *The Conversion of Retail Using the Vertical Farm Method of Indoor Agriculture*. Its last pages look ahead to "a thirty story (or more) size vertical farm". This is that building, with the numbers done again.
 
 {table(['Item', 'Thesis', 'Espalier', 'Why'], THESIS)}
 What held up: the site logic, the market downstairs, rain capture, grey water, and the idea that a farm can be a kind of real estate. What did not: the energy sums, the operating costs, and the tenants.
 """),
-("10-code", "Code and rebuilding", """| Path | What it holds |
+("12-code", "Code and rebuilding", """| Path | What it holds |
 | --- | --- |
 | `espalier/program.py` | Site, floors, rooms, rack layout. Change this first |
 | `espalier/sun.py` | Sun on every face, by month |
 | `espalier/farm.py` | Crops, energy, water, glass, the town |
-| `espalier/structure.py` | Wind, columns, slab, foundation |
+| `espalier/people.py` | Produce, buyers, jobs |\n| `espalier/structure.py` | Wind, columns, slab, foundation |
 | `espalier/model.py`, `geo.py` | The IFC model |
 | `proforma.py` | The workbook, and every what-if run |
 | `draw.py` | The drawing set |
@@ -311,7 +383,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 ## At a glance
 
-{table(['', ''], [('Height', '151 m, as tall as 30 storeys'), ('Growing surface', f"{sum(F['canopy'].values())/4047:.0f} acres stacked on a four-acre site"), ('Food', f"{M['sold']/1e6:.1f} million lb a year, including greens for about {n0(ge)} people"), ('Power', f"{E['total']:.0f} million kWh a year, {E['chp']/E['total']*100:.0f}% from its own gas engines, {E['pv']/E['total']*100:.0f}% from solar"), ('Water', f"{K3(W['gpd'])} gallons a day from the city, {K3(W['sewer_gpd'])} to the sewer"), ('Cost', m(M['t26'])+' in 2026 dollars'), ('Operating profit', m(M['noi'])+' in a full year, before loan payments'), ('Return to owners', f"{pc(M['irr'])} a year in the base plan, {pc(CASE['Grants cover 15%, loan at 5.25%']['irr'])} with grants and cheap loans")])}
+{table(['', ''], [('Height', '151 m, as tall as 30 storeys'), ('Growing surface', f"{sum(F['canopy'].values())/4047:.0f} acres stacked on a four-acre site"), ('Food', f"{M['sold']/1e6:.1f} million lb a year, including greens for about {n0(ge)} people"), ('Power', f"{E['total']:.0f} million kWh a year, {E['chp']/E['total']*100:.0f}% from its own gas engines, {E['pv']/E['total']*100:.0f}% from solar"), ('Water', f"{K3(W['gpd'])} gallons a day from the city, {K3(W['well']*1e6/365/3.785)} from a small well, {K3(W['sewer_gpd'])} to the sewer"), ('Jobs', f"About {J['total']:.0f} full-time, {J['own']:.0f} of them on the farm's payroll"), ('Cost', m(M['t26'])+' in 2026 dollars'), ('Operating profit', m(M['noi'])+' in a full year, before loan payments'), ('Return to owners', f"{pc(M['irr'])} a year in the base plan, {pc(CASE['Grants cover 15%, loan at 5.25%']['irr'])} with grants and cheap loans")])}
 ## What we found
 
 - **It runs at a profit, but it is a poor investment without help.** The same racks in a tall warehouse cost about half as much.
@@ -323,12 +395,12 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 ## Guide
 
-{table(['Page', ''], [(f"[{t}](docs/guide/{s}.md)", d) for (s, t, _), d in zip(PAGES, ('Size, numbers and how the design changed', 'Where the sun lands and which glass to use', 'Crops, yields and hydroponics', 'How much, from where, wells, and what goes to the sewer', 'Cogeneration, solar, PoE and carbon', 'Frame, wind and the five lives of a hall', 'What is in the IFC file and how it was checked', 'Every sheet', 'What changed since the 2021 thesis', 'Files and how to rebuild'))])}
+{table(['Page', ''], [(f"[{t}](docs/guide/{s}.md)", d) for (s, t, _), d in zip(PAGES, ('Size, numbers and how the design changed', 'Where the sun lands and which glass to use', 'Crops, yields and hydroponics', 'Pounds, servings, buyers and how many people it covers', 'How much, from where, the well, the coolers and the sewer', 'Cogeneration, solar, PoE and carbon', 'Frame, wind and the five lives of a hall', 'Who works here, how it was counted, and the number to doubt', 'What is in the IFC file and how it was checked', 'Every sheet', 'What changed since the 2021 thesis', 'Files and how to rebuild'))])}
 [Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
 
 ## Rebuild
 
-See [Code and rebuilding](docs/guide/10-code.md).
+See [Code and rebuilding](docs/guide/12-code.md).
 
 ## License
 
@@ -340,7 +412,7 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 
 ## Built and checked
 
-{table(['Item', 'What exists', 'What is checked'], [('IFC model', f"{n0(B['elements'])} parts on {B['storeys']} levels", 'Schema and Massing rules, no collisions among modeled parts, growing surface matches the sums'), ('Services', f"{len(B['systems'])} networks", 'Joined to risers, clear of structure and racks'), ('Drawings', f'{len(DR)} sheets', 'Every sheet opens and has content'), ('Pro forma', '12 sheets, live formulas', 'No formula errors; matches the website'), ('Engineering sums', 'Sun, crops, energy, water, wind, columns, mat', 'Against hand cases and published ranges'), ('Website', '3D view, IFC viewer, drawings, guide, plan', 'Every page on a desktop and a phone')])}
+{table(['Item', 'What exists', 'What is checked'], [('IFC model', f"{n0(B['elements'])} parts on {B['storeys']} levels", 'Schema and Massing rules, no collisions among pipes, plant, racks and frame, growing surface matches the sums'), ('Services', f"{len(B['systems'])} networks", 'Joined to risers, clear of structure and racks'), ('Drawings', f'{len(DR)} sheets', 'Every sheet opens and has content'), ('Pro forma', '14 sheets, live formulas', 'No formula errors; matches the website'), ('Engineering sums', 'Sun, crops, energy, water, wind, columns, mat', 'Against hand cases and published ranges'), ('Website', '3D view, IFC viewer, drawings, guide, plan', 'Every page on a desktop and a phone')])}
 ## Draft: real numbers, weak footing
 
 - **Prices.** Building cost, racks and most unit prices are estimates. The Inputs sheet marks which have a source.
@@ -348,7 +420,7 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 - **Energy per kg.** Better than most published farms. It rests on lamps near the best sold today.
 - **Greens price.** The model sells about 15 million lb a year at $7.05 on average. No buyer has agreed.
 - **Structure.** Hand formulas. No computer model, no earthquake check, no soil borings.
-- **Water.** Yearly balance from rules of thumb. Peak-day flow, water quality and utility capacity are not checked. Hybrid coolers and a well are options, not in the design.
+- **Crew size.** Each worker must sell 2.8 times as much as at the best-documented large farm.\n- **Water.** Monthly balance from rules of thumb and average temperatures. Peak-day flow, water quality and utility capacity are not checked.\n- **Well.** No test well, no water sample, and no word from the county or town.\n- **Roof airflow.** Twelve coolers stand close together behind a screen. Nobody has checked that they do not breathe their own warm air.
 - **Weather.** Typical monthly sun, not a full-year weather file.
 - **Site.** The parcel is made up. Water, gas and power service are guesses.
 

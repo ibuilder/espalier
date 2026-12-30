@@ -16,7 +16,7 @@ For leafy greens in a building, yes.
 - **Water.** A 2025 review puts lettuce at [about 140 g grown per litre](https://link.springer.com/article/10.1007/s13593-025-01055-w), or 7 litres a kg. Here the crops breathe out 191 million litres a year and the cooling coils catch about 172 million of it for reuse.
 - **Weight.** No soil means racks average 5.1 kPa across the hall, well under the floor's 12.
 - **Cleanliness.** No soil pests, so no need for the pesticides the thesis worried about.
-- **The price is power.** Published farms use [10 to 18 kWh a kg](https://arpi.unipi.it/handle/11568/1297547). This design counts on 8.3. That is good, not normal.
+- **The price is power.** Published farms use [10 to 18 kWh a kg](https://arpi.unipi.it/handle/11568/1297547). This design counts on 8.4. That is good, not normal.
 
 ## Watering
 

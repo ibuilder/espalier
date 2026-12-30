@@ -5,6 +5,7 @@
 | `espalier/program.py` | Site, floors, rooms, rack layout. Change this first |
 | `espalier/sun.py` | Sun on every face, by month |
 | `espalier/farm.py` | Crops, energy, water, glass, the town |
+| `espalier/people.py` | Produce, buyers, jobs |
 | `espalier/structure.py` | Wind, columns, slab, foundation |
 | `espalier/model.py`, `geo.py` | The IFC model |
 | `proforma.py` | The workbook, and every what-if run |

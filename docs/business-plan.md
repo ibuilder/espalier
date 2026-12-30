@@ -6,9 +6,9 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 
 - **What it is.** Nine growing halls stacked in a tower, a greenhouse on the market roof, and a supermarket, marketplace and food hall at street level. It sits on four acres.
 - **What it grows.** 16.6 million lb of food a year, mostly salad greens. That covers the greens of about 520,000 people.
-- **What it costs.** $611 million in 2026 dollars, or $756 million to fund by 2032 with price growth and interest.
+- **What it costs.** $616 million in 2026 dollars, or $762 million to fund by 2032 with price growth and interest.
 - **What it earns.** About $45 million a year in operating profit once full, before loan payments. That is 7.3% of its cost.
-- **The catch.** Owners would earn about 2.9% a year in the base plan. That is too little for the risk. With 15% in grants and a 5.25% loan it rises to 7.6%. If everything goes right it reaches 14.7%.
+- **The catch.** Owners would earn about 2.7% a year in the base plan. That is too little for the risk. With 15% in grants and a 5.25% loan it rises to 7.5%. If everything goes right it reaches 14.5%.
 - **The advice.** Start with one test hall in a rented warehouse. Build the tower only after the greens sell at the planned price under contract.
 
 ## Why do it
@@ -35,6 +35,19 @@ The average American city or town had [about 11,000 people](https://nlc.org/wp-c
 **One tall hall grows the greens for six average towns.** A town does not need a skyscraper. It needs a low building with about 3,500 m² of racks and 4,600 m² of greenhouse. That costs about $22.5 million, or $2,050 a person, once.
 
 **Nobody should grow a whole diet under lamps.** Every calorie for one person would take about 117 kWh a day, $22 of power at Long Island prices. For the town that is 54 megawatts, day and night. Grain, beans, potatoes, onions and most fruit stay in fields. The marketplace buys them from regional farms.
+
+## What it sells
+
+| Crop | Sold, lb a year | People it covers |
+| --- | ---: | ---: |
+| Leafy greens | 14,943,000 | 522,500 |
+| Herbs | 748,000 | 935,500 |
+| Strawberries | 220,000 | 27,500 |
+| Mushrooms | 533,000 | 204,900 |
+| Tomatoes | 106,000 | 5,600 |
+| Peppers and cucumbers | 85,000 | 4,500 |
+
+That is 45,600 lb a day. Grocers alone would take about 85,000 five-ounce packs a day, so sales matter as much as growing. The greens equal 37% of what Nassau County eats.
 
 ## The building
 
@@ -68,69 +81,71 @@ AppHarvest, AeroFarms, Bowery and Plenty all closed or went through bankruptcy b
 | --- | --- |
 | Built big, sold later | Test hall and signed contracts come before design money |
 | Bought all power at retail | Three gas engines make 88% of the power and drive 58% of the cooling |
-| Priced greens as a luxury with no plan for a price war | Covers its running costs down to $3.76 a lb |
+| Priced greens as a luxury with no plan for a price war | Covers its running costs down to $3.75 a lb |
 | One-use buildings | Halls convert to labs, schools or homes |
 | Venture money that needed fast growth | Slow money: bonds, grants, long loans, rents from the market |
 
-That is a better plan, not a proof. **A skyscraper is still the most expensive way to do this.** The same racks in a tall warehouse would cost $328 million and earn 12.9% on cost. The tower only wins on money if land costs more than about $79 million an acre. Its case is a dense place with no land, plus the street life, jobs and teaching a warehouse cannot offer.
+That is a better plan, not a proof. **A skyscraper is still the most expensive way to do this.** The same racks in a tall warehouse would cost $332 million and earn 12.7% on cost. The tower only wins on money if land costs more than about $79 million an acre. Its case is a dense place with no land, plus the street life, jobs and teaching a warehouse cannot offer.
 
 ## Power
 
 | Choice | Answer |
 | --- | --- |
-| Own power plant | Yes. Grid power is about 18.5 cents a kWh here. Engines and their free cooling save $4.5 million a year and pay back in about 7 years |
+| Own power plant | Yes. Grid power is about 18.5 cents a kWh here. Engines and their free cooling save $4.6 million a year and pay back in about 6 years |
 | Solar | Yes, on awnings, roof and parking. It covers only 2% |
 | Wind | No. In the thesis it took a third of hard cost for 2% of on-site power |
 | Fuel cells | Get bids. They earn a 30% federal credit |
 | Power over data cable (PoE) | Yes for room lights, sensors, cameras and doors. No for grow lamps, where it wastes about twice as much power |
 
-**Carbon is the weak point.** The engines give off about 29,400 metric tons of CO2 a year. The engine room is sized so clean power can replace it.
+**Carbon is the weak point.** The engines give off about 29,700 metric tons of CO2 a year. The engine room is sized so clean power can replace it.
 
 ## Water and sewer
 
 |  | Gallons a day |
 | --- | ---: |
-| City water bought | 174,000 |
-| of what is used, cooling towers | 142,300 |
-| of what is used, crops | 28,100 |
-| Sent to sewer | 44,000 |
+| City water bought | 67,000 |
+| Pumped from a small well, for the roof coolers | 32,000 |
+| Sent to sewer | 30,000 |
 
-- **Source:** the Town of Hempstead main, plus rain and water caught off the cooling coils. There is no well in the design. A small one could supply part of the cooling water.
-- **Sewer:** the county system, with a discharge permit for tower drain and nutrient water.
-- **Cost:** about $0.54 million a year, an estimate.
-- **Risk:** the water district may not want a customer this large. Hybrid coolers that run dry in cool months could cut the biggest use about in half.
+- **Coolers.** Twelve hybrid roof coolers run dry in cool weather. With plain cooling towers and no well the building would buy 175,000 gallons a day.
+- **Do they pay?** The well does. The coolers do not. They are there so the water district can say yes.
+- **Approvals.** The well stays at the 45 gallons a minute the state allows without its permit, but the county and town must still agree. The sewer needs a county discharge permit.
+- **Cost.** About $0.26 million a year, an estimate.
 
 ## Money
 
 |  | Base plan |
 | --- | ---: |
-| Cost, 2026 dollars | $611 million |
-| Total to fund, with growth and interest | $756 million |
+| Cost, 2026 dollars | $616 million |
+| Total to fund, with growth and interest | $762 million |
 | Sales in a full year, 2026 dollars | $120 million |
 | Operating profit in a full year, 2026 dollars | $45 million |
 | Profit over cost | 7.3% |
-| Return on the whole project, a year | 5.0% |
-| Return to owners, a year | 2.9% |
-| Profit over loan payment, 2037 | 1.57x |
+| Return on the whole project, a year | 4.9% |
+| Return to owners, a year | 2.7% |
+| Profit over loan payment, 2037 | 1.56x |
 
 ### What changes the answer
 
 | Case | Profit a year | Profit over cost | Owners' return |
 | --- | ---: | ---: | ---: |
-| Base plan | $45 million | 7.3% | 2.9% |
+| Base plan | $45 million | 7.3% | 2.7% |
 | Greens price 15% lower | $30 million | 5.0% | Loses money |
-| Greens price 15% higher | $59 million | 9.7% | 8.5% |
-| Yield 20% lower, 66 kg a m² | $32 million | 5.3% | Loses money |
-| Yield 20% higher, 99 kg a m² | $57 million | 9.4% | 7.9% |
-| Building costs 20% more | $45 million | 6.5% | 0.4% |
-| Racks at Chinese prices, $800 a m² | $46 million | 8.2% | 5.4% |
-| All power from the grid | $41 million | 7.2% | 2.4% |
+| Greens price 15% higher | $59 million | 9.6% | 8.4% |
+| Yield 20% lower, 66 kg a m² | $32 million | 5.2% | Loses money |
+| Yield 20% higher, 99 kg a m² | $57 million | 9.3% | 7.8% |
+| Building costs 20% more | $45 million | 6.5% | 0.3% |
+| Racks at Chinese prices, $800 a m² | $46 million | 8.1% | 5.2% |
+| All power from the grid | $41 million | 7.1% | 2.2% |
 | Gas price doubles | $39 million | 6.3% | Loses money |
 | Farm labor 50% higher | $38 million | 6.2% | Loses money |
-| Food banks get 25% of greens | $34 million | 5.6% | Loses money |
-| Grants cover 15%, loan at 5.25% | $45 million | 7.3% | 7.6% |
-| Six more halls, a 216 m tower | $78 million | 9.2% | 7.4% |
-| Best case: 15% grants, 5.25% loan, 99 kg, $800 racks | $59 million | 10.4% | 14.7% |
+| Staffed at AeroFarms' Virginia rate | $12 million | 1.9% | Loses money |
+| Plain cooling towers, no well | $45 million | 7.3% | 2.9% |
+| Hybrid coolers, no well | $45 million | 7.3% | 2.7% |
+| Food banks get 25% of greens | $34 million | 5.5% | Loses money |
+| Grants cover 15%, loan at 5.25% | $45 million | 7.3% | 7.5% |
+| Six more halls, a 216 m tower | $78 million | 9.2% | 7.3% |
+| Best case: 15% grants, 5.25% loan, 99 kg, $800 racks | $59 million | 10.4% | 14.5% |
 | Bad case: price down 15%, yield down 20%, building up 20% | $21 million | 3.0% | Loses money |
 
 Three things decide it: the price of greens, the yield, and the cost of racks. The [workbook](espalier-pro-forma.xlsx) is live. Change a blue number and every sheet follows.
@@ -162,9 +177,22 @@ Nothing is funded and nobody has been asked.
 | 2033 | Market opens, first halls planted |  |
 | 2036 | Full harvest |  |
 
-## People
+## People and jobs
 
-About 230 farm jobs, from tray technicians to growers, at an average of $31 an hour with benefits. Add building, office, market and restaurant staff. Cranes do the lifting, so many jobs suit people who cannot do field work. Hire the head grower, the food safety lead and the sales lead during the test hall.
+|  | Full-time jobs |
+| --- | ---: |
+| Farm crews | 226 |
+| Growers, food safety, sales, technicians, management | 45 |
+| Plant operators, repairs, security, teaching | 46 |
+| Supermarket, stalls, kitchens, lab, food bank | 193 |
+| Delivery drivers | 9 |
+| **Total** | **519** |
+
+Building it takes about 1.25 million craft hours, an average of 170 workers on site for four years.
+
+**The crew size is the weakest number in this plan.** It needs each worker to be 2.8 times as productive as the plan for [AeroFarms' Virginia farm](https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/). At their rate the farm would need about 880 people, and profit would drop to $12 million, too little to pay the loan. The test hall must prove it.
+
+Hire the head grower, the food safety lead and the sales lead during the test hall.
 
 ## Main risks
 
@@ -172,6 +200,7 @@ About 230 farm jobs, from tray technicians to growers, at an average of $31 an h
 | --- | --- |
 | Greens price falls 15% | Profit drops to $30 million and owners lose money. Fix prices in contracts before building |
 | Yield comes in low | Prove it for a year in the test hall |
+| The farm needs more workers than planned | Time every task in the test hall. Buy the cranes and packing line only after that |
 | Fire rules block 17-tier halls | Test first. Fallback is 5 m halls, which lose money at high-rise prices |
 | Power, gas, water or sewer cannot serve the site | Letters from all four before land |
 | The town says no to a tower | The tallest building in the county is [91 m](https://en.wikipedia.com/wiki/List_of_tallest_buildings_on_Long_Island), in the same hamlet. This one is 151 m. Look at denser towns too |

@@ -1,6 +1,6 @@
 # Drawings
 
-43 sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.
+46 sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.
 
 | Sheet | Title |
 | --- | --- |
@@ -8,6 +8,7 @@
 | [G-002](../drawings/G-002.pdf) | What is on each floor |
 | [G-003](../drawings/G-003.pdf) | Code and safety basis |
 | [G-004](../drawings/G-004.pdf) | How the sun hits the building |
+| [G-005](../drawings/G-005.pdf) | Who works here |
 | [C-101](../drawings/C-101.pdf) | Site plan |
 | [C-102](../drawings/C-102.pdf) | Site utilities |
 | [C-103](../drawings/C-103.pdf) | Building it: site logistics |
@@ -33,12 +34,14 @@
 | [AG-101](../drawings/AG-101.pdf) | Racks, lamps and cranes |
 | [AG-102](../drawings/AG-102.pdf) | What grows here and why |
 | [AG-103](../drawings/AG-103.pdf) | The nutrient water loop |
+| [AG-104](../drawings/AG-104.pdf) | What it grows in a year |
 | [S-101](../drawings/S-101.pdf) | Foundation plan |
 | [S-102](../drawings/S-102.pdf) | Growing hall framing |
 | [S-201](../drawings/S-201.pdf) | Wind, columns and stiffness |
 | [S-501](../drawings/S-501.pdf) | Structural details |
 | [M-101](../drawings/M-101.pdf) | Growing hall, cooling and air |
 | [M-201](../drawings/M-201.pdf) | Heat and cooling flow |
+| [M-202](../drawings/M-202.pdf) | Roof coolers and well, month by month |
 | [M-301](../drawings/M-301.pdf) | Energy choices compared |
 | [P-101](../drawings/P-101.pdf) | Growing hall, water and drains |
 | [P-201](../drawings/P-201.pdf) | Water and sewer, whole building |

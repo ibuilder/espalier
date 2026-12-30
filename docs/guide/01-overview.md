@@ -8,8 +8,8 @@ The name comes from espalier, the old craft of training fruit trees flat against
 | Floor area | 504,526 sq ft, plus the roof greenhouse |
 | Growing surface | 110,835 m², 27 acres, on a four-acre site |
 | Food sold | 16.6 million lb a year |
-| Power | 74 million kWh a year |
-| Cost | $611 million in 2026 dollars |
+| Power | 75 million kWh a year |
+| Cost | $616 million in 2026 dollars |
 
 ## How the design got here
 

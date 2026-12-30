@@ -5,10 +5,10 @@
 | Crop lamps | 54.3 |
 | Nursery | 3.3 |
 | Fans and pumps | 4.9 |
-| Chillers | 6.8 |
+| Chillers and roof coolers | 7.5 |
 | Market and building | 4.2 |
 | Cold rooms | 0.8 |
-| **Total** | **74.2** |
+| **Total** | **75.0** |
 
 The highest load is about 10 megawatts. The yearly total is about what 7,000 average American homes use.
 
@@ -16,11 +16,11 @@ The highest load is about 10 megawatts. The yearly total is about what 7,000 ave
 
 | Source | Million kWh a year | Share |
 | --- | ---: | ---: |
-| Three gas engines on the ground floor | 65.5 | 88% |
-| PSEG Long Island grid | 7.3 | 10% |
-| Solar panels | 1.4 | 2% |
+| Three gas engines on the ground floor | 66.3 | 88% |
+| PSEG Long Island grid | 7.4 | 10% |
+| Solar panels | 1.3 | 2% |
 
-- **Gas.** The engines burn about 553 billion Btu a year, roughly 534 million cubic feet, from a 6-inch high-pressure National Grid line.
+- **Gas.** The engines burn about 560 billion Btu a year, roughly 540 million cubic feet, from a 6-inch high-pressure National Grid line.
 - **Grid.** Two separate 13.2 kV feeds. They cover peaks and engine repairs.
 - **Inside.** Power leaves the main switchgear at 13.2 kV. Transformers on two mechanical floors drop it to 480 volts for the lamps.
 - **If one engine stops,** the grid covers the gap, or a third of the halls go dark.
@@ -31,9 +31,9 @@ The highest load is about 10 megawatts. The yearly total is about what 7,000 ave
 
 Three 3 MW gas engines run day and night. Performance comes from a [US Department of Energy fact sheet](https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf): 40.4% of the fuel becomes power and most of the rest becomes hot water. Absorption chillers turn that heat into 58% of the building's cooling.
 
-- Own plant, a year, with water and sewer: $10.6 million
-- All from the grid, a year, with water and sewer: $15.1 million
-- Payback on the engines: about 7 years
+- Own plant, a year, with water and sewer: $10.4 million
+- All from the grid, a year, with water and sewer: $15.0 million
+- Payback on the engines: about 6 years
 
 If gas doubles, profit drops to $39 million.
 
@@ -47,4 +47,4 @@ It can. One port gives up to 71 watts and a square metre of greens needs about 8
 
 ## Carbon
 
-About 29,400 metric tons of CO2 a year, near 3.5 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.
+About 29,700 metric tons of CO2 a year, near 3.5 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.
