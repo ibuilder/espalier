@@ -21,6 +21,12 @@ with sync_playwright() as p:
             for a in set(g.evaluate("[...document.querySelectorAll('a')].map(a => a.getAttribute('href'))")):
                 if a.startswith("#"): g.evaluate("i => !!document.getElementById(i)", a[1:]) or bad.append(f"{f} dead anchor {a}")
                 elif not a.startswith("http"): g.request.get(U+a).ok or bad.append(f"{f} broken link {a}")
+        g.goto(U+"crops.html"); g.wait_for_function("document.body.dataset.crops"); wide(); g.screenshot(path=shots/f"{name}-crops.png", full_page=True); ks = g.evaluate("[...document.querySelectorAll('#crop option')].map(o => o.value)")
+        for q in ks:
+            g.select_option("#crop", q); g.locator("#day").fill("3"); a = g.locator("#now").inner_text(); g.locator("#day").evaluate("e => { e.value = e.max; e.dispatchEvent(new Event('input')) }"); b_ = g.locator("#now").inner_text(); "cm tall" in b_ and a != b_ or bad.append(f"{q} does not grow"); "NaN" in g.locator("#side").inner_text()+b_ and bad.append(q+" NaN")
+        g.click("#one"); g.click("#play"); g.wait_for_timeout(700); g.click("#play"); g.click("#p2"); "9 of 9" in g.locator("#total").inner_text() or bad.append("planner total"); g.locator("[data-k=spinach]").fill("3"); "more than nine" in g.locator("#warn").inner_text() or bad.append("planner warning")
+        for a in g.evaluate("[...document.querySelectorAll('a')].map(a => a.getAttribute('href'))"): a.startswith("http") or g.request.get(U+a).ok or bad.append("crops broken link "+a)
+        g.goto(U+"models.html#espalier-crops"); g.wait_for_function("document.getElementById('say').textContent.startsWith('espalier-crops.ifc: ')", timeout=240000); g.wait_for_timeout(400); g.screenshot(path=shots/f"{name}-crops-ifc.png"); g.goto("about:blank")
         g.goto(U+"models.html"); g.wait_for_function("document.getElementById('say').textContent.startsWith('espalier-tower.ifc: ')", timeout=240000); n = int(g.evaluate("document.body.dataset.parts")); k = len(ifcopenshell.open("docs/ifc/espalier-tower.ifc").by_type("IfcElement")); n == k or bad.append(f"IFC page shows {n} of {k} parts"); g.wait_for_timeout(500); g.screenshot(path=shots/f"{name}-models.png"); wide()
         g.goto(U+"drawings.html"); L = json.load(open("docs/drawings/index.json"))
         for i, (no, _) in enumerate(L):

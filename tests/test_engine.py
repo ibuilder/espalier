@@ -24,3 +24,16 @@ def test_cases(): c = {n: d["yoc"] for n, d, _ in F["cases"]}; assert c["Base pl
 def test_people():
     from espalier import people as p
     J = p.jobs(); P = p.produce(); m = F["money"]; assert abs(J["own"]-m["jobs_own"]) < 1 and abs(J["total"]-m["jobs_all"]) < 2; assert abs(P["total"]["sold"]-m["sold"])/m["sold"] < .001; assert abs(sum(v for *_, v in P["plan"])-P["crops"]["greens"]["sold"]) < 1 and abs(sum(p.CHANNEL.values())-1) < 1e-9; assert J["office_pay"] < .09*m["sales"]
+def test_crops():
+    """Every crop obeys the light limit, the workbook agrees with the engine, and the drawing of each plant matches its height."""
+    from espalier import crops as c, plants as pl
+    X = F["crops"]; assert len(c.C) == len(X["model"]) >= 35 and sum(c.PLAN.values()) == 9
+    for k, v in c.C.items():
+        m = c.model(v); assert m["light_ok"], k; assert abs(m["after"]-X["model"][k]["after"]) < 1, k; assert sum(d for _, d in c.stages(v)) == v["germ"]+v["nursery"]+c.cycle(v); M = pl.mesh(k, m["days"]+v["window"]); top = max(p[2] for P, _ in M.values() for p in P); H = v["height"]/100+(.15 if v["group"] == "Mushrooms" else 0); assert .5 < top/H < 1.5, (k, top, H)
+    b = c.mix(c.best()); a = c.mix(c.PLAN); assert b["after"] > a["after"] and a["nursery"] < c.NURSERY and b["nursery"] < c.NURSERY
+    e = f.energy(); assert abs((F["money"]["energy"]-F["money"]["waterc"])/(e["total"]*1e6)/c.KWH-1) < .02 and abs(a["gwh"]/(e["lamp"]["greens"]+e["lamp"]["herbs"])/1.3-1) < .1
+def test_crop_workbook():
+    from openpyxl import load_workbook
+    from espalier import crops as c, cropsheet as s
+    w = load_workbook("docs/espalier-pro-forma.xlsx"); z = w["Crop model"]; assert z.max_row > s.R1+8; assert [w["Crop library"][f"A{s.R0+i}"].value for i in range(s.N)] == [v["name"] for v in c.C.values()]
+    assert all(str(z[f"{q}{r}"].value).startswith("=") for r in range(s.R0, s.R1+1) for q in "EFGHJKQS")

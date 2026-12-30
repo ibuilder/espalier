@@ -14,8 +14,8 @@ button,select,input{font:700 16px "Public Sans",system-ui,sans-serif}button,sele
 nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a2c}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:700;color:#fff}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html" aria-current="page">Guide</a><a href="models.html">IFC model</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
-<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#what-it-grows-and-feeds">What it grows and feeds</a></li><li><a href="#water-and-sewer">Water and sewer</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#ifc-model">IFC model</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
+<nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html" aria-current="page">Guide</a><a href="crops.html">Crops</a><a href="models.html">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
+<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:52px 0 14px;font-size:clamp(26px,3.4vw,34px)}.doc h3{margin:32px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}thead:has(th:empty):not(:has(th:not(:empty))){display:none}td:last-child,th:last-child{padding-right:0}.doc a{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--alt);padding:16px;font-size:14px}.toc{columns:2 260px;list-style:none;padding:0!important;max-width:none!important;margin:22px 0 0}.toc a{font-weight:700;display:inline-flex;min-height:36px;align-items:center}.part{border-top:3px solid var(--leaf);margin-top:60px;padding-top:26px}.part>h2:first-child{margin-top:0;font-size:clamp(30px,4vw,42px)}</style><main class="doc"><h1>Guide</h1><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#sun-and-glass">Sun and glass</a></li><li><a href="#growing">Growing</a></li><li><a href="#crops-and-life-cycles">Crops and life cycles</a></li><li><a href="#what-it-grows-and-feeds">What it grows and feeds</a></li><li><a href="#water-and-sewer">Water and sewer</a></li><li><a href="#energy">Energy</a></li><li><a href="#structure-and-reuse">Structure and reuse</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#ifc-models">IFC models</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#from-thesis-to-tower">From thesis to tower</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section class="part" id="overview"><h2>Overview</h2>
 <p>The name comes from espalier, the old craft of training fruit trees flat against a wall. This tower does the same to a farm.</p>
 <div class="wide"><table>
 <thead>
@@ -220,7 +220,690 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 </ul>
 <h3>Watering</h3>
 <p>Trays flood for a few minutes, then drain. If a pump fails, roots stay damp for hours. Thin-film and mist systems grow a little faster but kill the crop quickly when they stop. Tomatoes and berries get drip lines.</p>
-<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="what-it-grows-and-feeds"><h2>What it grows and feeds</h2>
+<p>Fish stay in a teaching hall on their own water. The thesis fed plants from fish tanks. At this size one sick tank could reach nine halls of food.</p></section><section class="part" id="crops-and-life-cycles"><h2>Crops and life cycles</h2>
+<p>The model holds 37 crops. Each has its days in the dark, in the nursery, in the hall and in picking, with its light, air, feed, yield, labor and price. <a href="crops.html">Watch them grow in 3D</a>, or change them in the workbook's Crop library sheet.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Crop</th>
+<th style="text-align: right;">Sprout</th>
+<th style="text-align: right;">Nursery</th>
+<th style="text-align: right;">To first harvest</th>
+<th style="text-align: right;">Picking</th>
+<th style="text-align: right;">Crops a year</th>
+<th style="text-align: right;">kg per m² a year</th>
+<th style="text-align: right;">Light, mol a day</th>
+<th style="text-align: right;">Air, °C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baby lettuce</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">20-22</td>
+</tr>
+<tr>
+<td>Butterhead and romaine</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">20-23</td>
+</tr>
+<tr>
+<td>Baby spinach</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20.3</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-20</td>
+</tr>
+<tr>
+<td>Baby kale</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15.9</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-21</td>
+</tr>
+<tr>
+<td>Baby chard</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">19-22</td>
+</tr>
+<tr>
+<td>Arugula</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20.3</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-21</td>
+</tr>
+<tr>
+<td>Mizuna and mustards</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19.2</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-22</td>
+</tr>
+<tr>
+<td>Baby bok choy</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17.4</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">18-22</td>
+</tr>
+<tr>
+<td>Watercress</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-22</td>
+</tr>
+<tr>
+<td>Radish microgreens</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">20-22</td>
+</tr>
+<tr>
+<td>Broccoli microgreens</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36.5</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">20-22</td>
+</tr>
+<tr>
+<td>Pea shoots</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40.6</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">18-21</td>
+</tr>
+<tr>
+<td>Sunflower shoots</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">20-22</td>
+</tr>
+<tr>
+<td>Basil</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16.6</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">23-26</td>
+</tr>
+<tr>
+<td>Cilantro</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16.6</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-21</td>
+</tr>
+<tr>
+<td>Parsley</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-22</td>
+</tr>
+<tr>
+<td>Dill</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16.6</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-21</td>
+</tr>
+<tr>
+<td>Mint</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-23</td>
+</tr>
+<tr>
+<td>Chives</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">18-22</td>
+</tr>
+<tr>
+<td>Strawberries</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">16.2</td>
+<td style="text-align: right;">18-24</td>
+</tr>
+<tr>
+<td>Dwarf cherry tomatoes</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">21-25</td>
+</tr>
+<tr>
+<td>High-wire tomatoes</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">18-25</td>
+</tr>
+<tr>
+<td>Sweet peppers</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">19-24</td>
+</tr>
+<tr>
+<td>Cucumbers</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">20-26</td>
+</tr>
+<tr>
+<td>Eggplant</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">20-26</td>
+</tr>
+<tr>
+<td>Bush green beans</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">18.0</td>
+<td style="text-align: right;">20-25</td>
+</tr>
+<tr>
+<td>Salad radishes</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">17-20</td>
+</tr>
+<tr>
+<td>Baby carrots</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">17-21</td>
+</tr>
+<tr>
+<td>Baby beets</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8.9</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">17-21</td>
+</tr>
+<tr>
+<td>Green onions</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">17-21</td>
+</tr>
+<tr>
+<td>Potatoes on mist</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">25.0</td>
+<td style="text-align: right;">16-20</td>
+</tr>
+<tr>
+<td>Oyster mushrooms</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12.6</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">14-18</td>
+</tr>
+<tr>
+<td>Lion's mane</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">16-20</td>
+</tr>
+<tr>
+<td>Shiitake</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">14-18</td>
+</tr>
+<tr>
+<td>Edible flowers</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">16-20</td>
+</tr>
+<tr>
+<td>Edamame</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">22-26</td>
+</tr>
+<tr>
+<td>Wheat</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">25.0</td>
+<td style="text-align: right;">20-23</td>
+</tr>
+</tbody>
+</table></div>
+<p>The middle columns are days. "To first harvest" counts from the day a plant enters the hall.</p>
+<h3>Five kinds of life</h3>
+<ul>
+<li><strong>Cut once.</strong> Lettuce, spinach, microgreens, basil, radish. The tray empties and starts again. Short lives mean more crops a year.</li>
+<li><strong>Cut and come again.</strong> Mint, chives, parsley, watercress. One planting is cut every few weeks.</li>
+<li><strong>Fruit for months.</strong> Strawberries, tomatoes, peppers, cucumbers. They pay nothing for two to four months, then bear until they tire.</li>
+<li><strong>Flushes.</strong> Mushrooms come in two or three waves from one block, then the block is compost.</li>
+<li><strong>One harvest at the end.</strong> Potatoes, carrots, wheat. Long lives under lamps, for cheap food.</li>
+</ul>
+<h3>What pays</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Crop</th>
+<th style="text-align: right;">Left after costs</th>
+<th style="text-align: right;">After paying for space</th>
+<th style="text-align: right;">Most the region could buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radish microgreens</td>
+<td style="text-align: right;">$29.8 million</td>
+<td style="text-align: right;">$27.3 million</td>
+<td style="text-align: right;">1% of a hall</td>
+</tr>
+<tr>
+<td>Sunflower shoots</td>
+<td style="text-align: right;">$14.7 million</td>
+<td style="text-align: right;">$12.2 million</td>
+<td style="text-align: right;">a few trays</td>
+</tr>
+<tr>
+<td>Broccoli microgreens</td>
+<td style="text-align: right;">$13.5 million</td>
+<td style="text-align: right;">$10.9 million</td>
+<td style="text-align: right;">2% of a hall</td>
+</tr>
+<tr>
+<td>Pea shoots</td>
+<td style="text-align: right;">$7.1 million</td>
+<td style="text-align: right;">$4.6 million</td>
+<td style="text-align: right;">2% of a hall</td>
+</tr>
+<tr>
+<td>Baby lettuce</td>
+<td style="text-align: right;">$4.5 million</td>
+<td style="text-align: right;">$1.7 million</td>
+<td style="text-align: right;">5.7 halls</td>
+</tr>
+<tr>
+<td>Butterhead and romaine</td>
+<td style="text-align: right;">$4.2 million</td>
+<td style="text-align: right;">$1.4 million</td>
+<td style="text-align: right;">7.5 halls</td>
+</tr>
+<tr>
+<td>Mizuna and mustards</td>
+<td style="text-align: right;">$3.8 million</td>
+<td style="text-align: right;">$1.0 million</td>
+<td style="text-align: right;">18% of a hall</td>
+</tr>
+<tr>
+<td>Watercress</td>
+<td style="text-align: right;">$3.5 million</td>
+<td style="text-align: right;">$0.7 million</td>
+<td style="text-align: right;">5% of a hall</td>
+</tr>
+<tr>
+<td>Arugula</td>
+<td style="text-align: right;">$3.5 million</td>
+<td style="text-align: right;">$0.7 million</td>
+<td style="text-align: right;">52% of a hall</td>
+</tr>
+<tr>
+<td>Basil</td>
+<td style="text-align: right;">$3.2 million</td>
+<td style="text-align: right;">$0.6 million</td>
+<td style="text-align: right;">16% of a hall</td>
+</tr>
+<tr>
+<td>Baby spinach</td>
+<td style="text-align: right;">$2.8 million</td>
+<td style="text-align: right;">$43,000</td>
+<td style="text-align: right;">2.4 halls</td>
+</tr>
+<tr>
+<td>Chives</td>
+<td style="text-align: right;">$2.6 million</td>
+<td style="text-align: right;">-$0.1 million</td>
+<td style="text-align: right;">6% of a hall</td>
+</tr>
+<tr>
+<td>Baby kale</td>
+<td style="text-align: right;">$2.3 million</td>
+<td style="text-align: right;">-$0.5 million</td>
+<td style="text-align: right;">92% of a hall</td>
+</tr>
+<tr>
+<td>Baby chard</td>
+<td style="text-align: right;">$2.1 million</td>
+<td style="text-align: right;">-$0.7 million</td>
+<td style="text-align: right;">21% of a hall</td>
+</tr>
+<tr>
+<td>Mint</td>
+<td style="text-align: right;">$1.6 million</td>
+<td style="text-align: right;">-$0.9 million</td>
+<td style="text-align: right;">16% of a hall</td>
+</tr>
+<tr>
+<td>Edible flowers</td>
+<td style="text-align: right;">$1.8 million</td>
+<td style="text-align: right;">-$1.0 million</td>
+<td style="text-align: right;">2% of a hall</td>
+</tr>
+<tr>
+<td>Dill</td>
+<td style="text-align: right;">$1.2 million</td>
+<td style="text-align: right;">-$1.4 million</td>
+<td style="text-align: right;">12% of a hall</td>
+</tr>
+<tr>
+<td>Baby bok choy</td>
+<td style="text-align: right;">$1.3 million</td>
+<td style="text-align: right;">-$1.5 million</td>
+<td style="text-align: right;">55% of a hall</td>
+</tr>
+<tr>
+<td>Cilantro</td>
+<td style="text-align: right;">$1.1 million</td>
+<td style="text-align: right;">-$1.7 million</td>
+<td style="text-align: right;">41% of a hall</td>
+</tr>
+<tr>
+<td>Parsley</td>
+<td style="text-align: right;">$0.7 million</td>
+<td style="text-align: right;">-$2.0 million</td>
+<td style="text-align: right;">26% of a hall</td>
+</tr>
+<tr>
+<td>Strawberries</td>
+<td style="text-align: right;">-$80,000</td>
+<td style="text-align: right;">-$2.8 million</td>
+<td style="text-align: right;">12 halls</td>
+</tr>
+<tr>
+<td>Green onions</td>
+<td style="text-align: right;">-$0.3 million</td>
+<td style="text-align: right;">-$2.9 million</td>
+<td style="text-align: right;">1.5 halls</td>
+</tr>
+<tr>
+<td>Edamame</td>
+<td style="text-align: right;">-$0.8 million</td>
+<td style="text-align: right;">-$3.2 million</td>
+<td style="text-align: right;">1.7 halls</td>
+</tr>
+<tr>
+<td>Dwarf cherry tomatoes</td>
+<td style="text-align: right;">-$0.9 million</td>
+<td style="text-align: right;">-$3.3 million</td>
+<td style="text-align: right;">7.0 halls</td>
+</tr>
+<tr>
+<td>Potatoes on mist</td>
+<td style="text-align: right;">-$1.1 million</td>
+<td style="text-align: right;">-$3.4 million</td>
+<td style="text-align: right;">126 halls</td>
+</tr>
+<tr>
+<td>Wheat</td>
+<td style="text-align: right;">-$1.1 million</td>
+<td style="text-align: right;">-$3.6 million</td>
+<td style="text-align: right;">2,160 halls</td>
+</tr>
+<tr>
+<td>Bush green beans</td>
+<td style="text-align: right;">-$1.2 million</td>
+<td style="text-align: right;">-$3.7 million</td>
+<td style="text-align: right;">7.6 halls</td>
+</tr>
+<tr>
+<td>Baby carrots</td>
+<td style="text-align: right;">-$1.2 million</td>
+<td style="text-align: right;">-$4.0 million</td>
+<td style="text-align: right;">15 halls</td>
+</tr>
+<tr>
+<td>Salad radishes</td>
+<td style="text-align: right;">-$1.2 million</td>
+<td style="text-align: right;">-$4.0 million</td>
+<td style="text-align: right;">47% of a hall</td>
+</tr>
+<tr>
+<td>Baby beets</td>
+<td style="text-align: right;">-$1.2 million</td>
+<td style="text-align: right;">-$4.1 million</td>
+<td style="text-align: right;">88% of a hall</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each line is one hall for a year. "After paying for space" takes off 8.5% a year on the cost of the hall and racks. The stories below, the power plant and the elevators are not charged to any crop, so real margins are thinner.</p>
+<p>The last column assumes one farm could win 5% of what the New York metro area eats of that crop. For small crops the amount eaten is a guess.</p>
+<h3>What it did to the pro forma</h3>
+<p>The base plan uses one yield for all greens, 82.5 kg per m² a year, the middle of the published range. The crop list averages <strong>62.6 kg</strong> at <strong>$6.26</strong> a lb instead of $7.05.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th style="text-align: right;">Greens, kg per m²</th>
+<th style="text-align: right;">Net price a lb</th>
+<th style="text-align: right;">Profit a year</th>
+<th style="text-align: right;">Profit over loan payment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base plan</td>
+<td style="text-align: right;">82.5</td>
+<td style="text-align: right;">$7.05</td>
+<td style="text-align: right;">$45 million</td>
+<td style="text-align: right;">1.56x</td>
+</tr>
+<tr>
+<td>Varied list, crop by crop</td>
+<td style="text-align: right;">62.6</td>
+<td style="text-align: right;">$6.26</td>
+<td style="text-align: right;">$23 million</td>
+<td style="text-align: right;">0.78x</td>
+</tr>
+<tr>
+<td>Almost all lettuce</td>
+<td style="text-align: right;">69.3</td>
+<td style="text-align: right;">$6.59</td>
+<td style="text-align: right;">$30 million</td>
+<td style="text-align: right;">1.05x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Below 1.0 the farm cannot pay its loan. So 82.5 kg should be read as a target that only head lettuce reaches here.</p>
+<h3>How a yield is checked</h3>
+<p>A plant turns light into dry matter at a limited rate. Near the best held by leafy crops with extra CO2 is about 1.1 grams per mol of light. So each yield is turned into dry weight, divided by the share of the plant that is sold, and compared with the light it gets. The workbook flags any crop above the limit. Microgreens and mushrooms are left out because seed and block feed them.</p>
+<h3>Where the numbers come from</h3>
+<ul>
+<li><a href="https://cea.cals.cornell.edu/files/2019/06/GPNOctober2016_LeafyGreens.pdf">Cornell: 35 days from seed to a 5 to 6 oz head at 17 mol of light; University of Kentucky: 2 to 6 kg a m2 a cycle</a></li>
+<li><a href="https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Research/Environmental/Center-Excellence-Controlled-Environment-Agriculture-Tech-Education-Research.pdf">Cornell and NYSERDA: harvest 14 days after sprouting; root rot has held back commercial spinach</a></li>
+<li><a href="https://cea.cals.cornell.edu/files/2019/06/GPNOctober2016_LeafyGreens.pdf">Cornell lists these as good baby-leaf crops for water growing; days and weights are estimates</a></li>
+<li><a href="https://extension.usu.edu/yardandgarden/research/grow-your-own-microgreens">Utah State: 6 to 16 days to harvest, by crop. Weights follow a Johnny's Seeds tray trial, about 11 oz a tray for radish</a></li>
+<li><a href="https://producegrower.com/article/hydroponic-production-primer-improve-culinary-herb-yields">Produce Grower: three-week seedlings, then harvest 3 to 4 weeks after transplanting</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9965992">Indoor trial of Albion: 16-hour days brought flowers 17 to 21 days sooner than 12-hour days</a></li>
+<li><a href="https://ccd.uky.edu/sites/default/files/2026-06/ccd-sp-21_highwiretoms_accessible.pdf">University of Kentucky: vines run 8 to 11 months, 2 to 3 plants a m2</a></li>
+<li><a href="https://www.aces.edu/blog/topics/crop-production/greenhouse-cucumber-production/">Alabama Extension: first harvest as soon as 7 weeks from seed, then 12 weeks of picking</a></li>
+<li><a href="https://smallfarms.cornell.edu/guide/seven-stages-of-cultivation-4-7/">Cornell Small Farms: oyster on sawdust fills its block in 10 to 20 days, shiitake in 42 to 84</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7430987">Asseng and others, 2020: huge yields are possible indoors but unlikely to compete on price</a></li>
+<li>Estimate, held under the light limit: beans, roots, onions, flowers and edamame</li>
+</ul>
+<p>Days for lettuce, spinach, microgreens, herbs, vines and mushrooms rest on these. Most yields, prices, labor hours and all market sizes are estimates. A test hall should replace them one by one.</p></section><section class="part" id="what-it-grows-and-feeds"><h2>What it grows and feeds</h2>
 <p>In a full year the building sells <strong>16.6 million lb of food</strong>, about 45,600 lb every day.</p>
 <div class="wide"><table>
 <thead>
@@ -887,8 +1570,8 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <li>About 170 workers on site on average over four years, and near 310 at the busiest.</li>
 <li>About 130 one-year jobs in design and management.</li>
 </ul>
-<p>These come from the labor share of each cost at $115 an hour with benefits. That works out to 2.5 hours a square foot. Estimates.</p></section><section class="part" id="ifc-model"><h2>IFC model</h2>
-<p>One IFC4 file, <a href="ifc/espalier-tower.ifc">espalier-tower.ifc</a>, 8,816 parts on 22 levels. It opens in Revit, Archicad, Solibri, BlenderBIM or the <a href="models.html">viewer on this site</a>.</p>
+<p>These come from the labor share of each cost at $115 an hour with benefits. That works out to 2.5 hours a square foot. Estimates.</p></section><section class="part" id="ifc-models"><h2>IFC models</h2>
+<p>Two IFC4 files. <a href="ifc/espalier-crops.ifc">espalier-crops.ifc</a> shows every crop at up to five ages, at real size, with its stage and yield on each plant. <a href="ifc/espalier-tower.ifc">espalier-tower.ifc</a> is the building, 8,816 parts on 22 levels. Both open in Revit, Archicad, Solibri, BlenderBIM or the <a href="models.html">viewer on this site</a>.</p>
 <ul>
 <li><strong>Coordinates:</strong> metres. x runs east, y north, z up from the street. The tower's southwest corner is 0, 0.</li>
 <li><strong>Data:</strong> each part has a <code>Massing_Espalier</code> property set with its group, plus loads, areas, watts or ratings. Walls, slabs, columns and doors also carry the standard IFC sets.</li>
@@ -902,7 +1585,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <li>Growing surface in the model matches the sums within 1%.</li>
 </ul>
 <p>The check also tests racks, plant and furniture against the frame. It covers what is modeled. Small pipes, wiring, hangers and controls are not.</p></section><section class="part" id="drawings"><h2>Drawings</h2>
-<p>46 sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
+<p>49 sheets at 11 x 17. <a href="drawings/espalier-plan-set.pdf">Download the set</a>. Plans, elevations and sections are cut from the IFC file.</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -1034,6 +1717,18 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tr>
 <td><a href="drawings/AG-104.pdf">AG-104</a></td>
 <td>What it grows in a year</td>
+</tr>
+<tr>
+<td><a href="drawings/AG-105.pdf">AG-105</a></td>
+<td>Crop lives, seed to last harvest</td>
+</tr>
+<tr>
+<td><a href="drawings/AG-106.pdf">AG-106</a></td>
+<td>What a hall of each crop earns</td>
+</tr>
+<tr>
+<td><a href="drawings/AG-107.pdf">AG-107</a></td>
+<td>Crops at five ages</td>
 </tr>
 <tr>
 <td><a href="drawings/S-101.pdf">S-101</a></td>
@@ -1208,6 +1903,14 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a
 <tr>
 <td><code>espalier/farm.py</code></td>
 <td>Crops, energy, water, glass, the town</td>
+</tr>
+<tr>
+<td><code>espalier/crops.py</code>, <code>cropsheet.py</code></td>
+<td>Crop library, its economics and its workbook sheets</td>
+</tr>
+<tr>
+<td><code>espalier/plants.py</code>, <code>showroom.py</code></td>
+<td>How each plant looks at any age, and the crops IFC file</td>
 </tr>
 <tr>
 <td><code>espalier/people.py</code></td>

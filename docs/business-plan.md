@@ -9,6 +9,7 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 - **What it costs.** $616 million in 2026 dollars, or $762 million to fund by 2032 with price growth and interest.
 - **What it earns.** About $45 million a year in operating profit once full, before loan payments. That is 7.3% of its cost.
 - **The catch.** Owners would earn about 2.7% a year in the base plan. That is too little for the risk. With 15% in grants and a 5.25% loan it rises to 7.5%. If everything goes right it reaches 14.5%.
+- **The weak spot we found.** The base plan assumes 82.5 kg of greens per m². Adding up the actual crop list gives 63 kg, which cuts profit to $23 million and does not cover the loan. See [Crops](crops.html).
 - **The advice.** Start with one test hall in a rented warehouse. Build the tower only after the greens sell at the planned price under contract.
 
 ## Why do it
@@ -48,6 +49,10 @@ The average American city or town had [about 11,000 people](https://nlc.org/wp-c
 | Peppers and cucumbers | 85,000 | 4,500 |
 
 That is 45,600 lb a day. Grocers alone would take about 85,000 five-ounce packs a day, so sales matter as much as growing. The greens equal 37% of what Nassau County eats.
+
+### Which crops earn their space
+
+We modeled 37 crops from seed to harvest. After paying for the hall and its racks, these come out ahead and could sell at least half a hall: baby lettuce, butterhead and romaine, baby spinach, arugula. Microgreens earn more per square metre, but the region would buy only a few racks. Bok choy, most herbs, berries and all root crops lose money once they pay for their space. [Watch each one grow and plan the halls](crops.html).
 
 ## The building
 
@@ -130,6 +135,8 @@ That is a better plan, not a proof. **A skyscraper is still the most expensive w
 | Case | Profit a year | Profit over cost | Owners' return |
 | --- | ---: | ---: | ---: |
 | Base plan | $45 million | 7.3% | 2.7% |
+| Varied salad list, added up crop by crop | $23 million | 3.7% | Loses money |
+| Almost all lettuce, added up crop by crop | $30 million | 4.9% | Loses money |
 | Greens price 15% lower | $30 million | 5.0% | Loses money |
 | Greens price 15% higher | $59 million | 9.6% | 8.4% |
 | Yield 20% lower, 66 kg a m² | $32 million | 5.2% | Loses money |
@@ -199,7 +206,7 @@ Hire the head grower, the food safety lead and the sales lead during the test ha
 | Risk | What we do about it |
 | --- | --- |
 | Greens price falls 15% | Profit drops to $30 million and owners lose money. Fix prices in contracts before building |
-| Yield comes in low | Prove it for a year in the test hall |
+| Yield comes in low | A varied salad list already averages 63 kg per m², not 82.5. Grow more lettuce, sign higher prices for the rest, and prove both for a year in the test hall |
 | The farm needs more workers than planned | Time every task in the test hall. Buy the cranes and packing line only after that |
 | Fire rules block 17-tier halls | Test first. Fallback is 5 m halls, which lose money at high-rise prices |
 | Power, gas, water or sewer cannot serve the site | Letters from all four before land |

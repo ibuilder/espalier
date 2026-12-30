@@ -261,6 +261,38 @@ def ag():
     s.table(14, 142, ["Greens halls plant", "Halls", "Sold, lb"], [(n, h, f0(round(v, -3))) for n, h, v in PR["plan"]], [76, 18, 34], 2.8, 5.6, right=(1, 2))
     s.table(160, 142, ["In scale", ""], [("Five-ounce packs a day for grocers", f0(round(T_["packs_day"], -3))), ("Truckloads a day", f"{T_['trucks']:.1f}"), ("Share of the greens Nassau County eats", f"{T_['nassau']*100:.0f}%"), ("Growing surface", f"{T_['acres']:.0f} acres on a four-acre site"), ("Lost to trimming and unsold", f"{T_['waste']/1e6:.1f} million lb, to the digester")], [78, 52], 2.8, 5.6)
     s.text(306, 142, ["All of it holds the calories of about", f"{f0(round(T_['kcal_people'], -2))} people. Greens bring vitamins and", "fiber, not fuel. This tower does not replace", "grain, beans or potatoes.", "", "Selling this many packs every single day is", "the hard part. It is why contracts come first."], 2.8, 5.2, "What it is not")
+def lives():
+    from espalier import crops as cr, plants as pl
+    MD = {k: cr.model(c) for k, c in cr.C.items()}; COLS = {"Spr": "#c9b79a", "Nur": "#bfe3a2", "Thr": "#bfe3a2", "Gro": "#4f9a4a", "Fir": "#4f9a4a", "Pic": "#e0457b"}
+    s = Sheet("AG-105", "Crop lives, seed to last harvest"); x0, k = 74, 290/365; y = 30
+    for d in range(0, 366, 30): s.line(x0+d*k, 25, x0+d*k, 25+len(cr.C)*5.55, .12, "#c5cdbf"); s.t(x0+d*k, 23.5, d, 2.6, a="middle", c=SOFT)
+    s.t(14, 23.5, "Day from sowing", 2.8, 700); s.t(408, 23.5, "First harvest", 2.6, 700, "end")
+    for kk, c in cr.C.items():
+        d = 0; s.t(14, y, c["name"], 2.8)
+        for n, q in cr.stages(c):
+            if n.startswith("Wash"): continue
+            e = min(365, d+q); s.rect(x0+d*k, y-3.3, max(.6, (e-d)*k), 3.9, COLS[n[:3]], "none"); d += q
+        s.t(408, y, f"day {MD[kk]['days']}", 2.7, a="end"); y += 5.55
+    s.key(14, 243, [("Sprouting", "#c9b79a"), ("Nursery, or threads filling a block", "#bfe3a2"), ("Growing in the hall or on the roof", "#4f9a4a"), ("Picking", "#e0457b")], 4, 74)
+    s = Sheet("AG-106", "What a hall of each crop earns"); order = sorted(cr.C, key=lambda q: -MD[q]["after"]/MD[q]["foot"]); y = 30; mn = lambda v: ("-" if v < 0 else "")+(f"${abs(v)/1e6:.1f}M" if abs(v) >= 95e3 else f"${abs(v)/1e3:.0f}k"); X = [14, 62, 88, 114, 140, 168, 196, 224, 252]
+    for x, h, a in zip(X[1:], ("Tiers", "kg per m2 a yr", "kWh per lb", "Price, lb", "Left after costs", "After space", "Region buys"), ["end"]*7): s.t(x+12, 23.5, h, 2.6, 700, a)
+    s.t(14, 23.5, "Crop, one unit for a year", 2.6, 700); s.line(14, 25, 408, 25, .3); z = 318; top = max(abs(MD[q]["after"]) for q in order if cr.C[q]["group"] != "Microgreens"); s.t(z, 23.5, "After paying for space and racks", 2.6, 700, "middle")
+    for q in order:
+        c, v = cr.C[q], MD[q]; w = v["after"]/top*56; clip = w > 68; w = min(w, 68); s.t(14, y, c["name"], 2.7); mk = v["market"]; bought = "a few trays" if mk < .005 else f"{max(1, round(mk*100))}%" if mk < 1 else f"{mk:,.1f}x" if mk < 10 else f"{mk:,.0f}x"
+        for x, t in zip(X[1:], (v["tiers"], f"{v['y']:.0f}", f"{v['kwh']/v['sold']:.1f}", f"${c['price']:.2f}", mn(v["left"]), mn(v["after"]), bought)): s.t(x+12, y, t, 2.7, a="end")
+        s.rect(z+min(0, w), y-3, max(.3, abs(w)), 3.4, "#4f9a4a" if w >= 0 else "#c4603f", "none"); clip and s.t(z+70, y, "off the scale", 2.5, c=SOFT); y += 5.6
+    s.line(z, 26, z, y-2, .3); s.t(14, 243, "One unit is a hall for lamp crops, a floor for mushrooms, half the roof greenhouse for vines. Yields, prices and labor are mostly estimates. Shared floors and the power plant are not charged.", 2.7, c=SOFT)
+    s = Sheet("AG-107", "Crops at five ages"); import colorsys
+    for r, kk in enumerate(("head_lettuce", "basil", "strawberry", "tomato")):
+        c = cr.C[kk]; H = c["height"]/100; base = 74+r*54.5; sc = (40 if r else 34)/max(H, .16); from espalier.showroom import ages; s.t(14, base-34, c["name"], 3.6, 700); s.t(14, base-29, f"{c['height']} cm at full size", 2.7, c=SOFT); s.t(14, base-24.5, f"Drawn at 1:{1000/sc:.0f}", 2.7, c=SOFT); A_ = ages(c)
+        for j, (n, t) in enumerate(A_):
+            cx = 96+j*74; T = []
+            for h, (V, F_) in pl.mesh(kk, t).items():
+                rgb = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
+                for f in F_:
+                    P = [V[i] for i in f]; a = [P[1][i]-P[0][i] for i in range(3)]; b = [P[2][i]-P[0][i] for i in range(3)]; nz = abs(a[0]*b[1]-a[1]*b[0]); nn = (sum(q*q for q in (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])))**.5 or 1; li = .62+.38*nz/nn; T.append((-min(p[1] for p in P), [(cx+p[0]*sc, base-p[2]*sc) for p in P], "#"+"".join(f"{int(min(1, q*li)*255):02x}" for q in rgb)))
+            for _, P, col in sorted(T, key=lambda q: q[0]): s.path([P], col, .03, col)
+            s.line(cx-27, base, cx+27, base, .4); s.t(cx, base+5, f"Day {t}", 3, 700, "middle"); s.t(cx, base+9, n, 2.6, a="middle", c=SOFT)
 # ================================================================ structure
 def struct():
     f = N["foundation"]; a = N["structure"]; col = {k: s_ for k, _, s_ in N["columns"]}; s = Sheet("S-101", "Foundation plan", 250); k = 4; cx, cy = 40, 158; s.rect(cx-3*k, cy-34*k, 66*k, 38*k, "#e6dfcc", INK, .4); s.cut("plan", -9.0, cx, cy, k, {"B2"}, lambda g, n: g in ("core", "column", "partition")); s.dim(cx-3*k, cx+63*k, cy-36*k, 66); s.vdim(cy-34*k, cy+4*k, cx-22, 38); grid(s, cx, cy+4, k); s.north(404, 30); s.bar(320, 240, k, 5)
@@ -339,7 +371,7 @@ def mep():
     s.t(60, 32, "Where power comes from", 3.4, 700); s.t(230, 32, "Where it goes", 3.4, 700); s.text(310, 50, [f"Total: {tot:.0f} million kWh a year, about what", f"{tot*1e6/10500:,.0f} average American homes use.", f"Greens take {EN['per_kg_greens_grid']:.1f} kWh a kg, all in.", "Published farms report 10 to 18; the best", "test farm reports 7.2. So this is a good", "farm, not a normal one. Prove it in the", "test hall first.", f"Energy costs ${MY['energy']/MY['sold']:.2f} a lb sold."], 2.9, 5.4, "Reading it")
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); [p.unlink() for p in OUT.glob("*.pdf")]
-    for f in (g002, g003, g004, g005, c101, c102, c103, c104, plans, elev, sect, a501, a601, ag, struct, mep): f(); print(f.__name__, len(S), flush=True)
+    for f in (g002, g003, g004, g005, c101, c102, c103, c104, plans, elev, sect, a501, a601, ag, lives, struct, mep): f(); print(f.__name__, len(S), flush=True)
     order = {"G": 0, "C": 1, "A": 2, "AG": 3, "S": 4, "M": 5, "P": 6, "FP": 7, "E": 8}; S.sort(key=lambda s: (order[s.no.split("-")[0]], s.no)); cover(); S.insert(0, S.pop())
     for s in S: v = s.svg(); cairosvg.svg2pdf(bytestring=v.encode(), write_to=str(OUT/f"{s.no}.pdf")); pathlib.Path("/tmp/svg").mkdir(exist_ok=True); pathlib.Path(f"/tmp/svg/{s.no}.svg").write_text(v)
     from pypdf import PdfWriter

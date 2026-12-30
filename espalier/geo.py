@@ -36,7 +36,7 @@ class Model:
     def storey(s, name, z, long=None):
         st = api("root.create_entity", s.m, ifc_class="IfcBuildingStorey", name=name); st.Elevation = float(z); st.LongName = long; M = np.eye(4); M[2, 3] = z; api("aggregate.assign_object", s.m, products=[st], relating_object=s.bld); api("geometry.edit_object_placement", s.m, product=st, matrix=M); s.cont[st.id()] = (st, [], []); return st
     def solid(s, q):
-        if q[0] == "mesh": return s.m.create_entity("IfcTriangulatedFaceSet", Coordinates=s.m.create_entity("IfcCartesianPointList3D", [tuple(round(float(v), 3) for v in p) for p in q[1]]), Closed=True, CoordIndex=[tuple(int(i)+1 for i in f) for f in q[2]])
+        if q[0] == "mesh": return s.m.create_entity("IfcTriangulatedFaceSet", Coordinates=s.m.create_entity("IfcCartesianPointList3D", [tuple(round(float(v), 4 if len(q) > 3 else 3) for v in p) for p in q[1]]), Closed=len(q) < 4, CoordIndex=[tuple(int(i)+1 for i in f) for f in q[2]])
         _, prof, o, d, L, x = q; X, Y, Z = basis(d, x); ax2 = s.m.create_entity("IfcAxis2Placement2D", s.pt(0, 0), s.dr(1, 0))
         if prof[0] == "rect": P = s.m.create_entity("IfcRectangleProfileDef", "AREA", None, ax2, prof[1], prof[2])
         elif prof[0] == "circ": P = s.m.create_entity("IfcCircleProfileDef", "AREA", None, ax2, prof[1])

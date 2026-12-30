@@ -5,6 +5,8 @@
 | `espalier/program.py` | Site, floors, rooms, rack layout. Change this first |
 | `espalier/sun.py` | Sun on every face, by month |
 | `espalier/farm.py` | Crops, energy, water, glass, the town |
+| `espalier/crops.py`, `cropsheet.py` | Crop library, its economics and its workbook sheets |
+| `espalier/plants.py`, `showroom.py` | How each plant looks at any age, and the crops IFC file |
 | `espalier/people.py` | Produce, buyers, jobs |
 | `espalier/structure.py` | Wind, columns, slab, foundation |
 | `espalier/model.py`, `geo.py` | The IFC model |

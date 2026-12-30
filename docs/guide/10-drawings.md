@@ -1,6 +1,6 @@
 # Drawings
 
-46 sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.
+49 sheets at 11 x 17. [Download the set](../drawings/espalier-plan-set.pdf). Plans, elevations and sections are cut from the IFC file.
 
 | Sheet | Title |
 | --- | --- |
@@ -35,6 +35,9 @@
 | [AG-102](../drawings/AG-102.pdf) | What grows here and why |
 | [AG-103](../drawings/AG-103.pdf) | The nutrient water loop |
 | [AG-104](../drawings/AG-104.pdf) | What it grows in a year |
+| [AG-105](../drawings/AG-105.pdf) | Crop lives, seed to last harvest |
+| [AG-106](../drawings/AG-106.pdf) | What a hall of each crop earns |
+| [AG-107](../drawings/AG-107.pdf) | Crops at five ages |
 | [S-101](../drawings/S-101.pdf) | Foundation plan |
 | [S-102](../drawings/S-102.pdf) | Growing hall framing |
 | [S-201](../drawings/S-201.pdf) | Wind, columns and stiffness |

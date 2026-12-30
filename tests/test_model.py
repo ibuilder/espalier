@@ -15,3 +15,6 @@ def test_growing_surface():
 def test_collisions():
     import clash
     C, ex, sl, t, n = clash.run(); assert not C, C
+def test_crops_file():
+    from espalier import crops as c
+    m = ifcopenshell.open("docs/ifc/espalier-crops.ifc"); l = v.json_logger(); v.validate(m, l); assert not l.statements, l.statements[:2]; N = {e.Name.split(", day")[0] for e in m.by_type("IfcGeographicElement")}; assert N == {q["name"] for q in c.C.values()}

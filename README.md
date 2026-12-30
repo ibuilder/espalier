@@ -2,9 +2,9 @@
 
 [![check](https://github.com/ibuilder/espalier/actions/workflows/check.yml/badge.svg)](https://github.com/ibuilder/espalier/actions/workflows/check.yml)
 
-A concept for a 151 m farm tower with a supermarket and marketplace at its feet, built to become something else if the farm ever fails. It comes with a full IFC model, 46 drawings, a live pro forma, a business plan and tested engineering sums, all generated from code through [Massing](https://github.com/ibuilder/massing). Free for anyone to use.
+A concept for a 151 m farm tower with a supermarket and marketplace at its feet, built to become something else if the farm ever fails. It comes with a full IFC model, 49 drawings, a live pro forma, a business plan and tested engineering sums, all generated from code through [Massing](https://github.com/ibuilder/massing). Free for anyone to use.
 
-**[See it live](https://ibuilder.github.io/espalier/)**: 3D tower with a sun control, [business plan](https://ibuilder.github.io/espalier/plan.html), [guide](https://ibuilder.github.io/espalier/guide.html), [IFC viewer](https://ibuilder.github.io/espalier/models.html), [drawings](https://ibuilder.github.io/espalier/drawings.html)
+**[See it live](https://ibuilder.github.io/espalier/)**: 3D tower with a sun control, [business plan](https://ibuilder.github.io/espalier/plan.html), [crops growing in 3D](https://ibuilder.github.io/espalier/crops.html), [guide](https://ibuilder.github.io/espalier/guide.html), [IFC viewer](https://ibuilder.github.io/espalier/models.html), [drawings](https://ibuilder.github.io/espalier/drawings.html)
 
 ![The tower](docs/cover.jpg)
 
@@ -28,6 +28,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 - **It runs at a profit, but it is a poor investment without help.** The same racks in a tall warehouse cost about half as much.
 - **An average American town does not need a tower.** One low building for about $23 million would grow the salad crops for 11,000 people.
+- **Lettuce carries the farm.** Of 37 crops modeled from seed to harvest, few pay for their space. A varied list yields 63 kg per m², not the 82.5 in the base plan, and then the loan cannot be paid.
 - **Lamps cannot feed people calories.** A full diet grown indoors would take about 117 kWh a person a day.
 - **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.
 - **An on-site plant pays here.** The farm needs power and cooling around the clock, and engines give both.
@@ -40,12 +41,13 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | [Overview](docs/guide/01-overview.md) | Size, numbers and how the design changed |
 | [Sun and glass](docs/guide/02-sun-and-glass.md) | Where the sun lands and which glass to use |
 | [Growing](docs/guide/03-growing.md) | Crops, yields and hydroponics |
+| [Crops and life cycles](docs/guide/03b-crops.md) | Thirty-seven crops from seed to harvest, and which ones pay |
 | [What it grows and feeds](docs/guide/04-what-it-feeds.md) | Pounds, servings, buyers and how many people it covers |
 | [Water and sewer](docs/guide/05-water-and-sewer.md) | How much, from where, the well, the coolers and the sewer |
 | [Energy](docs/guide/06-energy.md) | Cogeneration, solar, PoE and carbon |
 | [Structure and reuse](docs/guide/07-structure-and-reuse.md) | Frame, wind and the five lives of a hall |
 | [Jobs](docs/guide/08-jobs.md) | Who works here, how it was counted, and the number to doubt |
-| [IFC model](docs/guide/09-models.md) | What is in the IFC file and how it was checked |
+| [IFC models](docs/guide/09-models.md) | What is in the IFC file and how it was checked |
 | [Drawings](docs/guide/10-drawings.md) | Every sheet |
 | [From thesis to tower](docs/guide/11-thesis.md) | What changed since the 2021 thesis |
 | [Code and rebuilding](docs/guide/12-code.md) | Files and how to rebuild |
