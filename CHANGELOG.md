@@ -2,6 +2,8 @@
 
 ## December 30, 2026
 
+- **Wrote the test room plan.** One rented room, one school, one shop, one year. It has a budget, a planting calendar, a weekly log and a workbook that turns the results into go, fix or stop for the town farm.
+- **Corrected a mistake about grants.** The town page said USDA local food grants could pay for a test room. They do not pay for farm equipment, construction or growing.
 - **Designed the one-town building.** A steel barn and greenhouse that grow the salad vegetables for 11,000 people, with an IFC model, nine drawings, a live workbook, a 3D page and a guide page. It pays its own running costs; the town pays for the building, about $287 a home a year without grants.
 - **Trimmed the planting list to what the region would buy.** Less bok choy, chard, mustards and basil; more lettuce; dill and mint added. No crop now goes past its estimated market.
 - **The base plan now counts greens and herbs crop by crop.** Yields, prices, labor, packing and lamp light come from the crop library instead of one published average. Greens go from 82.5 to 62.6 kg per m² and from $7.05 to $6.26 a lb. Profit falls from $45 million to $22 million a year and covers 74% of the loan payment. Food sold falls from 16.6 to 13.0 million lb, and jobs from 519 to 479. The first version stays in the workbook as a what-if case.

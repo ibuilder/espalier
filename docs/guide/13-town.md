@@ -36,7 +36,7 @@ It costs $22.5 million to build, about $2,050 a person, not counting land. The f
 
 ## Grants
 
-The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants stop at [$500,000 a project](https://www.canr.msu.edu/resources/USDA-AMS-LFPP), so they can pay for a test room, not a building.
+The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants do not pay for buildings, farm equipment or growing. Start with a [test room](14-test-room.md).
 
 ## Heat and water
 

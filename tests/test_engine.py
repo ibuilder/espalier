@@ -53,3 +53,11 @@ def test_town():
     assert abs(m["sold"]-sum(v["lb"] for v in t.NEED.values())*t.POP)/m["sold"] < .001 and abs(m["jobs"]-t.crew()["jobs"]) < .1 and abs(m["grid"]-e["grid"]) < .001
     assert abs(m["sales"]-m["out"]-m["noi"]) < 1 and abs(m["gap"]-(m["bond"]-m["net"])) < 1 and abs(m["home"]-m["gap"]/t.HOMES) < .01
     assert abs(e["heat_free"]+e["heat_gas"]-e["heat_need"]) < 1e-6 and w["rain"] <= w["fallen"] and abs(w["rain"]+w["city_crops"]-w["crops"]) < 1
+def test_test_room():
+    """The go-or-stop sheet gives the town farm's own result at plan, and the right word for years that go better or worse."""
+    import testroom as r
+    T = json.load(open("docs/town-figures.json"))["money"]; R = json.load(open("docs/test-room.json")); by = {n: (a, v, h) for n, a, v, h in R["tries"]}
+    assert abs(by["Everything at plan"][1]-T["net"]) < 2000 and abs(by["Everything at plan"][2]-T["home"]) < 1; assert {n: w for n, _, _, w in r.TRY} == {n: x[0] for n, x in by.items()}
+    assert R["money"]["answer"] == "Start the log" and abs(R["yplan"]/R["money"]["y"]-1) < .01 and R["lines"]["y"] < R["yplan"] and R["lines"]["h"] > .075
+    from openpyxl import load_workbook
+    w = load_workbook("docs/espalier-test-room.xlsx"); assert w.sheetnames == ["Decision", "Inputs", "Shelves", "Calendar", "Weekly log", "Budget"] and str(w["Decision"]["C27"].value).startswith("=")

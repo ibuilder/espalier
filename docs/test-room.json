@@ -1,0 +1,156 @@
+{
+ "money": {
+  "setup": 209530.92,
+  "year": 203641.725652606,
+  "sales": 57850.4941199487,
+  "before": 57986.3541666667,
+  "cash": 413308.505699324,
+  "dry": 471158.999819272,
+  "back": -52382.73,
+  "share": 0.0183506300201215,
+  "lbweek": 235.304116889385,
+  "y": 60.3876516437944,
+  "answer": "Start the log",
+  "weeks": 0,
+  "picks": 14
+ },
+ "lines": {
+  "y": 55.92286021008661,
+  "p": 5.884745732466222,
+  "h": 0.09337342356305366,
+  "k": 1002.4082640113796
+ },
+ "tries": [
+  [
+   "Everything at plan",
+   "Go",
+   79393.354941665,
+   287.029335240531
+  ],
+  [
+   "A little better",
+   "Go",
+   189468.983309434,
+   262.012146975129
+  ],
+  [
+   "Plan, but the shop will not renew",
+   "Fix and repeat",
+   79393.354941665,
+   287.029335240531
+  ],
+  [
+   "Yield 15% low",
+   "Fix and repeat",
+   -80231.8975276903,
+   323.307801710839
+  ],
+  [
+   "Crew twice as slow",
+   "Fix and repeat",
+   -241695.653368057,
+   360.004109856377
+  ],
+  [
+   "Yield 25% low, prices 15% low, crew 60% slower",
+   "Stop",
+   -534235.967953722,
+   426.490544989482
+  ],
+  [
+   "Plan, but the fire official says no",
+   "Stop",
+   79393.354941665,
+   287.029335240531
+  ],
+  [
+   "Plan, after ten weeks",
+   "Too early",
+   79393.354941665,
+   287.029335240531
+  ],
+  [
+   "Plan, but orders run short",
+   "Fix and repeat",
+   79393.354941665,
+   287.029335240531
+  ]
+ ],
+ "area": 92.16,
+ "sold": 0.8954778711340935,
+ "yplan": 60.39015512987838,
+ "kwh": 72377.81288888888,
+ "kwhm": 785.3495322145061,
+ "shelves": {
+  "baby_lettuce": {
+   "n": 10,
+   "name": "Baby lettuce",
+   "cycle": 20,
+   "nursery": 2,
+   "lbweek": 75.55673663999997
+  },
+  "head_lettuce": {
+   "n": 8,
+   "name": "Butterhead and romaine",
+   "cycle": 25,
+   "nursery": 13,
+   "lbweek": 79.64568944639998
+  },
+  "spinach": {
+   "n": 4,
+   "name": "Baby spinach",
+   "cycle": 18,
+   "nursery": 3,
+   "lbweek": 22.716404479999998
+  },
+  "baby_kale": {
+   "n": 2,
+   "name": "Baby kale",
+   "cycle": 23,
+   "nursery": 2,
+   "lbweek": 9.275507311304347
+  },
+  "arugula": {
+   "n": 2,
+   "name": "Arugula",
+   "cycle": 18,
+   "nursery": 2,
+   "lbweek": 10.37053248
+  },
+  "bok_choy": {
+   "n": 2,
+   "name": "Baby bok choy",
+   "cycle": 21,
+   "nursery": 12,
+   "lbweek": 19.471203839999998
+  },
+  "mustards": {
+   "n": 1,
+   "name": "Mizuna and mustards",
+   "cycle": 19,
+   "nursery": 2,
+   "lbweek": 6.081966416842104
+  },
+  "basil": {
+   "n": 1,
+   "name": "Basil",
+   "cycle": 22,
+   "nursery": 17,
+   "lbweek": 5.25260736
+  },
+  "cilantro": {
+   "n": 1,
+   "name": "Cilantro",
+   "cycle": 22,
+   "nursery": 21,
+   "lbweek": 3.4343971199999994
+  },
+  "parsley": {
+   "n": 1,
+   "name": "Parsley",
+   "cycle": 57,
+   "nursery": 28,
+   "lbweek": 3.5088267789473675
+  }
+ }
+}

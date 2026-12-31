@@ -397,6 +397,7 @@ What held up: the site logic, the market downstairs, rain capture, grey water, a
 | `proforma.py` | The workbook, and every what-if run |
 | `draw.py` | The drawing set |
 | `espalier/town.py`, `town_model.py`, `proforma_town.py`, `draw_town.py` | The one-town building: sums, IFC, workbook, drawings |
+| `testroom.py` | The year-long test room: budget, calendar, log and go-or-stop check |
 | `tools/` | Web model, pictures, text and site |
 | `tests/` | Checks on the sums and the model |
 
@@ -411,6 +412,7 @@ python tests/clash.py         # collisions
 python tools/export.py        # 3D page
 python draw.py                # drawings, about three minutes
 python -m espalier.town_model && python proforma_town.py && python tools/export.py town && python tools/town_shot.py && python draw_town.py   # the one-town building
+python testroom.py   # the test room workbook; needs the town figures
 python tools/text.py && python tools/site.py
 python -m pytest tests
 ```
@@ -434,7 +436,7 @@ It costs {m1(TM['cost'])} to build, about ${n0(round(TM['pp'], -1))} a person, n
 
 ## Grants
 
-The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants stop at [$500,000 a project](https://www.canr.msu.edu/resources/USDA-AMS-LFPP), so they can pay for a test room, not a building.
+The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants do not pay for buildings, farm equipment or growing. Start with a [test room](14-test-room.md).
 
 ## Heat and water
 
@@ -456,6 +458,73 @@ The IFC file passes the same schema, rule and collision checks as the tower. The
 
 [Workbook](../espalier-town-pro-forma.xlsx) · [Drawings, {len(json.load(open("docs/drawings/town-index.json")))} sheets](../drawings/espalier-town-plan-set.pdf) · [IFC](../ifc/espalier-town.ifc)
 """)]
+R = json.load(open("docs/test-room.json")); RM = R["money"]; RL = R["lines"]; RS = R["shelves"]; k = lambda v: f"${round(v, -3):,.0f}"
+PAGES.append(("14-test-room", "Test room plan", f"""Before a town spends {m1(TM['cost'])}, spend about {k(RM['cash'])} to find out if the numbers hold. Rent a room, grow for one school and one shop for a year, and write everything down. The [workbook](../espalier-test-room.xlsx) has the budget, the planting calendar, a weekly log and a sheet that says go, fix or stop.
+
+## The room
+
+- **Size.** About 1,500 sq ft of light industrial space, with a floor drain, 200 amps of power and a loading door.
+- **Racks.** Eight racks of four shelves, each 4 by 8 ft. That is {R['area']:.0f} m² of growing surface, low enough to reach from a step.
+- **Food.** About {RM['lbweek']:.0f} lb a week. The plan sends 45% to a school, 45% to a shop and 10% to a food pantry. The school's share is one 3 oz salad a week for about 500 children.
+- **People.** One full-time grower and a helper for 20 hours a week.
+
+## What it costs
+
+{table(['', '2026 dollars'], [('Set-up, with 15% contingency', k(RM['setup'])), ('Fitting out and practice, five months', k(RM['before'])), ('One counted year', k(RM['year'])), ('Sales in that year, if it goes to plan', '-'+k(RM['sales'])), ('**Cash needed**', f"**{k(RM['cash'])}**"), ('Cash needed if nothing sells', k(RM['dry'])), ('Gear you might sell afterwards', '-'+k(-RM['back']))], (1,))}
+The test will not pay for itself. A room this small carries a full salary on {RM['lbweek']:.0f} lb a week. It buys an answer for {RM['share']*100:.0f}% of the price of the building. Almost every price here is an estimate, so get quotes first.
+
+## When
+
+{table(['When', 'What'], [('January to February 2027', 'Sign up a school food director, a shop and a pantry. Meet the fire official, the county and the farm insurer. No partners, no lease'), ('March to May', 'Lease, permits, power, racks, food safety plan'), ('Mid-May', 'First seedlings in the nursery'), ('June 7', 'First plants on the shelves. Eight weeks of practice begin'), ('August 2', 'The counted year starts, a month before school does'), ('End of January 2028', 'Half-year check. The first answer that means anything'), ('End of July 2028', 'Final answer, made public whatever it says')])}
+Schools close for about 12 weeks a year. In those weeks the plan sends their share to the pantry.
+
+## What to plant
+
+{table(['Crop', 'Shelves', 'Nursery days', 'Days on the shelf', 'Lb a week'], [(v['name'], v['n'], v['nursery'], v['cycle'], f"{v['lbweek']:.0f}") for v in RS.values()], (1, 2, 3, 4))}
+Shelves of the same crop start a few days apart, so there is a harvest every week. The [workbook](../espalier-test-room.xlsx) gives a date for every shelf. Change the start date and they all move.
+
+## What to write down every week
+
+1. **Pounds picked**, before anything is thrown out.
+2. **Pounds sold and dollars paid**, for each buyer.
+3. **Pounds ordered**, to see how often you ran short.
+4. **Hours**, split into planting, picking and packing, cleaning, and everything else. Time the tasks. Do not guess.
+5. **The power meter.**
+
+## Go, fix or stop
+
+The workbook puts your results into the town farm's own sums for greens and herbs. The greenhouse stays at plan, because this room cannot test it. The answer counts after 26 weeks.
+
+{table(['Answer', 'What it means'], [('**Go**', 'The town farm would cover its running costs and its replacements. The school and shop want another year, at least 95% of ordered food arrived, no safety test failed, and the fire official will consider tall racks'), ('**Fix and repeat**', 'The farm could stay open but not replace its own lamps and racks, or a buyer said no. Fix the worst number and run 13 more weeks'), ('**Stop**', 'It would lose money every day it is open, or it is unsafe or not allowed')])}
+The margin is thin. If everything else goes to plan, one number alone reaches the edge of "go" here:
+
+{table(['', 'Plan', 'Edge of go'], [('Harvest, kg per m² a year', f"{RM['y']:.0f}", f"{RL['y']:.0f}"), ('Average price per lb', f"${TM['price']:.2f}", f"${RL['p']:.2f}"), ('Direct hours per kg', '0.075', f"{RL['h']:.3f}"), ('Power, kWh per m² a year', f"{R['kwhm']:.0f}", f"{RL['k']:,.0f}")], (1, 2))}
+{table(['Try it: if the year goes like this', 'Answer', 'Each home pays'], [(n, a, f"${h:.0f}") for n, a, _, h in R['tries'] if a != 'Too early'], (2,))}
+**Watch the hours most.** The town farm's plan allows about {R['area']*RM['y']/52*.075:.0f} hours a week of hands-on work for a harvest this size. A small room will likely take more, because every batch is small. Time each task in steady weeks, and look at whether the hours fall as the crew learns.
+
+## Rules to check first
+
+- **Growing and selling.** New York [does not license the sale of raw farm products](https://agriculture.ny.gov/system/files/documents/2025/03/jurisdictiontable.pdf). Chopping, or mixing ready-to-eat salads, can count as processing and need a license. Sell whole heads and cut leaves unprocessed, and ask the Department of Agriculture and Markets in writing.
+- **Food safety.** The federal Produce Safety Rule reaches farms that average [over $25,000 a year in produce sales](https://agriculture.ny.gov/system/files/documents/2021/03/fsma-produce-safety-rule-faq.pdf). This room would pass that. A smaller-farm exemption may apply, but keep the records either way.
+- **Schools.** New York pays schools [25 cents a lunch instead of 5.9](https://agriculture.ny.gov/30-percent-initiative) when at least 30% of their lunch food money goes to New York products. That is a good reason for a school to say yes.
+- **The building.** Zoning, wiring, fire and drains need local permits. Ask about each before signing a lease.
+
+## Who might pay
+
+We found no farm grant open today that fits, so do not count on one.
+
+- **Northeast SARE Farmer Grants** go [up to $50,000](https://northeast.sare.org/news/grants-up-to-50000-available-for-northeast-farmers/) to test a farming question. The 2027 round closed December 8, 2026. The applicant must be a farmer, so find a partner now for the next one.
+- **USDA urban agriculture grants** have [no open round](https://urbanaglaw.org/blog/urban-agriculture-grants/). The federal listing shows [$100,000 to $250,000](https://sam.gov/fal/d3b73f047521469294f31c5afd610f02/view) an award and allows some equipment.
+- **USDA local food promotion grants** [do not pay for farm equipment, construction or growing](https://files.simpler.grants.gov/opportunities/68e57d41-a77d-4525-ae33-13f3ee035148/attachments/80bbaa26-b7cc-420f-a04c-122b9669f0e2/AMS_LFPP_NOFO_4-21-26_Final.pdf). They can pay for selling, packing and delivery.
+- **Local money.** A school district, hospital, community foundation or college could share the cost and the results.
+
+## What the room cannot prove
+
+- Work on 11-shelf racks. The budget rents a lift and one tall rack for two weeks to time it.
+- Greenhouse tomatoes, peppers and cucumbers, which carry much of the town farm's money.
+- That a town will buy {n0(round(TM['sold'], -4))} lb a year. One happy shop is not a market.
+- Heat sharing, rain water or the price of the building.
+"""))
 pathlib.Path("docs/guide/README.md").write_text("# Guide\n\n"+"\n".join(f"{i+1}. [{t}]({s}.md)" for i, (s, t, _) in enumerate(PAGES))+"\n")
 for s, t, b in PAGES: (G/f"{s}.md").write_text(f"# {t}\n\n{b}")
 README = f"""# Espalier
@@ -485,7 +554,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 ## Guide
 
-{table(['Page', ''], [(f"[{t}](docs/guide/{s}.md)", d) for (s, t, _), d in zip(PAGES, ('Size, numbers and how the design changed', 'Where the sun lands and which glass to use', 'Crops, yields and hydroponics', 'Thirty-seven crops from seed to harvest, and which ones pay', 'Pounds, servings, buyers and how many people it covers', 'How much, from where, the well, the coolers and the sewer', 'Cogeneration, solar, PoE and carbon', 'Frame, wind and the five lives of a hall', 'Who works here, how it was counted, and the number to doubt', 'What is in the IFC file and how it was checked', 'Every sheet', 'What changed since the 2021 thesis', 'Files and how to rebuild', 'The low building for 11,000 people, what it costs each home, and grants'))])}
+{table(['Page', ''], [(f"[{t}](docs/guide/{s}.md)", d) for (s, t, _), d in zip(PAGES, ('Size, numbers and how the design changed', 'Where the sun lands and which glass to use', 'Crops, yields and hydroponics', 'Thirty-seven crops from seed to harvest, and which ones pay', 'Pounds, servings, buyers and how many people it covers', 'How much, from where, the well, the coolers and the sewer', 'Cogeneration, solar, PoE and carbon', 'Frame, wind and the five lives of a hall', 'Who works here, how it was counted, and the number to doubt', 'What is in the IFC file and how it was checked', 'Every sheet', 'What changed since the 2021 thesis', 'Files and how to rebuild', 'The low building for 11,000 people, what it costs each home, and grants', 'A year-long trial with a budget, a planting calendar and the numbers that mean go or stop'))])}
 [Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
 
 ## Rebuild
@@ -506,7 +575,7 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 ## Draft: real numbers, weak footing
 
 - **Prices.** Building cost, racks and most unit prices are estimates. The Inputs sheet marks which have a source.
-- **Yield.** {MX['greens_y']:.0f} kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.\n- **Town farm.** Sums, IFC, drawings and workbook are checked against each other. Prices, crew hours, sales and the frame size are first estimates. Rain and heat are monthly averages.\n- **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
+- **Yield.** {MX['greens_y']:.0f} kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.\n- **Town farm.** Sums, IFC, drawings and workbook are checked against each other. Prices, crew hours, sales and the frame size are first estimates. Rain and heat are monthly averages.\n- **Test room.** The workbook gives the right answer in nine made-up years. Every price in its budget is an estimate, and no school, shop or fire official has been asked.\n- **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
 - **Energy per kg.** Near the low end of published farms. It rests on lamps near the best sold today.
 - **Greens price.** The model sells about {PC['greens']['sold']/1e6:.0f} million lb a year at ${M['price']:.2f} on average. No buyer has agreed.
 - **Structure.** Hand formulas. No computer model, no earthquake check, no soil borings.

@@ -13,6 +13,7 @@
 | `proforma.py` | The workbook, and every what-if run |
 | `draw.py` | The drawing set |
 | `espalier/town.py`, `town_model.py`, `proforma_town.py`, `draw_town.py` | The one-town building: sums, IFC, workbook, drawings |
+| `testroom.py` | The year-long test room: budget, calendar, log and go-or-stop check |
 | `tools/` | Web model, pictures, text and site |
 | `tests/` | Checks on the sums and the model |
 
@@ -27,6 +28,7 @@ python tests/clash.py         # collisions
 python tools/export.py        # 3D page
 python draw.py                # drawings, about three minutes
 python -m espalier.town_model && python proforma_town.py && python tools/export.py town && python tools/town_shot.py && python draw_town.py   # the one-town building
+python testroom.py   # the test room workbook; needs the town figures
 python tools/text.py && python tools/site.py
 python -m pytest tests
 ```

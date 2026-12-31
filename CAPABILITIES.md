@@ -18,6 +18,7 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 - **Prices.** Building cost, racks and most unit prices are estimates. The Inputs sheet marks which have a source.
 - **Yield.** 64 kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.
 - **Town farm.** Sums, IFC, drawings and workbook are checked against each other. Prices, crew hours, sales and the frame size are first estimates. Rain and heat are monthly averages.
+- **Test room.** The workbook gives the right answer in nine made-up years. Every price in its budget is an estimate, and no school, shop or fire official has been asked.
 - **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
 - **Energy per kg.** Near the low end of published farms. It rests on lamps near the best sold today.
 - **Greens price.** The model sells about 12 million lb a year at $6.47 on average. No buyer has agreed.

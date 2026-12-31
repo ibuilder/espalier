@@ -52,6 +52,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | [From thesis to tower](docs/guide/11-thesis.md) | What changed since the 2021 thesis |
 | [Code and rebuilding](docs/guide/12-code.md) | Files and how to rebuild |
 | [One-town building](docs/guide/13-town.md) | The low building for 11,000 people, what it costs each home, and grants |
+| [Test room plan](docs/guide/14-test-room.md) | A year-long trial with a budget, a planting calendar and the numbers that mean go or stop |
 
 [Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
 
