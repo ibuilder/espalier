@@ -1,41 +1,41 @@
 # Water and sewer
 
-The building buys about **62,000 gallons of city water a day**, 22.5 million a year. A small well pumps about 33,200 more for the roof coolers.
+The building buys about **61,000 gallons of city water a day**, 22.3 million a year. A small well pumps about 33,100 more for the roof coolers.
 
 | Use | Gallons a day | Million gallons a year |
 | --- | ---: | ---: |
-| Roof coolers | 68,400 | 25.0 |
+| Roof coolers | 67,700 | 24.7 |
 | Farm, new water | 22,400 | 8.2 |
 | Market, kitchens, staff, visitors | 8,100 | 3.0 |
-| **Total used** | **98,800** | **36.1** |
-| Less well water | 33,200 | 12.1 |
+| **Total used** | **98,200** | **35.8** |
+| Less well water | 33,100 | 12.1 |
 | Less rain caught and used | 4,200 | 1.5 |
-| **Bought from the city** | **61,700** | **22.5** |
+| **Bought from the city** | **61,200** | **22.3** |
 
 Reject water from the water-cleaning plant feeds the coolers when they run wet. In cold months some of it goes to the sewer instead, about 300 gallons a day on average.
 
 ## Water inside the farm
 
-The plants breathe out 108,000 gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. So the farm needs only 22,400 gallons of new water a day.
+The plants breathe out 108,100 gallons a day. The cooling coils catch about 90% of it, and it goes back to the trays. So the farm needs only 22,400 gallons of new water a day.
 
-The same crops in a field would take about 417 million gallons a year. This building takes 92% less, well water included.
+The same crops in a field would take about 422 million gallons a year. This building takes 92% less, well water included.
 
 ## Hybrid roof coolers
 
-Every kilowatt-hour of lamp power ends up as heat. The roof gets rid of 128 million kWh of it a year. Plain cooling towers do that by [evaporating water](https://www.energy.gov/node/849241), all year.
+Every kilowatt-hour of lamp power ends up as heat. The roof gets rid of 127 million kWh of it a year. Plain cooling towers do that by [evaporating water](https://www.energy.gov/node/849241), all year.
 
 The twelve hybrid coolers have a dry coil that works first. Water is sprayed only when the air is too warm. In this model they are all dry below 5 °C and all wet above 22 °C, and shed 53% of the year's heat without water. A US national lab that tried the idea on its data center [halved its water use in the first year](https://www.nrel.gov/docs/fy18osti/70433.pdf). Its climate is drier than Long Island's, so test this with a full weather file.
 
 |  | Plain towers, no well | Hybrid, no well | Hybrid and well |
 | --- | ---: | ---: | ---: |
-| City water, gallons a day | 172,000 | 95,000 | 62,000 |
+| City water, gallons a day | 171,000 | 94,000 | 61,000 |
 | Well water, gallons a day | 0 | 0 | 33,000 |
 | Sent to sewer, gallons a day | 43,000 | 28,000 | 28,000 |
-| Building cost, all in | $611.2 million | $615.5 million | $615.9 million |
-| Operating profit a year | $21.49 million | $21.45 million | $21.51 million |
+| Building cost, all in | $611.1 million | $615.4 million | $615.8 million |
+| Operating profit a year | $23.49 million | $23.45 million | $23.51 million |
 | Owners' return a year | Loses money | Loses money | Loses money |
 
-**The coolers do not pay for themselves.** They add about $4.3 million with design and contingency, and the water they save is worth about the same as the extra fan power. The reason to buy them is supply: a water district is far more likely to say yes to 62,000 gallons a day than to 172,000.
+**The coolers do not pay for themselves.** They add about $4.3 million with design and contingency, and the water they save is worth about the same as the extra fan power. The reason to buy them is supply: a water district is far more likely to say yes to 61,000 gallons a day than to 171,000.
 
 **The well does pay.** It adds about $0.5 million with design and contingency, and saves about $61,000 a year.
 
@@ -48,7 +48,7 @@ Both have an on and off switch on the Inputs sheet.
 - **Season.** It works hardest from April to October. In winter the coolers need almost no water.
 - **County rule.** Nassau's ordinance was written [to stop private drinking-water wells where public water is available](https://semspub.epa.gov/work/02/112793.pdf). It does not clearly speak to a cooling well. Ask the county health department and the town water department first.
 - **Pollution.** Parts of Nassau's aquifer carry [industrial solvents](https://pubs.usgs.gov/wri/1990/4182/report.pdf). A polluted well would put solvents into the air at the roof, and pumping can move a plume. Test before drilling the real well.
-- **Fallback.** If the answer is no, city water takes over. The building then buys 95,000 gallons a day.
+- **Fallback.** If the answer is no, city water takes over. The building then buys 94,000 gallons a day.
 
 ## Where the rest comes from
 
@@ -62,7 +62,7 @@ About **28,000 gallons a day** leaves for the public sewer through an 8-inch lin
 
 | Source | Gallons a day | What is in it |
 | --- | ---: | --- |
-| Cooler drain and winter reject water | 14,000 | Minerals, treatment chemicals |
+| Cooler drain and winter reject water | 13,900 | Minerals, treatment chemicals |
 | Spent nutrient water | 6,200 | Nitrogen, phosphorus, potassium salts |
 | Restrooms, kitchens, cleaning | 7,700 | Ordinary sewage; kitchens drain through grease traps |
 

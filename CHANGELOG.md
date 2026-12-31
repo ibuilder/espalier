@@ -2,6 +2,8 @@
 
 ## December 30, 2026
 
+- **Designed the one-town building.** A steel barn and greenhouse that grow the salad vegetables for 11,000 people, with an IFC model, nine drawings, a live workbook, a 3D page and a guide page. It pays its own running costs; the town pays for the building, about $287 a home a year without grants.
+- **Trimmed the planting list to what the region would buy.** Less bok choy, chard, mustards and basil; more lettuce; dill and mint added. No crop now goes past its estimated market.
 - **The base plan now counts greens and herbs crop by crop.** Yields, prices, labor, packing and lamp light come from the crop library instead of one published average. Greens go from 82.5 to 62.6 kg per m² and from $7.05 to $6.26 a lb. Profit falls from $45 million to $22 million a year and covers 74% of the loan payment. Food sold falls from 16.6 to 13.0 million lb, and jobs from 519 to 479. The first version stays in the workbook as a what-if case.
 - **Added a crop library: 37 crops from seed to harvest.** Each has its days, climate, yield, power, cost and price. New: a page where you watch each one grow in 3D, a planner for the nine halls, three workbook sheets, three drawings, a guide page and an IFC file of every crop at up to five ages.
 - **It exposed a weak number.** The base plan uses 82.5 kg of greens per m² for every kind. Counted crop by crop, the varied list averages 63 kg at a lower price. Profit then falls from $45 million to $23 million a year and does not cover the loan. The base plan was changed later the same day, above.

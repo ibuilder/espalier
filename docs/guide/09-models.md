@@ -1,6 +1,6 @@
 # IFC models
 
-Two IFC4 files. [espalier-crops.ifc](../ifc/espalier-crops.ifc) shows every crop at up to five ages, at real size, with its stage and yield on each plant. [espalier-tower.ifc](../ifc/espalier-tower.ifc) is the building, 8,816 parts on 22 levels. Both open in Revit, Archicad, Solibri, BlenderBIM or the [viewer on this site](../models.html).
+Three IFC4 files. [espalier-town.ifc](../ifc/espalier-town.ifc) is the low building for one town. [espalier-crops.ifc](../ifc/espalier-crops.ifc) shows every crop at up to five ages, at real size, with its stage and yield on each plant. [espalier-tower.ifc](../ifc/espalier-tower.ifc) is the building, 8,816 parts on 22 levels. All open in Revit, Archicad, Solibri, BlenderBIM or the [viewer on this site](../models.html).
 
 - **Coordinates:** metres. x runs east, y north, z up from the street. The tower's southwest corner is 0, 0.
 - **Data:** each part has a `Massing_Espalier` property set with its group, plus loads, areas, watts or ratings. Walls, slabs, columns and doors also carry the standard IFC sets.

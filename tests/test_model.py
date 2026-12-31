@@ -18,3 +18,9 @@ def test_collisions():
 def test_crops_file():
     from espalier import crops as c
     m = ifcopenshell.open("docs/ifc/espalier-crops.ifc"); l = v.json_logger(); v.validate(m, l); assert not l.statements, l.statements[:2]; N = {e.Name.split(", day")[0] for e in m.by_type("IfcGeographicElement")}; assert N == {q["name"] for q in c.C.values()}
+def test_town_file():
+    import clash, ifcopenshell.util.element as ue
+    from aec_data import validate as mv
+    from espalier import town as t
+    m = ifcopenshell.open("docs/ifc/espalier-town.ifc"); l = v.json_logger(); v.validate(m, l); assert not l.statements, l.statements[:2]; assert mv.validate(m)["status"] == "pass"
+    C, ex, *_ = clash.run("docs/ifc/espalier-town.ifc"); assert not C, C; assert abs(sum(ue.get_psets(e)["Massing_Espalier"]["GrowingArea_m2"] for e in m.by_type("IfcFurniture") if "Growing rack" in e.Name)/t.RACK_M2-1) < .01

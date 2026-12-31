@@ -84,7 +84,7 @@ def nursery_m2(c, units):
     if not c["nursery"] or not c["nurs_density"] or c["group"] == "Mushrooms": return 0.
     return area(c)*units/cycle(c)*c["density"]/c["nurs_density"]*c["nursery"]*1.05
 NURSERY = 1260.0                                                             # m2 of seedling shelf on level 3, five tiers
-PLAN = {"baby_lettuce": 2, "head_lettuce": 2, "spinach": 1, "baby_kale": .5, "chard": .5, "arugula": .5, "mustards": .5, "bok_choy": 1, "basil": .5, "cilantro": .25, "parsley": .25}     # the nine halls as the pro forma plants them
+PLAN = {"baby_lettuce": 2.75, "head_lettuce": 2.5, "spinach": 1, "baby_kale": .5, "arugula": .5, "bok_choy": .4, "chard": .2, "mustards": .15, "cilantro": .4, "parsley": .25, "basil": .15, "dill": .1, "mint": .1}     # the nine halls as the pro forma plants them, none past what the region would buy
 def mix(plan):
     R = [(k, u, model(C[k])) for k, u in plan.items() if u]; g = [(k, u, m) for k, u, m in R if C[k]["group"] == "Greens"]; T = dict(halls=sum(u for _, u, _ in R), sold=sum(u*m["sold"] for _, u, m in R), rev=sum(u*m["rev"] for _, u, m in R), left=sum(u*m["left"] for _, u, m in R), after=sum(u*m["after"] for _, u, m in R), gwh=sum(u*m["kwh"] for _, u, m in R)/1e6, nursery=sum(nursery_m2(C[k], u) for k, u, _ in R))
     T["greens_y"] = sum(u*m["area"]*m["y"] for _, u, m in g)/sum(u*m["area"] for _, u, m in g) if g else 0; T["greens_price"] = sum(u*m["rev"] for _, u, m in g)/sum(u*m["sold"] for _, u, m in g) if g else 0; return T

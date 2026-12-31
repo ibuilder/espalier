@@ -369,7 +369,7 @@ def mep():
         yy += v*sc+3
     s.t(60, 32, "Where power comes from", 3.4, 700); s.t(230, 32, "Where it goes", 3.4, 700); s.text(310, 50, [f"Total: {tot:.0f} million kWh a year, about what", f"{tot*1e6/10500:,.0f} average American homes use.", f"Greens take {EN['per_kg_greens_grid']:.1f} kWh a kg, all in.", "Published farms report 10 to 18; the best", "test farm reports 7.2. So this is a good", "farm, not a normal one. Prove it in the", "test hall first.", f"Energy costs ${MY['energy']/MY['sold']:.2f} a lb sold."], 2.9, 5.4, "Reading it")
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True); [p.unlink() for p in OUT.glob("*.pdf")]
+    OUT.mkdir(parents=True, exist_ok=True); [p.unlink() for p in OUT.glob("*.pdf") if not p.name.startswith(("T-", "espalier-town"))]
     for f in (g002, g003, g004, g005, c101, c102, c103, c104, plans, elev, sect, a501, a601, ag, lives, struct, mep): f(); print(f.__name__, len(S), flush=True)
     order = {"G": 0, "C": 1, "A": 2, "AG": 3, "S": 4, "M": 5, "P": 6, "FP": 7, "E": 8}; S.sort(key=lambda s: (order[s.no.split("-")[0]], s.no)); cover(); S.insert(0, S.pop())
     for s in S: v = s.svg(); cairosvg.svg2pdf(bytestring=v.encode(), write_to=str(OUT/f"{s.no}.pdf")); pathlib.Path("/tmp/svg").mkdir(exist_ok=True); pathlib.Path(f"/tmp/svg/{s.no}.svg").write_text(v)

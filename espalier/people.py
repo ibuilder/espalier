@@ -6,7 +6,7 @@ SERVE = dict(greens=(85, "3 oz of leaves"), herbs=(15, "half an ounce"), berries
 KCAL = dict(greens=160, herbs=250, berries=320, mushrooms=330, tomato=180, pepcuc=200)      # kcal a kg, round figures from USDA food tables
 EAT = dict(greens=28.6, herbs=.8, berries=8.0, mushrooms=2.6, tomato=19.0, pepcuc=18.9)     # lb a person a year, as in farm.BASKET
 PLAN = [  # what the eight greens halls plant
- ("Baby lettuce mixes", 2), ("Romaine and butterhead", 2), ("Spinach", 1), ("Baby kale and chard", 1), ("Arugula and mustards", 1), ("Bok choy, tatsoi and other Asian greens", 1)]
+ ("Baby lettuce mixes", 2.75), ("Romaine and butterhead", 2.5), ("Spinach", 1), ("Baby kale and chard", .7), ("Arugula and mustards", .65), ("Bok choy and other Asian greens", .4)]
 CHANNEL = dict(grocery=.65, food_service=.17, own_store=.08, food_bank=.10)
 NASSAU = 1398939                                                            # Census estimate, July 2025
 KEYS = [("baby_lettuce",), ("head_lettuce",), ("spinach",), ("baby_kale", "chard"), ("arugula", "mustards"), ("bok_choy",)]     # the same rows in the crop library

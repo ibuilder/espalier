@@ -16,19 +16,19 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | --- | --- |
 | Height | 151 m, as tall as 30 storeys |
 | Growing surface | 27 acres stacked on a four-acre site |
-| Food | 13.0 million lb a year, including greens for about 400,000 people |
-| Power | 77 million kWh a year, 88% from its own gas engines, 2% from solar |
-| Water | 62,000 gallons a day from the city, 33,000 from a small well, 28,000 to the sewer |
-| Jobs | About 479 full-time, 277 of them on the farm's payroll |
+| Food | 13.1 million lb a year, including greens for about 400,000 people |
+| Power | 76 million kWh a year, 88% from its own gas engines, 2% from solar |
+| Water | 61,000 gallons a day from the city, 33,000 from a small well, 28,000 to the sewer |
+| Jobs | About 481 full-time, 279 of them on the farm's payroll |
 | Cost | $616 million in 2026 dollars |
-| Operating profit | $22 million in a full year, 74% of the loan payment |
-| Return to owners | None in the base plan. 9.5% a year if everything goes right |
+| Operating profit | $24 million in a full year, 81% of the loan payment |
+| Return to owners | None in the base plan. 9.0% a year if everything goes right |
 
 ## What we found
 
-- **It covers its running costs, not its loan.** Greens would have to net $7.35 a lb instead of $6.26. The same racks in a tall warehouse cost about half as much.
-- **An average American town does not need a tower.** One low building for about $24 million would grow the salad crops for 11,000 people.
-- **Lettuce carries the farm.** Of 37 crops modeled from seed to harvest, few pay for their space. The planned list averages 63 kg per m² of greens a year.
+- **It covers its running costs, not its loan.** Greens would have to net $7.36 a lb instead of $6.47. The same racks in a tall warehouse cost about half as much.
+- **An average American town does not need a tower.** [One low building](https://ibuilder.github.io/espalier/town.html) for about $23 million would grow its salad vegetables. It pays its own running costs. The town would pay for the building, about $287 a home a year without grants.
+- **Lettuce carries the farm.** Of 37 crops modeled from seed to harvest, few pay for their space. The planned list averages 64 kg per m² of greens a year.
 - **Lamps cannot feed people calories.** A full diet grown indoors would take about 117 kWh a person a day.
 - **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.
 - **An on-site plant pays here.** The farm needs power and cooling around the clock, and engines give both.
@@ -51,6 +51,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | [Drawings](docs/guide/10-drawings.md) | Every sheet |
 | [From thesis to tower](docs/guide/11-thesis.md) | What changed since the 2021 thesis |
 | [Code and rebuilding](docs/guide/12-code.md) | Files and how to rebuild |
+| [One-town building](docs/guide/13-town.md) | The low building for 11,000 people, what it costs each home, and grants |
 
 [Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
 

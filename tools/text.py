@@ -9,8 +9,9 @@ SRC = dict(usda="https://ers.usda.gov/publications/113622", cbpp="https://www.cb
 SRC.update(nrel="https://www.nrel.gov/docs/fy18osti/70433.pdf", ordin="https://semspub.epa.gov/work/02/112793.pdf", plume="https://pubs.usgs.gov/wri/1990/4182/report.pdf", aero="https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/", aerojobs="https://foodinstitute.com/?p=533284", nassaupop="https://www.census.gov/quickfacts/nassaucountynewyork", fmi2="https://fmi.org/our-research/food-industry-facts", dec="https://dec.ny.gov/environmental-protection/water/water-quantity", townwater="https://ecode360.com/15509137", nassewer="https://www.nassaucountyny.gov/1882/Wastewater-Management-Program", sewfee="https://www.nassaucountyny.gov/1874/Permits-Fees", tower="https://www.energy.gov/node/849241", sole="https://static1.squarespace.com/static/5b72eb5b8ab7222baffc8dbb/t/5d52bd9788d42a0001983acd/1565703580238/What+Does+Your+Water+Cost_+2019+CCE+8_9final+%28002%29.pdf", geo="https://dec.ny.gov/environmental-protection/water/water-quantity/water-well-contractor-program")
 from espalier import crops as cr
 ret = lambda v: "Loses money" if isinstance(v, str) or v < 0 else f"{v*100:.1f}%"; pc = lambda v: "Loses money" if isinstance(v, str) else f"{v*100:.1f}%"; HELP = CASE["Grants cover 40%, loan covers 35% at 5.25%"]; BESTC = CASE["Best case: 15% grants, 5.25% loan, 82.5 kg, $7.05, $800 racks"]; OLD = CASE["First version of this plan: 82.5 kg, $7.05 a lb"]
+TF = json.load(open("docs/town-figures.json")); TM = TF["money"]; TC = {n: d for n, d, _ in TF["cases"]}; TE = TF["energy"]; TW = TF["water"]; TS = TF["sizes"]; M["town"], M["townp"], M["townst"], M["towngh"] = TM["cost"], TM["pp"], TS["rack"], TS["greenhouse"]
 CR = F["crops"]; CM = CR["model"]; MX = CR["mix"]; MB = CR["bestmix"]; LET = CASE["Almost all lettuce"]; mon = lambda v: ("-" if v < 0 else "")+(f"${abs(v)/1e6:.1f} million" if abs(v) >= 95e3 else f"${round(abs(v), -3):,.0f}")
-assert M["dscr"] < 1 < LET["dscr"] < 1.1 and isinstance(M["irr"], str) and isinstance(HELP["irr"], str) and HELP["dscr"] > 1.25 and not isinstance(BESTC["irr"], str) and CASE["Staffed at AeroFarms' Virginia rate"]["noi"] < 0; ARO = f"${-CASE["Staffed at AeroFarms' Virginia rate"]["noi"]/1e6:.0f} million"; paying = [k for k in cr.C if CM[k]["after"] > 0]; wins = [cr.C[k]["name"].lower() for k in paying if CM[k]["market"] >= .5]
+assert M["dscr"] < LET["dscr"] < 1 and isinstance(M["irr"], str) and HELP["irr"] < 0 and HELP["dscr"] > 1.25 and not isinstance(BESTC["irr"], str) and CASE["Staffed at AeroFarms' Virginia rate"]["noi"] < 0; ARO = f"${-CASE["Staffed at AeroFarms' Virginia rate"]["noi"]/1e6:.0f} million"; paying = [k for k in cr.C if CM[k]["after"] > 0]; wins = [cr.C[k]["name"].lower() for k in paying if CM[k]["market"] >= .5]
 HR = lambda a, b: f"{(F['jobs']['own']-F['jobs']['by']['Farm'])*b+F['jobs']['by']['Farm']*a:.0f}"
 K3 = lambda v: f"{round(v, -3):,.0f}"; mg = lambda ml: f"{ml/3.785:.1f}"; DAY = lambda ml: f"{round(ml*1e6/365/3.785, -2):,.0f}"
 PR = F["produce"]; PT = PR["total"]; PC = PR["crops"]; J = F["jobs"]; BJ = F["build"]; LQ = F["labor"]; PL = F["water_plain"]; PN = F["water_nowell"]; k2 = lambda v: f"{round(v, -2):,.0f}"; mm = lambda v: f"{v/1e6:.1f} million"
@@ -27,7 +28,7 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 - **What it costs.** {m(M['t26'])} in 2026 dollars, or {m(M['tc'])} to fund by 2032 with price growth and interest.
 - **What it earns.** About {m(M['noi'])} a year in operating profit once full, before loan payments. That is {pc(M['yoc'])} of its cost.
 - **The catch.** That covers only {M['dscr']*100:.0f}% of the loan payment, so the tower cannot be built with a normal loan. Greens would have to net ${M['be2']:.2f} a lb, not ${M['price']:.2f}, to pay it.
-- **What could change that.** If grants paid 40% of the cost and a 5.25% loan covered 35%, the farm could pay its loan, but owners would still lose money. If everything goes right at once, owners earn {pc(BESTC['irr'])} a year.
+- **What could change that.** If grants paid 40% of the cost and a 5.25% loan covered 35%, the farm could pay its loan, but owners would still get back slightly less than they put in. If everything goes right at once, owners earn {pc(BESTC['irr'])} a year.
 - **How we know.** Every pound comes from adding up the crop list one crop at a time. An earlier version used a published average for all greens and showed about twice the profit. See [Crops](crops.html).
 - **The advice.** Start with one test hall in a rented warehouse. Do not build the tower on these numbers.
 
@@ -44,7 +45,7 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 The average American city or town had {L('town', 'about 11,000 people')} in 2020. {L('census', 'Three in four')} have fewer than 5,000.
 
 {table(['Food', 'Lb a person a year', 'Growing surface needed', 'In this tower'], [(k, v['lb'], f"{n0(v['m2'])} m²", f"{v['floors']*100:.0f}% of one {'greenhouse half' if v['crop'] in ('tomato', 'pepcuc') else 'hall or floor'}") for k, v in T.items()], (1, 2))}
-**One tall hall grows the greens for {1/T['Lettuce and other greens']['floors']:.1f} average towns.** A town does not need a skyscraper. It needs a low building with about {n0(round(M['townst'], -2))} m² of racks and {n0(round(M['towngh'], -2))} m² of greenhouse. That costs about {m1(M['town'])}, or ${n0(round(M['townp'], -1))} a person, once.
+**One tall hall grows the greens for {1/T['Lettuce and other greens']['floors']:.1f} average towns.** A town does not need a skyscraper. It needs a low building with about {n0(round(M['townst'], -2))} m² of racks and {n0(round(M['towngh'], -2))} m² of greenhouse. We [designed one](town.html). It costs about {m1(M['town'])}, or ${n0(round(M['townp'], -1))} a person, once.
 
 **Nobody should grow a whole diet under lamps.** Every calorie for one person would take about {C['kwh_day']:.0f} kWh a day, ${C['cost']:.0f} of power at Long Island prices. For the town that is {C['mw']:.0f} megawatts, day and night. Grain, beans, potatoes, onions and most fruit stay in fields. The marketplace buys them from regional farms.
 
@@ -65,7 +66,7 @@ We modeled {len(cr.C)} crops from seed to harvest. After paying for the hall and
 ## The market
 
 - Indoor-grown salads are {L('share', 'up to 5% of the national retail market and over 15% in the Northeast')}, by one trade estimate.
-- Local greenhouse packs sold for {L('price', '$10 to $16 a lb on the shelf')} in a trade survey. The plan nets $6.92 a lb from grocers for the mixed crop list, and ${M['price']:.2f} on average across all buyers.
+- Local greenhouse packs sold for {L('price', '$10 to $16 a lb on the shelf')} in a trade survey. The plan nets $7.16 a lb from grocers for the mixed crop list, and ${M['price']:.2f} on average across all buyers.
 - The average American has {L('lettuce', '28.6 lb of lettuce')} available a year.
 - **Buyers, in order:** two or three grocery chains, one food-service distributor, the store downstairs, schools and hospitals.
 
@@ -215,7 +216,7 @@ Days for lettuce, spinach, microgreens, herbs, vines and mushrooms rest on these
 ## The greens, hall by hall
 
 {table(['Crop', 'Halls', 'Sold, lb a year'], [(n, h, n0(round(v, -3))) for n, h, v in PR['plan']], (1, 2))}
-Each crop has its own yield, from the [crop model](03b-crops.md). Any hall can switch crops within weeks. For four of them, chard, mustards, bok choy and basil, this list grows more than the region is likely to buy, so more lettuce may have to take their place.
+Each crop has its own yield, from the [crop model](03b-crops.md). Any hall can switch crops within weeks. No crop gets more space than the region is likely to buy, so lettuce fills most halls.
 
 ## Where the greens go
 
@@ -365,7 +366,7 @@ If it were staffed at their rate, it would need about {round(LQ['need'], -1):.0f
 
 These come from the labor share of each cost at $115 an hour with benefits. That works out to {BJ['per_sf']:.1f} hours a square foot. Estimates.
 """),
-("09-models", "IFC models", f"""Two IFC4 files. [espalier-crops.ifc](../ifc/espalier-crops.ifc) shows every crop at up to five ages, at real size, with its stage and yield on each plant. [espalier-tower.ifc](../ifc/espalier-tower.ifc) is the building, {n0(B['elements'])} parts on {B['storeys']} levels. Both open in Revit, Archicad, Solibri, BlenderBIM or the [viewer on this site](../models.html).
+("09-models", "IFC models", f"""Three IFC4 files. [espalier-town.ifc](../ifc/espalier-town.ifc) is the low building for one town. [espalier-crops.ifc](../ifc/espalier-crops.ifc) shows every crop at up to five ages, at real size, with its stage and yield on each plant. [espalier-tower.ifc](../ifc/espalier-tower.ifc) is the building, {n0(B['elements'])} parts on {B['storeys']} levels. All open in Revit, Archicad, Solibri, BlenderBIM or the [viewer on this site](../models.html).
 
 - **Coordinates:** metres. x runs east, y north, z up from the street. The tower's southwest corner is 0, 0.
 - **Data:** each part has a `Massing_Espalier` property set with its group, plus loads, areas, watts or ratings. Walls, slabs, columns and doors also carry the standard IFC sets.
@@ -395,6 +396,7 @@ What held up: the site logic, the market downstairs, rain capture, grey water, a
 | `espalier/model.py`, `geo.py` | The IFC model |
 | `proforma.py` | The workbook, and every what-if run |
 | `draw.py` | The drawing set |
+| `espalier/town.py`, `town_model.py`, `proforma_town.py`, `draw_town.py` | The one-town building: sums, IFC, workbook, drawings |
 | `tools/` | Web model, pictures, text and site |
 | `tests/` | Checks on the sums and the model |
 
@@ -408,6 +410,7 @@ python build.py               # IFC, a few seconds
 python tests/clash.py         # collisions
 python tools/export.py        # 3D page
 python draw.py                # drawings, about three minutes
+python -m espalier.town_model && python proforma_town.py && python tools/export.py town && python tools/town_shot.py && python draw_town.py   # the one-town building
 python tools/text.py && python tools/site.py
 python -m pytest tests
 ```
@@ -417,6 +420,41 @@ python -m pytest tests
 - Change `SITE` in `program.py` and the sunshine list in `sun.py`.
 - Change gas, power and wage prices on the Inputs sheet.
 - Drop halls from the `TOWER` list to make it shorter.
+- For a low farm, change `POP` in `town.py`. It sets how much of each crop is grown. If the shelves no longer fit, change `ROWS` and `TIERS` too.
+"""),
+("13-town", "One-town building", f"""A tower makes no sense for an average town. This is the building that does: a steel barn of {n0(TS['barn'])} m² with a {n0(TS['greenhouse'])} m² greenhouse beside it, on four acres. It grows the greens, herbs, tomatoes, peppers, cucumbers and mushrooms that 11,000 people eat. [See it in 3D](../town.html).
+
+## What it costs, and who pays
+
+{table(['', 'A year, 2026 dollars'], [('Sales', f"${n0(TM['sales'])}"), ('Running costs', f"${n0(TM['out'])}"), ('Set aside to replace lamps, racks and machines', f"${n0(TM['rsv'])}"), ('**Left to help pay for the building**', f"**${n0(TM['net'])}**"), ('Bond payment on the full cost, 30 years at 4.25%', f"${n0(TM['bond'])}"), ('**Town pays**', f"**${n0(TM['gap'])}, or ${TM['home']:.0f} a home**")], (1,))}
+It costs {m1(TM['cost'])} to build, about ${n0(round(TM['pp'], -1))} a person, not counting land. The farm looks after itself but cannot pay for its own building, much like a library or a pool.
+
+{table(['If this changes', 'Each home pays a year'], [(n, f"${d['home']:.0f}") for n, d in TC.items()], (1,))}
+**The main risk is selling the food.** The plan sells everything it grows. No single farm wins every salad in town, so part of it must go to neighboring towns, schools and stores. If a third finds no buyer, the farm loses about ${n0(round(-TC['A third of the food finds no buyer']['noi'], -3))} a year before any bond payment.
+
+## Grants
+
+The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants stop at [$500,000 a project](https://www.canr.msu.edu/resources/USDA-AMS-LFPP), so they can pay for a test room, not a building.
+
+## Heat and water
+
+- **Heat.** The lamps give off heat all year. Chillers move it into warm water. In an average year that covers all {TE['heat_need']*1e3:,.0f} thousand kWh the greenhouse still needs after sun and winter lamps. Bitter nights need the backup boiler.
+- **Water.** The roofs can catch about {n0(round(TW['fallen'], -2))} m³ of rain a year. The crops need {n0(round(TW['crops'], -2))} m³. City water is about {n0(round(TW['gpd'], -1))} gallons a day, for people, cooking and washing.
+- **Power.** {TE['total']:.1f} million kWh a year. Solar makes {TE['pv']/TE['total']*100:.0f}% of it. The rest comes from the grid at 14.5 cents, the US commercial average in July 2026.
+
+## Why these crops
+
+Strawberries are left out because they lose money under lamps. Tomatoes, peppers and cucumbers go under glass because the sun does most of the work. The greenhouse also carries the farm: without it, each home would pay ${TC['No greenhouse']['home']:.0f} instead of ${TM['home']:.0f}.
+
+## An empty store instead
+
+The 2021 thesis put farms in empty big stores. Buying and fixing one at $60 a sq ft would lower the bill to about ${TC['In an empty big store']['home']:.0f} a home. The store needs about 7 m of clear height for 11 shelves, and room in the parking lot for the greenhouse.
+
+## What is checked, and what is not
+
+The IFC file passes the same schema, rule and collision checks as the tower. The steel frame is sized with one hand formula. Nobody has checked local snow, wind, soil, fire rules or prices. Crew hours assume hands and lifts instead of cranes, at 0.075 hours a kg of greens.
+
+[Workbook](../espalier-town-pro-forma.xlsx) · [Drawings, {len(json.load(open("docs/drawings/town-index.json")))} sheets](../drawings/espalier-town-plan-set.pdf) · [IFC](../ifc/espalier-town.ifc)
 """)]
 pathlib.Path("docs/guide/README.md").write_text("# Guide\n\n"+"\n".join(f"{i+1}. [{t}]({s}.md)" for i, (s, t, _) in enumerate(PAGES))+"\n")
 for s, t, b in PAGES: (G/f"{s}.md").write_text(f"# {t}\n\n{b}")
@@ -438,7 +476,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 ## What we found
 
 - **It covers its running costs, not its loan.** Greens would have to net ${M['be2']:.2f} a lb instead of ${M['price']:.2f}. The same racks in a tall warehouse cost about half as much.
-- **An average American town does not need a tower.** One low building for about {m(M['town'])} would grow the salad crops for 11,000 people.
+- **An average American town does not need a tower.** [One low building](https://ibuilder.github.io/espalier/town.html) for about {m(M['town'])} would grow its salad vegetables. It pays its own running costs. The town would pay for the building, about ${TM['home']:.0f} a home a year without grants.
 - **Lettuce carries the farm.** Of {len(cr.C)} crops modeled from seed to harvest, few pay for their space. The planned list averages {MX['greens_y']:.0f} kg per m² of greens a year.
 - **Lamps cannot feed people calories.** A full diet grown indoors would take about {C['kwh_day']:.0f} kWh a person a day.
 - **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.
@@ -447,7 +485,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 ## Guide
 
-{table(['Page', ''], [(f"[{t}](docs/guide/{s}.md)", d) for (s, t, _), d in zip(PAGES, ('Size, numbers and how the design changed', 'Where the sun lands and which glass to use', 'Crops, yields and hydroponics', 'Thirty-seven crops from seed to harvest, and which ones pay', 'Pounds, servings, buyers and how many people it covers', 'How much, from where, the well, the coolers and the sewer', 'Cogeneration, solar, PoE and carbon', 'Frame, wind and the five lives of a hall', 'Who works here, how it was counted, and the number to doubt', 'What is in the IFC file and how it was checked', 'Every sheet', 'What changed since the 2021 thesis', 'Files and how to rebuild'))])}
+{table(['Page', ''], [(f"[{t}](docs/guide/{s}.md)", d) for (s, t, _), d in zip(PAGES, ('Size, numbers and how the design changed', 'Where the sun lands and which glass to use', 'Crops, yields and hydroponics', 'Thirty-seven crops from seed to harvest, and which ones pay', 'Pounds, servings, buyers and how many people it covers', 'How much, from where, the well, the coolers and the sewer', 'Cogeneration, solar, PoE and carbon', 'Frame, wind and the five lives of a hall', 'Who works here, how it was counted, and the number to doubt', 'What is in the IFC file and how it was checked', 'Every sheet', 'What changed since the 2021 thesis', 'Files and how to rebuild', 'The low building for 11,000 people, what it costs each home, and grants'))])}
 [Business plan](docs/business-plan.md) · [Pro forma](docs/espalier-pro-forma.xlsx) · [Drawing set, PDF](docs/drawings/espalier-plan-set.pdf) · [IFC model](docs/ifc/espalier-tower.ifc)
 
 ## Rebuild
@@ -468,7 +506,7 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 ## Draft: real numbers, weak footing
 
 - **Prices.** Building cost, racks and most unit prices are estimates. The Inputs sheet marks which have a source.
-- **Yield.** {MX['greens_y']:.0f} kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.\n- **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
+- **Yield.** {MX['greens_y']:.0f} kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.\n- **Town farm.** Sums, IFC, drawings and workbook are checked against each other. Prices, crew hours, sales and the frame size are first estimates. Rain and heat are monthly averages.\n- **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
 - **Energy per kg.** Near the low end of published farms. It rests on lamps near the best sold today.
 - **Greens price.** The model sells about {PC['greens']['sold']/1e6:.0f} million lb a year at ${M['price']:.2f} on average. No buyer has agreed.
 - **Structure.** Hand formulas. No computer model, no earthquake check, no soil borings.

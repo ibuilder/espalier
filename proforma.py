@@ -30,14 +30,14 @@ def build(path, over={}):
     R = lambda k: REF[k]
     sec("Where the greens go")
     inp("s_gro", "Share to grocery chains, packed", .65, PCT, "Needs signed supply contracts before the loan closes"); inp("s_food", "Share to restaurants, schools and hospitals, bulk", .17, PCT); inp("s_own", "Share to the supermarket downstairs", .08, PCT); inp("s_com", "Share to food banks, at cost", .10, PCT, "Set by the mission. The model shows what it costs")
-    inp("p_gro", "Net price, grocery, per lb", 6.92, D2, "Baby lettuce nets about $7.80: 65% of a $13 shelf price, less 8% for promotions and returns. Lowered 11% for the cheaper crops in the planting plan"); inp("p_food", "Net price, bulk, per lb", 4.44, D2, "Estimate, for the planting plan"); inp("p_own", "Net price, own store, per lb", 9.76, D2, "Estimate, after the store's costs"); inp("p_com", "Price to food banks, per lb", 2.22, D2, "Near the cost of labor, packing and power")
+    inp("p_gro", "Net price, grocery, per lb", 7.16, D2, "Baby lettuce nets about $7.80: 65% of a $13 shelf price, less 8% for promotions and returns. Lowered 8% for the cheaper crops in the planting plan"); inp("p_food", "Net price, bulk, per lb", 4.59, D2, "Estimate, for the planting plan"); inp("p_own", "Net price, own store, per lb", 10.10, D2, "Estimate, after the store's costs"); inp("p_com", "Price to food banks, per lb", 2.30, D2, "Near the cost of labor, packing and power")
     r = st_["r"]; put(I, f"A{r}", "Greens, average net price per lb", font=BOLD); put(I, f"B{r}", f"={R('s_gro')}*{R('p_gro')}+{R('s_food')}*{R('p_food')}+{R('s_own')}*{R('p_own')}+{R('s_com')}*{R('p_com')}", D2, BOLD); REF["p_greens"] = f"Inputs!$B${r}"; st_["r"] += 1
     sec("Other crops, net price per lb")
-    inp("p_herbs", "Fresh herbs", 11.91, D2, "Half basil, the rest cilantro and parsley, from the Crop library. The thesis used $16 to $24"); inp("p_berries", "Strawberries", 8.50, D2, "Estimate for premium local fruit"); inp("p_mushrooms", "Mushrooms", 5.00, D2, "USDA average for specialty mushrooms is $5.83, 2024-25 season"); inp("p_tomato", "Tomatoes", 2.60, D2, "Estimate"); inp("p_pepcuc", "Peppers and cucumbers", 2.40, D2, "Estimate")
-    inp("yield", "Yield against the engine", 1.0, '0%', "100% means 62.6 kg of greens per m² of growing surface a year, the planting plan added up crop by crop")
+    inp("p_herbs", "Fresh herbs", 11.48, D2, "Cilantro, parsley, basil, dill and mint, from the Crop library. The thesis used $16 to $24"); inp("p_berries", "Strawberries", 8.50, D2, "Estimate for premium local fruit"); inp("p_mushrooms", "Mushrooms", 5.00, D2, "USDA average for specialty mushrooms is $5.83, 2024-25 season"); inp("p_tomato", "Tomatoes", 2.60, D2, "Estimate"); inp("p_pepcuc", "Peppers and cucumbers", 2.40, D2, "Estimate")
+    inp("yield", "Yield against the engine", 1.0, '0%', "100% means 63.7 kg of greens per m² of growing surface a year, the planting plan added up crop by crop")
     inp("yieldg", "Greens yield on top of that", 1.0, '0%', "Moves greens alone. The Crop model sheet shows what a chosen list of greens averages")
     sec("Cost of growing, per lb sold unless noted")
-    PK = dict(greens=(.91, .43), herbs=(3.31, .82), berries=(1.10, .50), mushrooms=(.70, 1.60), tomato=(.25, .30), pepcuc=(.25, .30))
+    PK = dict(greens=(.93, .43), herbs=(3.27, .84), berries=(1.10, .50), mushrooms=(.70, 1.60), tomato=(.25, .30), pepcuc=(.25, .30))
     for k, (a, b) in PK.items(): inp("pk_"+k, f"{f.CROPS[k]['name']}, packaging", a, D2, "Estimate"); inp("in_"+k, f"{f.CROPS[k]['name']}, seed, media, nutrients, per lb grown", b, D2, "Estimate" if k != "mushrooms" else "Bought-in blocks")
     inp("freight", "Freight and cold storage", .42, D2, "Within about 60 miles. Estimate"); inp("wage", "Farm labor, per hour with taxes and benefits", 31.0, D2, "Estimate for Long Island"); inp("laborx", "Labor hours against the engine", 1.0, '0%', "100% means 0.047 hours per kg of greens, with cranes moving the trays")
     inp("sga", "Management, sales, food safety, share of farm sales", .09, PCT, "Estimate")
@@ -213,7 +213,7 @@ def extra(wb, sheet, put, title, head, S, GREY, BOLD, BASE_, INP):
     for i, r_ in enumerate(FUNDING): [put(N, f"{c}{5+i}", v, wrap=True, al="left") for c, v in zip("ABCD", r_)]
     H = sheet("Thesis check", [46, 34, 34, 70]); title(H, "What carried over from the 2021 thesis, and what changed", "From the capstone workbook, 1900-2000 Hempstead Turnpike."); head(H, 4, ["Item", "Thesis", "Espalier", "Why"])
     for i, r_ in enumerate(THESIS): [put(H, f"{c}{5+i}", v, wrap=True, al="left") for c, v in zip("ABCD", r_)]
-MX = cr.mix(cr.PLAN); BEST = cr.best(); MB = cr.mix(BEST); BASEP = dict(p_gro=6.92, p_food=4.44, p_own=9.76, p_com=2.22)
+MX = cr.mix(cr.PLAN); BEST = cr.best(); MB = cr.mix(BEST); BASEP = dict(p_gro=7.16, p_food=4.59, p_own=10.10, p_com=2.30)
 px = lambda q: {k: round(v*q, 2) for k, v in BASEP.items()}; Y0 = f.CROPS["greens"]["y"]; LQ = pp.check_labor(); JB0 = pp.jobs()
 RUNS = [("Base plan", {}, f"Eight kinds of greens, added up crop by crop: {Y0} kg a m² and ${MX['greens_price']:.2f} a lb"),
  ("Almost all lettuce", {"yieldg": round(MB["greens_y"]/Y0, 3), **px(MB["greens_price"]/MX["greens_price"])}, f"The best list the crop model finds: {MB['greens_y']:.0f} kg a m² and ${MB['greens_price']:.2f} a lb"),

@@ -6,8 +6,8 @@ LB = 2.20462
 # yield kg per m2 of growing surface a year; ppfd at the leaf; hours; tiers; kwh_other = fans, pumps, handling per kg; share sold; labor h per kg
 # Greens and herbs are the planting plan in crops.py added up crop by crop; a test keeps the two in step. Herbs grow taller, so their hall holds fewer shelves; its figures are spread over the full 17 tiers.
 CROPS = {
- "greens":    dict(name="Leafy greens", y=62.6, ppfd=241, h=16, tiers=17, sold=.90, lab=.0466, why="Eight kinds of greens added up crop by crop. The published range is 60 to 105 kg"),
- "herbs":     dict(name="Herbs", y=31.6, ppfd=225, h=16, tiers=17, sold=.85, lab=.102, why="Basil, cilantro and parsley added up. Half the weight of lettuce"),
+ "greens":    dict(name="Leafy greens", y=63.7, ppfd=238, h=16, tiers=17, sold=.90, lab=.0470, why="Eight kinds of greens added up crop by crop. The published range is 60 to 105 kg"),
+ "herbs":     dict(name="Herbs", y=27.0, ppfd=225, h=16, tiers=17, sold=.85, lab=.106, why="Cilantro, parsley, basil, dill and mint added up. Under half the weight of lettuce"),
  "berries":   dict(name="Strawberries", y=35., ppfd=300, h=15, tiers=5, sold=.85, lab=.250, why="Estimate. Few farms publish"),
  "mushrooms": dict(name="Mushrooms", y=100., ppfd=5, h=12, tiers=4, sold=.90, lab=.070, why="Oyster and lion's mane on bought-in blocks, ten cycles a year. Estimate"),
  "tomato":    dict(name="Tomatoes", y=50., ppfd=0, h=16, tiers=1, sold=.92, lab=.025, why="Heated, lit greenhouses reach 60 or more"),

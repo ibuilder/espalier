@@ -14,7 +14,7 @@ button,select,input{font:700 16px "Public Sans",system-ui,sans-serif}button,sele
 nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px var(--g);background:#1f4a2c}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:700;color:#fff}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html">Guide</a><a href="crops.html" aria-current="page">Crops</a><a href="models.html">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
+<nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html">Guide</a><a href="crops.html" aria-current="page">Crops</a><a href="town.html">Town farm</a><a href="models.html">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/espalier">GitHub</a></nav>
 <style>
 .top{padding:26px var(--g) 18px}.top p{margin:6px 0 0;color:var(--soft)}
 #grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border-block:1px solid var(--line)}@media(max-width:900px){#grid{grid-template-columns:1fr}}
@@ -39,8 +39,8 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14p
 <section class="band alt"><h2>Plan the nine halls</h2><p>Type how many halls each crop gets. The tower has nine.</p><div class="row"><button id="p1">The current plan</button><button id="p2">Best list the model found</button><button id="p3">Clear</button></div>
 <div id="beds"></div><dl id="sum"><div style="display:contents" id="total"></div></dl><p id="warn" role="status"></p></section>
 <section class="band"><h2>How the crops drive the money</h2><div class="find">
-<div><h3>The base plan is this list</h3><p>Its greens average 63 kg per m² and net $6.26 a pound. The whole building then earns $22 million a year, 74% of its loan payment. An earlier version used one published average, 82.5 kg, and showed $44 million.</p></div>
-<div><h3>More lettuce helps, but not enough</h3><p>Growing almost only lettuce lifts profit to $29 million, just enough for the loan and nothing for owners. Variety costs money, so grow a little of it, for buyers who pay more.</p></div>
+<div><h3>The base plan is this list</h3><p>Its greens average 64 kg per m² and net $6.47 a pound. The whole building then earns $24 million a year, 81% of its loan payment. An earlier version used one published average, 82.5 kg, and showed $43 million.</p></div>
+<div><h3>More lettuce helps, but not enough</h3><p>Growing almost only lettuce lifts profit to $28 million, still a little short of the loan payment. Variety costs money, so grow a little of it, for buyers who pay more.</p></div>
 <div><h3>Microgreens are a few racks</h3><p>They earn the most per square metre. But a few trays would fill everything the region is likely to buy, so they cannot carry a hall.</p></div>
 <div><h3>Light sets the ceiling</h3><p>A plant makes about one gram of dry matter from each mol of light. Every yield here was checked against that. Wheat uses 137 kWh a pound, so it stays in the field.</p></div></div>
 <p style="margin-top:26px"><a href="guide.html#crops-and-life-cycles">How the crop model works</a>. <a href="espalier-pro-forma.xlsx" download>Change it in the workbook</a>. <a href="models.html#espalier-crops">Open the crops as an IFC model</a>.</p>

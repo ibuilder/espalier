@@ -93,13 +93,13 @@ The last column assumes one farm could win 5% of what the New York metro area ea
 
 ## How it feeds the pro forma
 
-The base plan uses this crop list: **62.6 kg** of greens per m² a year at **$6.26** a lb. The first version used one published average, 82.5 kg, for every kind of green. That made the farm look twice as profitable.
+The base plan uses this crop list: **63.7 kg** of greens per m² a year at **$6.47** a lb. The first version used one published average, 82.5 kg, for every kind of green. That made the farm look twice as profitable.
 
 | Plan | Greens, kg per m² | Net price a lb | Profit a year | Profit over loan payment |
 | --- | ---: | ---: | ---: | ---: |
-| Base plan, crop by crop | 62.6 | $6.26 | $22 million | 0.74x |
-| Almost all lettuce | 69.3 | $6.59 | $29 million | 1.01x |
-| First version, one average | 82.5 | $7.05 | $44 million | 1.52x |
+| Base plan, crop by crop | 63.7 | $6.47 | $24 million | 0.81x |
+| Almost all lettuce | 69.3 | $6.59 | $28 million | 0.98x |
+| First version, one average | 82.5 | $7.05 | $43 million | 1.49x |
 
 Below 1.0 the farm cannot pay its loan. Only head lettuce comes near 82.5 kg here.
 

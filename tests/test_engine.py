@@ -30,6 +30,7 @@ def test_crops():
     X = F["crops"]; assert len(c.C) == len(X["model"]) >= 35 and sum(c.PLAN.values()) == 9
     for k, v in c.C.items():
         m = c.model(v); assert m["light_ok"], k; assert abs(m["after"]-X["model"][k]["after"]) < 1, k; assert sum(d for _, d in c.stages(v)) == v["germ"]+v["nursery"]+c.cycle(v); M = pl.mesh(k, m["days"]+v["window"]); top = max(p[2] for P, _ in M.values() for p in P); H = v["height"]/100+(.15 if v["group"] == "Mushrooms" else 0); assert .5 < top/H < 1.5, (k, top, H)
+    assert all(u <= c.model(c.C[k])["market"]+1e-9 for k, u in c.PLAN.items())                # nothing planted past its market
     b = c.mix(c.best()); a = c.mix(c.PLAN); assert b["after"] > a["after"] and a["nursery"] < c.NURSERY and b["nursery"] < c.NURSERY
     e = f.energy(); assert abs((F["money"]["energy"]-F["money"]["waterc"])/(e["total"]*1e6)/c.KWH-1) < .02 and abs(a["gwh"]/(e["lamp"]["greens"]+e["lamp"]["herbs"])/1.3-1) < .1
 def test_crop_workbook():
@@ -44,3 +45,11 @@ def test_base_plan_is_the_crop_list():
         R = [(u, c.C[q], c.model(c.C[q])) for q, u in c.PLAN.items() if c.C[q]["group"] == g]; n = sum(u for u, *_ in R); S = f.surface(k)*n; kg = sum(u*m["kg"] for u, _, m in R); b = f.CROPS[k]
         assert abs(kg/S/b["y"]-1) < .01, k; assert abs(sum(u*m["area"]*v["dli"] for u, v, m in R)/S/(b["ppfd"]*b["h"]*.0036)-1) < .01, k; assert abs(sum(u*m["kg"]*v["labor"] for u, v, m in R)/kg/b["lab"]-1) < .01, k
         if price: assert abs(sum(u*m["rev"] for u, _, m in R)/sum(u*m["sold"] for u, _, m in R)/price-1) < .01
+def test_town():
+    """The low building has room for what 11,000 people eat, its books agree with its sums, and its heat and water add up."""
+    from espalier import town as t
+    T = json.load(open("docs/town-figures.json")); S = t.surfaces(); m = T["money"]; e = t.energy(); w = t.water()
+    assert S["greens"]+S["herbs"] <= t.RACK_M2 and S["tomato"]+S["pepcuc"] <= t.GH_CROP+1 and S["mushrooms"] <= t.MUSH_M2 and t.frame()["ratio"] < 1
+    assert abs(m["sold"]-sum(v["lb"] for v in t.NEED.values())*t.POP)/m["sold"] < .001 and abs(m["jobs"]-t.crew()["jobs"]) < .1 and abs(m["grid"]-e["grid"]) < .001
+    assert abs(m["sales"]-m["out"]-m["noi"]) < 1 and abs(m["gap"]-(m["bond"]-m["net"])) < 1 and abs(m["home"]-m["gap"]/t.HOMES) < .01
+    assert abs(e["heat_free"]+e["heat_gas"]-e["heat_need"]) < 1e-6 and w["rain"] <= w["fallen"] and abs(w["rain"]+w["city_crops"]-w["crops"]) < 1
