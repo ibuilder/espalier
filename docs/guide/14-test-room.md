@@ -1,6 +1,6 @@
 # Test room plan
 
-Before a town spends $22.5 million, spend about $413,000 to find out if the numbers hold. Rent a room, grow for one school and one shop for a year, and write everything down. The [workbook](../espalier-test-room.xlsx) has the budget, the planting calendar, a weekly log and a sheet that says go, fix or stop.
+Before a town spends $22.5 million, spend about $421,000 to find out if the numbers hold. Rent a room, grow for one school and one shop for a year, and write everything down. The [workbook](../espalier-test-room.xlsx) has the budget, the planting calendar, a weekly log and a sheet that says go, fix or stop.
 
 ## The room
 
@@ -16,8 +16,8 @@ Before a town spends $22.5 million, spend about $413,000 to find out if the numb
 | Set-up, with 15% contingency | $210,000 |
 | Fitting out and practice, five months | $58,000 |
 | One counted year | $204,000 |
-| Sales in that year, if it goes to plan | -$58,000 |
-| **Cash needed** | **$413,000** |
+| Sales in that year, if it goes to plan | -$50,000 |
+| **Cash needed** | **$421,000** |
 | Cash needed if nothing sells | $471,000 |
 | Gear you might sell afterwards | -$52,000 |
 
@@ -72,25 +72,25 @@ The workbook puts your results into the town farm's own sums for greens and herb
 | **Fix and repeat** | The farm could stay open but not replace its own lamps and racks, or a buyer said no. Fix the worst number and run 13 more weeks |
 | **Stop** | It would lose money every day it is open, or it is unsafe or not allowed |
 
-The margin is thin. If everything else goes to plan, one number alone reaches the edge of "go" here:
+There is almost no margin. If everything else goes to plan, one number alone reaches the edge of "go" here:
 
 |  | Plan | Edge of go |
 | --- | ---: | ---: |
-| Harvest, kg per m² a year | 60 | 56 |
-| Average price per lb | $6.14 | $5.88 |
-| Direct hours per kg | 0.075 | 0.093 |
-| Power, kWh per m² a year | 785 | 1,002 |
+| Harvest, kg per m² a year | 60.4 | 59.5 |
+| Average price per lb | $5.93 | $5.88 |
+| Direct hours per kg | 0.075 | 0.078 |
+| Power, kWh per m² a year | 785 | 826 |
 
 | Try it: if the year goes like this | Answer | Each home pays |
 | --- | --- | ---: |
-| Everything at plan | Go | $287 |
-| A little better | Go | $262 |
-| Plan, but the shop will not renew | Fix and repeat | $287 |
-| Yield 15% low | Fix and repeat | $323 |
-| Crew twice as slow | Fix and repeat | $360 |
-| Yield 25% low, prices 15% low, crew 60% slower | Stop | $426 |
-| Plan, but the fire official says no | Stop | $287 |
-| Plan, but orders run short | Fix and repeat | $287 |
+| Everything at plan | Go | $302 |
+| A little better | Go | $278 |
+| Plan, but the shop will not renew | Fix and repeat | $302 |
+| Yield 15% low | Fix and repeat | $336 |
+| Crew twice as slow | Fix and repeat | $375 |
+| Yield 25% low, prices 15% low, crew 60% slower | Stop | $436 |
+| Plan, but the fire official says no | Stop | $302 |
+| Plan, but orders run short | Fix and repeat | $302 |
 
 **Watch the hours most.** The town farm's plan allows about 8 hours a week of hands-on work for a harvest this size. A small room will likely take more, because every batch is small. Time each task in steady weeks, and look at whether the hours fall as the crew learns.
 
@@ -98,7 +98,7 @@ The margin is thin. If everything else goes to plan, one number alone reaches th
 
 - **Growing and selling.** New York [does not license the sale of raw farm products](https://agriculture.ny.gov/system/files/documents/2025/03/jurisdictiontable.pdf). Chopping, or mixing ready-to-eat salads, can count as processing and need a license. Sell whole heads and cut leaves unprocessed, and ask the Department of Agriculture and Markets in writing.
 - **Food safety.** The federal Produce Safety Rule reaches farms that average [over $25,000 a year in produce sales](https://agriculture.ny.gov/system/files/documents/2021/03/fsma-produce-safety-rule-faq.pdf). This room would pass that. A smaller-farm exemption may apply, but keep the records either way.
-- **Schools.** New York pays schools [25 cents a lunch instead of 5.9](https://agriculture.ny.gov/30-percent-initiative) when at least 30% of their lunch food money goes to New York products. That is a good reason for a school to say yes.
+- **Schools.** New York pays schools [25 cents a lunch instead of 5.9](https://agriculture.ny.gov/30-percent-initiative) when at least 30% of their lunch food money goes to New York products. That is a good reason for a school to say yes. But districts can skip formal bids only [at or below the wholesale price](https://www.counsel.nysed.gov/sites/counsel/files/rulesandregs/terms-114.3-114.4.pdf), so the plan charges $2.50 a lb. That is less than the greens cost to grow.
 - **The building.** Zoning, wiring, fire and drains need local permits. Ask about each before signing a lease.
 
 ## Who might pay

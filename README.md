@@ -27,7 +27,7 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 ## What we found
 
 - **It covers its running costs, not its loan.** Greens would have to net $7.36 a lb instead of $6.47. The same racks in a tall warehouse cost about half as much.
-- **An average American town does not need a tower.** [One low building](https://ibuilder.github.io/espalier/town.html) for about $23 million would grow its salad vegetables. It pays its own running costs. The town would pay for the building, about $287 a home a year without grants.
+- **An average American town does not need a tower.** [One low building](https://ibuilder.github.io/espalier/town.html) for about $23 million would grow its salad vegetables. It pays its own running costs. The town would pay for the building, about $302 a home a year without grants.
 - **Lettuce carries the farm.** Of 37 crops modeled from seed to harvest, few pay for their space. The planned list averages 64 kg per m² of greens a year.
 - **Lamps cannot feed people calories.** A full diet grown indoors would take about 117 kWh a person a day.
 - **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.

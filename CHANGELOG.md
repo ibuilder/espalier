@@ -2,6 +2,7 @@
 
 ## December 30, 2026
 
+- **Lowered the school price from $4.59 to $2.50 a lb** in the town farm and test room. State rules cap no-bid school purchases at wholesale. Schools are now their own line, a tenth of the greens. The town's bill goes from $287 to $302 a home a year.
 - **Wrote the test room plan.** One rented room, one school, one shop, one year. It has a budget, a planting calendar, a weekly log and a workbook that turns the results into go, fix or stop for the town farm.
 - **Corrected a mistake about grants.** The town page said USDA local food grants could pay for a test room. They do not pay for farm equipment, construction or growing.
 - **Designed the one-town building.** A steel barn and greenhouse that grow the salad vegetables for 11,000 people, with an IFC model, nine drawings, a live workbook, a 3D page and a guide page. It pays its own running costs; the town pays for the building, about $287 a home a year without grants.

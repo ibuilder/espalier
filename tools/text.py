@@ -429,7 +429,7 @@ python -m pytest tests
 ## What it costs, and who pays
 
 {table(['', 'A year, 2026 dollars'], [('Sales', f"${n0(TM['sales'])}"), ('Running costs', f"${n0(TM['out'])}"), ('Set aside to replace lamps, racks and machines', f"${n0(TM['rsv'])}"), ('**Left to help pay for the building**', f"**${n0(TM['net'])}**"), ('Bond payment on the full cost, 30 years at 4.25%', f"${n0(TM['bond'])}"), ('**Town pays**', f"**${n0(TM['gap'])}, or ${TM['home']:.0f} a home**")], (1,))}
-It costs {m1(TM['cost'])} to build, about ${n0(round(TM['pp'], -1))} a person, not counting land. The farm looks after itself but cannot pay for its own building, much like a library or a pool.
+It costs {m1(TM['cost'])} to build, about ${n0(round(TM['pp'], -1))} a person, not counting land. The farm just about breaks even, with ${n0(round(TM['net'], -3))} a year to spare. It cannot pay for its own building, much like a library or a pool.
 
 {table(['If this changes', 'Each home pays a year'], [(n, f"${d['home']:.0f}") for n, d in TC.items()], (1,))}
 **The main risk is selling the food.** The plan sells everything it grows. No single farm wins every salad in town, so part of it must go to neighboring towns, schools and stores. If a third finds no buyer, the farm loses about ${n0(round(-TC['A third of the food finds no buyer']['noi'], -3))} a year before any bond payment.
@@ -437,6 +437,12 @@ It costs {m1(TM['cost'])} to build, about ${n0(round(TM['pp'], -1))} a person, n
 ## Grants
 
 The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants do not pay for buildings, farm equipment or growing. Start with a [test room](14-test-room.md).
+
+## What schools can pay
+
+The plan gives schools a tenth of the greens at $2.50 a lb. That is about what [salad mix costs wholesale in New York](https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2315/2026-07-17/1338595/ams_2315_01586.pdf): $7 to $8 for 3 lb in July 2026. State rules let districts skip formal bids for local vegetables [only at or below wholesale](https://www.counsel.nysed.gov/sites/counsel/files/rulesandregs/terms-114.3-114.4.pdf).
+
+Picking, packing, seed and delivery alone cost about ${(.93+.15)+.43/.9+.075/2.20462*27/.9:.2f} a lb, before the lamps. So school salads are a service the town pays for, not a business. Restaurants and the hospital are still down for $4.59, which nobody has agreed to. If they pay wholesale too, each home pays ${TC['Restaurants and hospital pay wholesale too']['home']:.0f} and the farm falls ${n0(round(-TC['Restaurants and hospital pay wholesale too']['net'], -3))} a year short of replacing its own machines.
 
 ## Heat and water
 
@@ -496,9 +502,9 @@ Shelves of the same crop start a few days apart, so there is a harvest every wee
 The workbook puts your results into the town farm's own sums for greens and herbs. The greenhouse stays at plan, because this room cannot test it. The answer counts after 26 weeks.
 
 {table(['Answer', 'What it means'], [('**Go**', 'The town farm would cover its running costs and its replacements. The school and shop want another year, at least 95% of ordered food arrived, no safety test failed, and the fire official will consider tall racks'), ('**Fix and repeat**', 'The farm could stay open but not replace its own lamps and racks, or a buyer said no. Fix the worst number and run 13 more weeks'), ('**Stop**', 'It would lose money every day it is open, or it is unsafe or not allowed')])}
-The margin is thin. If everything else goes to plan, one number alone reaches the edge of "go" here:
+There is almost no margin. If everything else goes to plan, one number alone reaches the edge of "go" here:
 
-{table(['', 'Plan', 'Edge of go'], [('Harvest, kg per m² a year', f"{RM['y']:.0f}", f"{RL['y']:.0f}"), ('Average price per lb', f"${TM['price']:.2f}", f"${RL['p']:.2f}"), ('Direct hours per kg', '0.075', f"{RL['h']:.3f}"), ('Power, kWh per m² a year', f"{R['kwhm']:.0f}", f"{RL['k']:,.0f}")], (1, 2))}
+{table(['', 'Plan', 'Edge of go'], [('Harvest, kg per m² a year', f"{RM['y']:.1f}", f"{RL['y']:.1f}"), ('Average price per lb', f"${TM['price']:.2f}", f"${RL['p']:.2f}"), ('Direct hours per kg', '0.075', f"{RL['h']:.3f}"), ('Power, kWh per m² a year', f"{R['kwhm']:.0f}", f"{RL['k']:,.0f}")], (1, 2))}
 {table(['Try it: if the year goes like this', 'Answer', 'Each home pays'], [(n, a, f"${h:.0f}") for n, a, _, h in R['tries'] if a != 'Too early'], (2,))}
 **Watch the hours most.** The town farm's plan allows about {R['area']*RM['y']/52*.075:.0f} hours a week of hands-on work for a harvest this size. A small room will likely take more, because every batch is small. Time each task in steady weeks, and look at whether the hours fall as the crew learns.
 
@@ -506,7 +512,7 @@ The margin is thin. If everything else goes to plan, one number alone reaches th
 
 - **Growing and selling.** New York [does not license the sale of raw farm products](https://agriculture.ny.gov/system/files/documents/2025/03/jurisdictiontable.pdf). Chopping, or mixing ready-to-eat salads, can count as processing and need a license. Sell whole heads and cut leaves unprocessed, and ask the Department of Agriculture and Markets in writing.
 - **Food safety.** The federal Produce Safety Rule reaches farms that average [over $25,000 a year in produce sales](https://agriculture.ny.gov/system/files/documents/2021/03/fsma-produce-safety-rule-faq.pdf). This room would pass that. A smaller-farm exemption may apply, but keep the records either way.
-- **Schools.** New York pays schools [25 cents a lunch instead of 5.9](https://agriculture.ny.gov/30-percent-initiative) when at least 30% of their lunch food money goes to New York products. That is a good reason for a school to say yes.
+- **Schools.** New York pays schools [25 cents a lunch instead of 5.9](https://agriculture.ny.gov/30-percent-initiative) when at least 30% of their lunch food money goes to New York products. That is a good reason for a school to say yes. But districts can skip formal bids only [at or below the wholesale price](https://www.counsel.nysed.gov/sites/counsel/files/rulesandregs/terms-114.3-114.4.pdf), so the plan charges $2.50 a lb. That is less than the greens cost to grow.
 - **The building.** Zoning, wiring, fire and drains need local permits. Ask about each before signing a lease.
 
 ## Who might pay

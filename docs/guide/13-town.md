@@ -6,37 +6,44 @@ A tower makes no sense for an average town. This is the building that does: a st
 
 |  | A year, 2026 dollars |
 | --- | ---: |
-| Sales | $3,423,040 |
-| Running costs | $2,862,017 |
+| Sales | $3,357,288 |
+| Running costs | $2,860,045 |
 | Set aside to replace lamps, racks and machines | $482,366 |
-| **Left to help pay for the building** | **$78,657** |
+| **Left to help pay for the building** | **$14,878** |
 | Bond payment on the full cost, 30 years at 4.25% | $1,342,322 |
-| **Town pays** | **$1,263,666, or $287 a home** |
+| **Town pays** | **$1,327,444, or $302 a home** |
 
-It costs $22.5 million to build, about $2,050 a person, not counting land. The farm looks after itself but cannot pay for its own building, much like a library or a pool.
+It costs $22.5 million to build, about $2,050 a person, not counting land. The farm just about breaks even, with $15,000 a year to spare. It cannot pay for its own building, much like a library or a pool.
 
 | If this changes | Each home pays a year |
 | --- | ---: |
-| Base plan: town bond, no grants | $287 |
-| Grant covers 35% | $180 |
-| Grant covers 55% | $119 |
-| In an empty big store | $248 |
-| No greenhouse | $325 |
-| A third of the food finds no buyer | $487 |
-| Prices 15% lower | $397 |
-| Harvest 20% lower | $368 |
-| Power at 22 cents | $338 |
-| Crew 50% slower | $348 |
-| Building costs 20% more | $327 |
-| Half the greens sold direct in the shop | $222 |
-| Empty store, 55% grant, half sold direct | $35 |
-| Prices 15% lower, harvest 20% lower, building 20% more | $495 |
+| Base plan: town bond, no grants | $302 |
+| Grant covers 35% | $195 |
+| Grant covers 55% | $134 |
+| In an empty big store | $263 |
+| No greenhouse | $340 |
+| A third of the food finds no buyer | $497 |
+| Prices 15% lower | $409 |
+| Restaurants and hospital pay wholesale too | $338 |
+| Harvest 20% lower | $380 |
+| Power at 22 cents | $353 |
+| Crew 50% slower | $363 |
+| Building costs 20% more | $341 |
+| Half the greens sold direct in the shop | $241 |
+| Empty store, 55% grant, half sold direct | $54 |
+| Prices 15% lower, harvest 20% lower, building 20% more | $505 |
 
-**The main risk is selling the food.** The plan sells everything it grows. No single farm wins every salad in town, so part of it must go to neighboring towns, schools and stores. If a third finds no buyer, the farm loses about $318,000 a year before any bond payment.
+**The main risk is selling the food.** The plan sells everything it grows. No single farm wins every salad in town, so part of it must go to neighboring towns, schools and stores. If a third finds no buyer, the farm loses about $360,000 a year before any bond payment.
 
 ## Grants
 
 The USDA Community Facilities program funds [greenhouses and food hubs](https://www.rd.usda.gov/programs-services/community-facilities/community-facilities-direct-loan-grant-program) in rural places of 20,000 people or fewer. Grants can cover [up to 55% in the poorest towns of 12,000 or fewer, and up to 35% in poorer towns of 20,000 or fewer](https://www.rd.usda.gov/programs-services/community-facilities-direct-loan-grant-program/or), if money is available. A suburb inside a metro area would not fit. Smaller USDA local food grants do not pay for buildings, farm equipment or growing. Start with a [test room](14-test-room.md).
+
+## What schools can pay
+
+The plan gives schools a tenth of the greens at $2.50 a lb. That is about what [salad mix costs wholesale in New York](https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2315/2026-07-17/1338595/ams_2315_01586.pdf): $7 to $8 for 3 lb in July 2026. State rules let districts skip formal bids for local vegetables [only at or below wholesale](https://www.counsel.nysed.gov/sites/counsel/files/rulesandregs/terms-114.3-114.4.pdf).
+
+Picking, packing, seed and delivery alone cost about $2.58 a lb, before the lamps. So school salads are a service the town pays for, not a business. Restaurants and the hospital are still down for $4.59, which nobody has agreed to. If they pay wholesale too, each home pays $338 and the farm falls $145,000 a year short of replacing its own machines.
 
 ## Heat and water
 
@@ -46,11 +53,11 @@ The USDA Community Facilities program funds [greenhouses and food hubs](https://
 
 ## Why these crops
 
-Strawberries are left out because they lose money under lamps. Tomatoes, peppers and cucumbers go under glass because the sun does most of the work. The greenhouse also carries the farm: without it, each home would pay $325 instead of $287.
+Strawberries are left out because they lose money under lamps. Tomatoes, peppers and cucumbers go under glass because the sun does most of the work. The greenhouse also carries the farm: without it, each home would pay $340 instead of $302.
 
 ## An empty store instead
 
-The 2021 thesis put farms in empty big stores. Buying and fixing one at $60 a sq ft would lower the bill to about $248 a home. The store needs about 7 m of clear height for 11 shelves, and room in the parking lot for the greenhouse.
+The 2021 thesis put farms in empty big stores. Buying and fixing one at $60 a sq ft would lower the bill to about $263 a home. The store needs about 7 m of clear height for 11 shelves, and room in the parking lot for the greenhouse.
 
 ## What is checked, and what is not
 
