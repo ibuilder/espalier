@@ -16,19 +16,19 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 | --- | --- |
 | Height | 151 m, as tall as 30 storeys |
 | Growing surface | 27 acres stacked on a four-acre site |
-| Food | 16.6 million lb a year, including greens for about 520,000 people |
-| Power | 75 million kWh a year, 88% from its own gas engines, 2% from solar |
-| Water | 67,000 gallons a day from the city, 32,000 from a small well, 30,000 to the sewer |
-| Jobs | About 519 full-time, 317 of them on the farm's payroll |
+| Food | 13.0 million lb a year, including greens for about 400,000 people |
+| Power | 77 million kWh a year, 88% from its own gas engines, 2% from solar |
+| Water | 62,000 gallons a day from the city, 33,000 from a small well, 28,000 to the sewer |
+| Jobs | About 479 full-time, 277 of them on the farm's payroll |
 | Cost | $616 million in 2026 dollars |
-| Operating profit | $45 million in a full year, before loan payments |
-| Return to owners | 2.7% a year in the base plan, 7.5% with grants and cheap loans |
+| Operating profit | $22 million in a full year, 74% of the loan payment |
+| Return to owners | None in the base plan. 9.5% a year if everything goes right |
 
 ## What we found
 
-- **It runs at a profit, but it is a poor investment without help.** The same racks in a tall warehouse cost about half as much.
-- **An average American town does not need a tower.** One low building for about $23 million would grow the salad crops for 11,000 people.
-- **Lettuce carries the farm.** Of 37 crops modeled from seed to harvest, few pay for their space. A varied list yields 63 kg per m², not the 82.5 in the base plan, and then the loan cannot be paid.
+- **It covers its running costs, not its loan.** Greens would have to net $7.35 a lb instead of $6.26. The same racks in a tall warehouse cost about half as much.
+- **An average American town does not need a tower.** One low building for about $24 million would grow the salad crops for 11,000 people.
+- **Lettuce carries the farm.** Of 37 crops modeled from seed to harvest, few pay for their space. The planned list averages 63 kg per m² of greens a year.
 - **Lamps cannot feed people calories.** A full diet grown indoors would take about 117 kWh a person a day.
 - **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.
 - **An on-site plant pays here.** The farm needs power and cooling around the clock, and engines give both.

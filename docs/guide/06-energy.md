@@ -2,13 +2,13 @@
 
 | Use | Million kWh a year |
 | --- | ---: |
-| Crop lamps | 54.3 |
+| Crop lamps | 55.6 |
 | Nursery | 3.3 |
-| Fans and pumps | 4.9 |
-| Chillers and roof coolers | 7.5 |
+| Fans and pumps | 5.0 |
+| Chillers and roof coolers | 7.7 |
 | Market and building | 4.2 |
-| Cold rooms | 0.8 |
-| **Total** | **75.0** |
+| Cold rooms | 0.7 |
+| **Total** | **76.5** |
 
 The highest load is about 10 megawatts. The yearly total is about what 7,000 average American homes use.
 
@@ -16,11 +16,11 @@ The highest load is about 10 megawatts. The yearly total is about what 7,000 ave
 
 | Source | Million kWh a year | Share |
 | --- | ---: | ---: |
-| Three gas engines on the ground floor | 66.3 | 88% |
-| PSEG Long Island grid | 7.4 | 10% |
+| Three gas engines on the ground floor | 67.7 | 88% |
+| PSEG Long Island grid | 7.5 | 10% |
 | Solar panels | 1.3 | 2% |
 
-- **Gas.** The engines burn about 560 billion Btu a year, roughly 540 million cubic feet, from a 6-inch high-pressure National Grid line.
+- **Gas.** The engines burn about 572 billion Btu a year, roughly 552 million cubic feet, from a 6-inch high-pressure National Grid line.
 - **Grid.** Two separate 13.2 kV feeds. They cover peaks and engine repairs.
 - **Inside.** Power leaves the main switchgear at 13.2 kV. Transformers on two mechanical floors drop it to 480 volts for the lamps.
 - **If one engine stops,** the grid covers the gap, or a third of the halls go dark.
@@ -31,11 +31,11 @@ The highest load is about 10 megawatts. The yearly total is about what 7,000 ave
 
 Three 3 MW gas engines run day and night. Performance comes from a [US Department of Energy fact sheet](https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf): 40.4% of the fuel becomes power and most of the rest becomes hot water. Absorption chillers turn that heat into 58% of the building's cooling.
 
-- Own plant, a year, with water and sewer: $10.4 million
-- All from the grid, a year, with water and sewer: $15.0 million
+- Own plant, a year, with water and sewer: $10.6 million
+- All from the grid, a year, with water and sewer: $15.3 million
 - Payback on the engines: about 6 years
 
-If gas doubles, profit drops to $39 million.
+If gas doubles, profit drops to $15 million.
 
 ## Other sources
 
@@ -43,8 +43,8 @@ Sheet M-301 compares ten. Solar gives 2%, because a tower has little roof. It al
 
 ## Can data cable (PoE) run the lamps?
 
-It can. One port gives up to 71 watts and a square metre of greens needs about 85. But it would take over 15,000 ports a hall, cost more and lose about twice the power of a 480-volt rail. So PoE runs everything small: room lights, cameras, sensors, valves, locks and tills. The lamps run on busway and take orders over the network. Sheet E-102 has the sums.
+It can. One port gives up to 71 watts and a square metre of greens needs about 89. But it would take over 15,000 ports a hall, cost more and lose about twice the power of a 480-volt rail. So PoE runs everything small: room lights, cameras, sensors, valves, locks and tills. The lamps run on busway and take orders over the network. Sheet E-102 has the sums.
 
 ## Carbon
 
-About 29,700 metric tons of CO2 a year, near 3.5 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.
+About 30,300 metric tons of CO2 a year, near 4.6 kg for each kg of food. Field lettuce trucked across the country does better. Clean power is what would change that.

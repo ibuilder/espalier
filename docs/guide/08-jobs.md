@@ -1,14 +1,14 @@
 # Jobs
 
-Once the farm is full, about **519 full-time jobs** sit in and around the building. About **317** are on the farm company's own payroll.
+Once the farm is full, about **479 full-time jobs** sit in and around the building. About **277** are on the farm company's own payroll.
 
 | Work | Jobs | Cost per job, with benefits | Employer |
 | --- | ---: | ---: | --- |
-| Seeding, nursery and transplanting | 32 | $58,900 | Farm |
-| Tray crane and robot operators | 32 | $58,900 | Farm |
-| Crop care and scouting | 27 | $58,900 | Farm |
-| Harvest and packing | 104 | $58,900 | Farm |
-| Cleaning and food-safe washing | 32 | $58,900 | Farm |
+| Seeding, nursery and transplanting | 26 | $58,900 | Farm |
+| Tray crane and robot operators | 26 | $58,900 | Farm |
+| Crop care and scouting | 22 | $58,900 | Farm |
+| Harvest and packing | 86 | $58,900 | Farm |
+| Cleaning and food-safe washing | 26 | $58,900 | Farm |
 | Head growers and plant scientists | 8 | $145,000 | Farm |
 | Food safety and quality lab | 8 | $110,000 | Farm |
 | Sales, customer service, logistics | 11 | $125,000 | Farm |
@@ -25,7 +25,7 @@ Once the farm is full, about **519 full-time jobs** sit in and around the buildi
 | Crop lab tenants | 30 | $140,000 | Tenants |
 | Food bank depot | 6 | $65,000 | Tenants |
 | Delivery drivers | 9 | $95,000 | Contractors |
-| **Total** | **519** |  |  |
+| **Total** | **479** |  |  |
 
 - One job is 1,900 paid hours a year. Shops and kitchens hire part-timers, so more people than this would work here.
 - Farm crews cost $31 an hour with taxes and benefits. That is about $24 to $25 in pay.
@@ -41,23 +41,23 @@ Once the farm is full, about **519 full-time jobs** sit in and around the buildi
 
 ## The number to doubt
 
-This plan sells about 52,500 lb for each farm-company job. AeroFarms' Virginia farm was announced at [more than 3 million lb a year](https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/) and [158 jobs](https://foodinstitute.com/?p=533284), or about 19,000 lb a job. So this farm must be **2.8 times as productive per worker**, thanks to cranes, taller halls and packing machines.
+This plan sells about 46,800 lb for each farm-company job. AeroFarms' Virginia farm was announced at [more than 3 million lb a year](https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/) and [158 jobs](https://foodinstitute.com/?p=533284), or about 19,000 lb a job. So this farm must be **2.5 times as productive per worker**, thanks to cranes, taller halls and packing machines.
 
-If it were staffed at their rate, it would need about 880 people. Operating profit would drop to $12 million a year, too little to pay the loan. More jobs and a working business pull against each other here. The test hall has to prove the crew size as well as the yield.
+If it were staffed at their rate, it would need about 680 people. The farm would lose about $2 million a year before any loan payment. More jobs and a working business pull against each other here. The test hall has to prove the crew size as well as the yield.
 
 ## Hiring over time
 
 | Year | Farm company jobs | What is happening |
 | --- | ---: | --- |
 | 2032 | 27 | Growers, engineers and trainers hired early |
-| 2033 | 189 | Market opens, first halls planted |
-| 2034 | 266 | 70% of full harvest |
-| 2035 | 300 | 90% |
-| 2036 | 317 | Full |
+| 2033 | 168 | Market opens, first halls planted |
+| 2034 | 235 | 70% of full harvest |
+| 2035 | 263 | 90% |
+| 2036 | 277 | Full |
 
 ## Building it
 
-- About 1.25 million hours of craft work, or 690 jobs lasting one year.
+- About 1.25 million hours of craft work, or 700 jobs lasting one year.
 - About 170 workers on site on average over four years, and near 310 at the busiest.
 - About 130 one-year jobs in design and management.
 

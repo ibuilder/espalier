@@ -16,12 +16,12 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 ## Draft: real numbers, weak footing
 
 - **Prices.** Building cost, racks and most unit prices are estimates. The Inputs sheet marks which have a source.
-- **Yield.** 82 kg a m² a year is inside the published range, but no farm has shown it at this scale for years on end. Our own crop-by-crop count gives 63 kg for a varied list.
+- **Yield.** 63 kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.
 - **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
-- **Energy per kg.** Better than most published farms. It rests on lamps near the best sold today.
-- **Greens price.** The model sells about 15 million lb a year at $7.05 on average. No buyer has agreed.
+- **Energy per kg.** Near the low end of published farms. It rests on lamps near the best sold today.
+- **Greens price.** The model sells about 11 million lb a year at $6.26 on average. No buyer has agreed.
 - **Structure.** Hand formulas. No computer model, no earthquake check, no soil borings.
-- **Crew size.** Each worker must sell 2.8 times as much as at the best-documented large farm.
+- **Crew size.** Each worker must sell 2.5 times as much as at the best-documented large farm.
 - **Water.** Monthly balance from rules of thumb and average temperatures. Peak-day flow, water quality and utility capacity are not checked.
 - **Well.** No test well, no water sample, and no word from the county or town.
 - **Roof airflow.** Twelve coolers stand close together behind a screen. Nobody has checked that they do not breathe their own warm air.

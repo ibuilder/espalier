@@ -37,3 +37,10 @@ def test_crop_workbook():
     from espalier import crops as c, cropsheet as s
     w = load_workbook("docs/espalier-pro-forma.xlsx"); z = w["Crop model"]; assert z.max_row > s.R1+8; assert [w["Crop library"][f"A{s.R0+i}"].value for i in range(s.N)] == [v["name"] for v in c.C.values()]
     assert all(str(z[f"{q}{r}"].value).startswith("=") for r in range(s.R0, s.R1+1) for q in "EFGHJKQS")
+def test_base_plan_is_the_crop_list():
+    """The tower's greens and herbs figures must equal the planting plan added up crop by crop."""
+    from espalier import crops as c
+    for g, k, price in (("Greens", "greens", F["money"]["price"]), ("Herbs", "herbs", None)):
+        R = [(u, c.C[q], c.model(c.C[q])) for q, u in c.PLAN.items() if c.C[q]["group"] == g]; n = sum(u for u, *_ in R); S = f.surface(k)*n; kg = sum(u*m["kg"] for u, _, m in R); b = f.CROPS[k]
+        assert abs(kg/S/b["y"]-1) < .01, k; assert abs(sum(u*m["area"]*v["dli"] for u, v, m in R)/S/(b["ppfd"]*b["h"]*.0036)-1) < .01, k; assert abs(sum(u*m["kg"]*v["labor"] for u, v, m in R)/kg/b["lab"]-1) < .01, k
+        if price: assert abs(sum(u*m["rev"] for u, _, m in R)/sum(u*m["sold"] for u, _, m in R)/price-1) < .01

@@ -5,18 +5,19 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 ## The short version
 
 - **What it is.** Nine growing halls stacked in a tower, a greenhouse on the market roof, and a supermarket, marketplace and food hall at street level. It sits on four acres.
-- **What it grows.** 16.6 million lb of food a year, mostly salad greens. That covers the greens of about 520,000 people.
+- **What it grows.** 13.0 million lb of food a year, mostly salad greens. That covers the greens of about 400,000 people.
 - **What it costs.** $616 million in 2026 dollars, or $762 million to fund by 2032 with price growth and interest.
-- **What it earns.** About $45 million a year in operating profit once full, before loan payments. That is 7.3% of its cost.
-- **The catch.** Owners would earn about 2.7% a year in the base plan. That is too little for the risk. With 15% in grants and a 5.25% loan it rises to 7.5%. If everything goes right it reaches 14.5%.
-- **The weak spot we found.** The base plan assumes 82.5 kg of greens per m². Adding up the actual crop list gives 63 kg, which cuts profit to $23 million and does not cover the loan. See [Crops](crops.html).
-- **The advice.** Start with one test hall in a rented warehouse. Build the tower only after the greens sell at the planned price under contract.
+- **What it earns.** About $22 million a year in operating profit once full, before loan payments. That is 3.5% of its cost.
+- **The catch.** That covers only 74% of the loan payment, so the tower cannot be built with a normal loan. Greens would have to net $7.35 a lb, not $6.26, to pay it.
+- **What could change that.** If grants paid 40% of the cost and a 5.25% loan covered 35%, the farm could pay its loan, but owners would still lose money. If everything goes right at once, owners earn 9.5% a year.
+- **How we know.** Every pound comes from adding up the crop list one crop at a time. An earlier version used a published average for all greens and showed about twice the profit. See [Crops](crops.html).
+- **The advice.** Start with one test hall in a rented warehouse. Do not build the tower on these numbers.
 
 ## Why do it
 
 **Hunger is real here.** [About 47.9 million Americans](https://www.cbpp.org/blog/food-insecurity-remained-high-in-2024-administration-ends-data-collection-before-snap-cuts) lived in homes that had trouble getting enough food in 2024, 13.7% of households. For homes with children it was 18.4%. That was the government's last yearly count. In Nassau County, [an estimated 107,760 people](https://lilifepolitics.com/?p=22761) faced it in 2023, up from 97,520 a year before.
 
-**But hunger is mostly about money, not lettuce.** America grows enough food. People go without because they cannot pay for it. A tower that only sells $4 salad boxes helps nobody who is hungry. So 10% of the greens, about 1.5 million lb a year, go to food banks at cost. That matches the greens of 52,000 people, and it costs the farm $7.9 million a year in sales it gives up. A food bank depot with its own dock is built into the ground floor.
+**But hunger is mostly about money, not lettuce.** America grows enough food. People go without because they cannot pay for it. A tower that only sells $4 salad boxes helps nobody who is hungry. So 10% of the greens, about 1.1 million lb a year, go to food banks at cost. That matches the greens of 40,000 people, and it costs the farm $5.3 million a year in sales it gives up. A food bank depot with its own dock is built into the ground floor.
 
 **Our vegetables travel far.** Imports made up [about a third of the country's vegetables](https://ers.usda.gov/sites/default/files/_laserfiche/outlooks/114097/VGS-378.pdf?v=77857) in 2025, and more for tomatoes and cucumbers. Growing near shoppers cuts days off the trip. It does not cut the carbon, because lamps use more energy than trucks.
 
@@ -26,14 +27,14 @@ The average American city or town had [about 11,000 people](https://nlc.org/wp-c
 
 | Food | Lb a person a year | Growing surface needed | In this tower |
 | --- | ---: | ---: | --- |
-| Lettuce and other greens | 28.6 | 1,922 m² | 17% of one hall or floor |
+| Lettuce and other greens | 28.6 | 2,533 m² | 22% of one hall or floor |
 | Tomatoes | 19.0 | 2,061 m² | 197% of one greenhouse half |
 | Peppers and cucumbers | 18.9 | 2,563 m² | 245% of one greenhouse half |
 | Strawberries | 8.0 | 1,342 m² | 40% of one hall or floor |
 | Mushrooms | 2.6 | 144 m² | 5% of one hall or floor |
-| Fresh herbs | 0.8 | 134 m² | 1% of one hall or floor |
+| Fresh herbs | 0.8 | 149 m² | 1% of one hall or floor |
 
-**One tall hall grows the greens for six average towns.** A town does not need a skyscraper. It needs a low building with about 3,500 m² of racks and 4,600 m² of greenhouse. That costs about $22.5 million, or $2,050 a person, once.
+**One tall hall grows the greens for 4.5 average towns.** A town does not need a skyscraper. It needs a low building with about 4,200 m² of racks and 4,600 m² of greenhouse. That costs about $24.1 million, or $2,190 a person, once.
 
 **Nobody should grow a whole diet under lamps.** Every calorie for one person would take about 117 kWh a day, $22 of power at Long Island prices. For the town that is 54 megawatts, day and night. Grain, beans, potatoes, onions and most fruit stay in fields. The marketplace buys them from regional farms.
 
@@ -41,14 +42,14 @@ The average American city or town had [about 11,000 people](https://nlc.org/wp-c
 
 | Crop | Sold, lb a year | People it covers |
 | --- | ---: | ---: |
-| Leafy greens | 14,943,000 | 522,500 |
-| Herbs | 748,000 | 935,500 |
+| Leafy greens | 11,339,000 | 396,500 |
+| Herbs | 676,000 | 844,600 |
 | Strawberries | 220,000 | 27,500 |
 | Mushrooms | 533,000 | 204,900 |
 | Tomatoes | 106,000 | 5,600 |
 | Peppers and cucumbers | 85,000 | 4,500 |
 
-That is 45,600 lb a day. Grocers alone would take about 85,000 five-ounce packs a day, so sales matter as much as growing. The greens equal 37% of what Nassau County eats.
+That is 35,500 lb a day. Grocers alone would take about 65,000 five-ounce packs a day, so sales matter as much as growing. The greens equal 28% of what Nassau County eats.
 
 ### Which crops earn their space
 
@@ -72,7 +73,7 @@ We modeled 37 crops from seed to harvest. After paying for the hall and its rack
 ## The market
 
 - Indoor-grown salads are [up to 5% of the national retail market and over 15% in the Northeast](https://producebusiness.com/the-state-of-controlled-environmental-agriculture/), by one trade estimate.
-- Local greenhouse packs sold for [$10 to $16 a lb on the shelf](https://agfundernews.com/behind-the-greens-why-hydroponic-lettuce-is-not-competitive-yet) in a trade survey. The plan nets $7.80 a lb from grocers, and $7.05 on average across all buyers.
+- Local greenhouse packs sold for [$10 to $16 a lb on the shelf](https://agfundernews.com/behind-the-greens-why-hydroponic-lettuce-is-not-competitive-yet) in a trade survey. The plan nets $6.92 a lb from grocers for the mixed crop list, and $6.26 on average across all buyers.
 - The average American has [28.6 lb of lettuce](https://www.expanamarkets.com/insights/article/us-fresh-vegetable-consumption-declines-in-2024/) available a year.
 - **Buyers, in order:** two or three grocery chains, one food-service distributor, the store downstairs, schools and hospitals.
 
@@ -86,36 +87,36 @@ AppHarvest, AeroFarms, Bowery and Plenty all closed or went through bankruptcy b
 | --- | --- |
 | Built big, sold later | Test hall and signed contracts come before design money |
 | Bought all power at retail | Three gas engines make 88% of the power and drive 58% of the cooling |
-| Priced greens as a luxury with no plan for a price war | Covers its running costs down to $3.75 a lb |
+| Priced greens as a luxury with no plan for a price war | Covers its running costs down to $4.17 a lb |
 | One-use buildings | Halls convert to labs, schools or homes |
 | Venture money that needed fast growth | Slow money: bonds, grants, long loans, rents from the market |
 
-That is a better plan, not a proof. **A skyscraper is still the most expensive way to do this.** The same racks in a tall warehouse would cost $332 million and earn 12.7% on cost. The tower only wins on money if land costs more than about $79 million an acre. Its case is a dense place with no land, plus the street life, jobs and teaching a warehouse cannot offer.
+That is a better plan, not a proof. **A skyscraper is still the most expensive way to do this.** The same racks in a tall warehouse would cost $332 million and earn 5.7% on cost. The tower only wins on money if land costs more than about $79 million an acre. Its case is a dense place with no land, plus the street life, jobs and teaching a warehouse cannot offer.
 
 ## Power
 
 | Choice | Answer |
 | --- | --- |
-| Own power plant | Yes. Grid power is about 18.5 cents a kWh here. Engines and their free cooling save $4.6 million a year and pay back in about 6 years |
+| Own power plant | Yes. Grid power is about 18.5 cents a kWh here. Engines and their free cooling save $4.7 million a year and pay back in about 6 years |
 | Solar | Yes, on awnings, roof and parking. It covers only 2% |
 | Wind | No. In the thesis it took a third of hard cost for 2% of on-site power |
 | Fuel cells | Get bids. They earn a 30% federal credit |
 | Power over data cable (PoE) | Yes for room lights, sensors, cameras and doors. No for grow lamps, where it wastes about twice as much power |
 
-**Carbon is the weak point.** The engines give off about 29,700 metric tons of CO2 a year. The engine room is sized so clean power can replace it.
+**Carbon is the weak point.** The engines give off about 30,300 metric tons of CO2 a year. The engine room is sized so clean power can replace it.
 
 ## Water and sewer
 
 |  | Gallons a day |
 | --- | ---: |
-| City water bought | 67,000 |
-| Pumped from a small well, for the roof coolers | 32,000 |
-| Sent to sewer | 30,000 |
+| City water bought | 62,000 |
+| Pumped from a small well, for the roof coolers | 33,000 |
+| Sent to sewer | 28,000 |
 
-- **Coolers.** Twelve hybrid roof coolers run dry in cool weather. With plain cooling towers and no well the building would buy 175,000 gallons a day.
+- **Coolers.** Twelve hybrid roof coolers run dry in cool weather. With plain cooling towers and no well the building would buy 172,000 gallons a day.
 - **Do they pay?** The well does. The coolers do not. They are there so the water district can say yes.
 - **Approvals.** The well stays at the 45 gallons a minute the state allows without its permit, but the county and town must still agree. The sewer needs a county discharge permit.
-- **Cost.** About $0.26 million a year, an estimate.
+- **Cost.** About $0.24 million a year, an estimate.
 
 ## Money
 
@@ -123,37 +124,41 @@ That is a better plan, not a proof. **A skyscraper is still the most expensive w
 | --- | ---: |
 | Cost, 2026 dollars | $616 million |
 | Total to fund, with growth and interest | $762 million |
-| Sales in a full year, 2026 dollars | $120 million |
-| Operating profit in a full year, 2026 dollars | $45 million |
-| Profit over cost | 7.3% |
-| Return on the whole project, a year | 4.9% |
-| Return to owners, a year | 2.7% |
-| Profit over loan payment, 2037 | 1.56x |
+| Sales in a full year, 2026 dollars | $84 million |
+| Operating profit in a full year, 2026 dollars | $22 million |
+| Profit over cost | 3.5% |
+| Return on the whole project, a year | -2.9% |
+| Return to owners, a year | Loses money |
+| Profit over loan payment, 2037 | 0.74x |
+| Greens price needed to pay the loan | $7.35 a lb |
+
+A loan payment figure below 1.00x means the farm cannot pay its loan.
 
 ### What changes the answer
 
 | Case | Profit a year | Profit over cost | Owners' return |
 | --- | ---: | ---: | ---: |
-| Base plan | $45 million | 7.3% | 2.7% |
-| Varied salad list, added up crop by crop | $23 million | 3.7% | Loses money |
-| Almost all lettuce, added up crop by crop | $30 million | 4.9% | Loses money |
-| Greens price 15% lower | $30 million | 5.0% | Loses money |
-| Greens price 15% higher | $59 million | 9.6% | 8.4% |
-| Yield 20% lower, 66 kg a m² | $32 million | 5.2% | Loses money |
-| Yield 20% higher, 99 kg a m² | $57 million | 9.3% | 7.8% |
-| Building costs 20% more | $45 million | 6.5% | 0.3% |
-| Racks at Chinese prices, $800 a m² | $46 million | 8.1% | 5.2% |
-| All power from the grid | $41 million | 7.1% | 2.2% |
-| Gas price doubles | $39 million | 6.3% | Loses money |
-| Farm labor 50% higher | $38 million | 6.2% | Loses money |
-| Staffed at AeroFarms' Virginia rate | $12 million | 1.9% | Loses money |
-| Plain cooling towers, no well | $45 million | 7.3% | 2.9% |
-| Hybrid coolers, no well | $45 million | 7.3% | 2.7% |
-| Food banks get 25% of greens | $34 million | 5.5% | Loses money |
-| Grants cover 15%, loan at 5.25% | $45 million | 7.3% | 7.5% |
-| Six more halls, a 216 m tower | $78 million | 9.2% | 7.3% |
-| Best case: 15% grants, 5.25% loan, 99 kg, $800 racks | $59 million | 10.4% | 14.5% |
-| Bad case: price down 15%, yield down 20%, building up 20% | $21 million | 3.0% | Loses money |
+| Base plan | $22 million | 3.5% | Loses money |
+| Almost all lettuce | $29 million | 4.7% | Loses money |
+| First version of this plan: 82.5 kg, $7.05 a lb | $44 million | 7.1% | 2.1% |
+| Greens price 15% lower | $12 million | 1.9% | Loses money |
+| Greens price 15% higher | $31 million | 5.1% | Loses money |
+| Yield 20% lower, 50 kg a m² | $14 million | 2.2% | Loses money |
+| Yield 20% higher, 75 kg a m² | $29 million | 4.8% | Loses money |
+| Building costs 20% more | $21 million | 3.1% | Loses money |
+| Racks at Chinese prices, $800 a m² | $23 million | 4.0% | Loses money |
+| All power from the grid | $18 million | 3.1% | Loses money |
+| Gas price doubles | $15 million | 2.5% | Loses money |
+| Farm labor 50% higher | $16 million | 2.6% | Loses money |
+| Staffed at AeroFarms' Virginia rate | -$2 million | -0.4% | Loses money |
+| Plain cooling towers, no well | $21 million | 3.5% | Loses money |
+| Hybrid coolers, no well | $21 million | 3.5% | Loses money |
+| Food banks get 25% of greens | $14 million | 2.3% | Loses money |
+| Grants cover 15%, loan at 5.25% | $22 million | 3.5% | Loses money |
+| Grants cover 40%, loan covers 35% at 5.25% | $22 million | 3.5% | Loses money |
+| Six more halls, a 216 m tower | $38 million | 4.5% | Loses money |
+| Best case: 15% grants, 5.25% loan, 82.5 kg, $7.05, $800 racks | $45 million | 7.9% | 9.5% |
+| Bad case: price down 15%, yield down 20%, building up 20% | $6 million | 0.8% | Loses money |
 
 Three things decide it: the price of greens, the yield, and the cost of racks. The [workbook](espalier-pro-forma.xlsx) is live. Change a blue number and every sheet follows.
 
@@ -177,7 +182,7 @@ Nothing is funded and nobody has been asked.
 
 | When | Step | Go on only if |
 | --- | --- | --- |
-| 2027 to mid-2028 | Test hall in a rented warehouse | Greens sell at $7 a lb or more, at 80 kg a m² |
+| 2027 to mid-2028 | Test hall in a rented warehouse | Yield times price beats the plan by a fifth: greens near $7.35 a lb at 63 kg a m², or cheaper at higher yields |
 | 2027 to 2029 | Contracts, land, rezoning, utility letters | Most of the greens are under contract |
 | 2028 to 2029 | Design and full-scale fire test of loaded racks | The fire official accepts tall halls |
 | 2030 | Close the loan, dig | Costs hold within 10% |
@@ -188,16 +193,16 @@ Nothing is funded and nobody has been asked.
 
 |  | Full-time jobs |
 | --- | ---: |
-| Farm crews | 226 |
+| Farm crews | 186 |
 | Growers, food safety, sales, technicians, management | 45 |
 | Plant operators, repairs, security, teaching | 46 |
 | Supermarket, stalls, kitchens, lab, food bank | 193 |
 | Delivery drivers | 9 |
-| **Total** | **519** |
+| **Total** | **479** |
 
 Building it takes about 1.25 million craft hours, an average of 170 workers on site for four years.
 
-**The crew size is the weakest number in this plan.** It needs each worker to be 2.8 times as productive as the plan for [AeroFarms' Virginia farm](https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/). At their rate the farm would need about 880 people, and profit would drop to $12 million, too little to pay the loan. The test hall must prove it.
+**The crew size is the weakest number in this plan.** It needs each worker to be 2.5 times as productive as the plan for [AeroFarms' Virginia farm](https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/). At their rate the farm would need about 680 people, and it would lose about $2 million a year before any loan payment. The test hall must prove it.
 
 Hire the head grower, the food safety lead and the sales lead during the test hall.
 
@@ -205,8 +210,8 @@ Hire the head grower, the food safety lead and the sales lead during the test ha
 
 | Risk | What we do about it |
 | --- | --- |
-| Greens price falls 15% | Profit drops to $30 million and owners lose money. Fix prices in contracts before building |
-| Yield comes in low | A varied salad list already averages 63 kg per m², not 82.5. Grow more lettuce, sign higher prices for the rest, and prove both for a year in the test hall |
+| Greens price falls 15% | The plan already falls short of its loan, and profit would drop to $12 million. Fix prices in contracts before building |
+| Yield comes in low | At 20% less, profit is $14 million. Grow more lettuce, sign higher prices for the rest, and prove both for a year in the test hall |
 | The farm needs more workers than planned | Time every task in the test hall. Buy the cranes and packing line only after that |
 | Fire rules block 17-tier halls | Test first. Fallback is 5 m halls, which lose money at high-rise prices |
 | Power, gas, water or sewer cannot serve the site | Letters from all four before land |

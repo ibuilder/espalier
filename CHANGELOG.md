@@ -2,8 +2,9 @@
 
 ## December 30, 2026
 
+- **The base plan now counts greens and herbs crop by crop.** Yields, prices, labor, packing and lamp light come from the crop library instead of one published average. Greens go from 82.5 to 62.6 kg per m² and from $7.05 to $6.26 a lb. Profit falls from $45 million to $22 million a year and covers 74% of the loan payment. Food sold falls from 16.6 to 13.0 million lb, and jobs from 519 to 479. The first version stays in the workbook as a what-if case.
 - **Added a crop library: 37 crops from seed to harvest.** Each has its days, climate, yield, power, cost and price. New: a page where you watch each one grow in 3D, a planner for the nine halls, three workbook sheets, three drawings, a guide page and an IFC file of every crop at up to five ages.
-- **It exposed a weak number.** The base plan uses 82.5 kg of greens per m² for every kind. Counted crop by crop, the varied list averages 63 kg at a lower price. Profit then falls from $45 million to $23 million a year and does not cover the loan. The base plan is unchanged; the new case sits beside it everywhere.
+- **It exposed a weak number.** The base plan uses 82.5 kg of greens per m² for every kind. Counted crop by crop, the varied list averages 63 kg at a lower price. Profit then falls from $45 million to $23 million a year and does not cover the loan. The base plan was changed later the same day, above.
 - **Added hybrid roof coolers and a small cooling well.** City water falls from about 175,000 to about 67,000 gallons a day. The coolers cost more than they save; the well pays for itself. Return to owners goes from 2.9% to 2.7%.
 - **Added a full account of the produce** and of the jobs, each with its own workbook sheet, drawing and guide page. New worst case: staffed like AeroFarms' Virginia farm.
 - Modeled the condenser pipes from the chillers to the roof, which were missing.

@@ -3,8 +3,8 @@
  "tested": 2469,
  "parts": 5599,
  "sleeves": {
-  "power through slab": 20,
   "poe through slab": 20,
+  "power through slab": 20,
   "sprinkler through core": 18,
   "air through core": 18,
   "air through partition": 18,

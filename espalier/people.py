@@ -5,10 +5,14 @@ FTE = 1900.0                                                                # pa
 SERVE = dict(greens=(85, "3 oz of leaves"), herbs=(15, "half an ounce"), berries=(147, "a cup"), mushrooms=(84, "3 oz"), tomato=(148, "one medium"), pepcuc=(148, "one medium pepper"))     # grams in a serving, FDA label sizes for raw produce where they exist
 KCAL = dict(greens=160, herbs=250, berries=320, mushrooms=330, tomato=180, pepcuc=200)      # kcal a kg, round figures from USDA food tables
 EAT = dict(greens=28.6, herbs=.8, berries=8.0, mushrooms=2.6, tomato=19.0, pepcuc=18.9)     # lb a person a year, as in farm.BASKET
-PLAN = [  # what the eight greens halls plant: a planting plan, all at the same average yield
+PLAN = [  # what the eight greens halls plant
  ("Baby lettuce mixes", 2), ("Romaine and butterhead", 2), ("Spinach", 1), ("Baby kale and chard", 1), ("Arugula and mustards", 1), ("Bok choy, tatsoi and other Asian greens", 1)]
 CHANNEL = dict(grocery=.65, food_service=.17, own_store=.08, food_bank=.10)
 NASSAU = 1398939                                                            # Census estimate, July 2025
+KEYS = [("baby_lettuce",), ("head_lettuce",), ("spinach",), ("baby_kale", "chard"), ("arugula", "mustards"), ("bok_choy",)]     # the same rows in the crop library
+def _shares():
+    from . import crops as cr
+    s = [sum(cr.PLAN[k]*cr.model(cr.C[k])["sold"] for k in ks) for ks in KEYS]; return [x/sum(s) for x in s]
 def produce():
     kg = f.harvest(); R = {}
     for k, v in kg.items():
@@ -16,7 +20,7 @@ def produce():
     g = R["greens"]["sold"]; T = dict(grown=sum(r["grown"] for r in R.values()), sold=sum(r["sold"] for r in R.values()), servings=sum(r["servings"] for r in R.values())); T["waste"] = T["grown"]-T["sold"]; T["day"] = T["sold"]/365
     T["acres"] = sum(r["m2"] for r in R.values())/4047; T["packs"] = g*CHANNEL["grocery"]/(5/16); T["packs_day"] = T["packs"]/365; T["trucks"] = T["day"]/14000; T["nassau"] = R["greens"]["people"]/NASSAU
     T["kcal_people"] = sum(kg[k]*f.CROPS[k]["sold"]*KCAL[k] for k in kg)/(2100*365); T["meals"] = g*CHANNEL["food_bank"]/1.2
-    return dict(crops=R, total=T, channels={k: g*v for k, v in CHANNEL.items()}, plan=[(n, h, h*g/8) for n, h in PLAN])
+    return dict(crops=R, total=T, channels={k: g*v for k, v in CHANNEL.items()}, plan=[(n, h, s*g) for (n, h), s in zip(PLAN, _shares())])
 # ---- jobs. (role, how many full-time, yearly cost each with taxes and benefits, who pays, why)
 TASKS = [("Seeding, nursery and transplanting", .14), ("Tray crane and robot operators", .14), ("Crop care and scouting", .12), ("Harvest and packing", .46), ("Cleaning and food-safe washing", .14)]    # split of the farm hours, an estimate
 def jobs(wage=31.0):

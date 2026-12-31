@@ -21,9 +21,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14p
 <div class="wide"><table><thead><tr><th>Crop</th><th>Seed to first harvest, days</th><th>Harvest, kg per m² a year</th><th>Power, kWh per lb</th><th>Net price per lb</th><th>Left after costs</th><th>After paying for space</th><th>Most the region could buy</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section class="band alt"><h2>Plan the nine halls</h2><p>Type how many halls each crop gets. The tower has nine.</p><div class="row"><button id="p1">The current plan</button><button id="p2">Best list the model found</button><button id="p3">Clear</button></div>
 <div id="beds"></div><dl id="sum"><div style="display:contents" id="total"></div></dl><p id="warn" role="status"></p></section>
-<section class="band"><h2>What the crop count changed</h2><div class="find">
-<div><h3>The pro forma was too kind</h3><p>It takes {py} kg per m² for all greens. Adding up the real list crop by crop gives {my} kg, at {mp} a pound instead of {pp}. Profit falls from {n0} to {n1} a year, and that does not cover the loan.</p></div>
-<div><h3>More lettuce helps, but not enough</h3><p>Growing almost only lettuce brings profit back to {n2}. Variety costs money, so grow a little of it, for buyers who pay more.</p></div>
+<section class="band"><h2>How the crops drive the money</h2><div class="find">
+<div><h3>The base plan is this list</h3><p>Its greens average {my} kg per m² and net {mp} a pound. The whole building then earns {n0} a year, {cover}% of its loan payment. An earlier version used one published average, 82.5 kg, and showed {n1}.</p></div>
+<div><h3>More lettuce helps, but not enough</h3><p>Growing almost only lettuce lifts profit to {n2}, just enough for the loan and nothing for owners. Variety costs money, so grow a little of it, for buyers who pay more.</p></div>
 <div><h3>Microgreens are a few racks</h3><p>They earn the most per square metre. But a few trays would fill everything the region is likely to buy, so they cannot carry a hall.</p></div>
 <div><h3>Light sets the ceiling</h3><p>A plant makes about one gram of dry matter from each mol of light. Every yield here was checked against that. Wheat uses {wk} kWh a pound, so it stays in the field.</p></div></div>
 <p style="margin-top:26px"><a href="guide.html#crops-and-life-cycles">How the crop model works</a>. <a href="espalier-pro-forma.xlsx" download>Change it in the workbook</a>. <a href="models.html#espalier-crops">Open the crops as an IFC model</a>.</p>

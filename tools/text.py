@@ -3,13 +3,15 @@ import json, pathlib, sys; sys.path.insert(0, ".")
 from espalier import farm as f, program as p, sun
 from espalier.sources import FUNDING, THESIS
 F = json.load(open("docs/figures.json")); M = F["money"]; E = F["energy"]; W = F["water"]; T = F["town"]; C = F["calories"]; CASE = {n: d for n, d, _ in F["cases"]}; B = json.load(open("docs/build.json")); K = json.load(open("docs/checks.json")); DR = json.load(open("docs/drawings/index.json")); G = pathlib.Path("docs/guide"); G.mkdir(exist_ok=True)
-m = lambda v: f"${v/1e6:,.0f} million"; m1 = lambda v: f"${v/1e6:,.1f} million"; n0 = lambda v: f"{v:,.0f}"; pc = lambda v: "none" if isinstance(v, str) else f"{v*100:.1f}%"; ge = round(F["feeds"]["Lettuce and other greens"], -4); sf = sum(v for k, v in F["areas"].items() if k != "greenhouse")*p.SF
+m = lambda v: ("-" if v < 0 else "")+f"${abs(v)/1e6:,.0f} million"; m1 = lambda v: f"${v/1e6:,.1f} million"; n0 = lambda v: f"{v:,.0f}"; pc = lambda v: "none" if isinstance(v, str) else f"{v*100:.1f}%"; ge = round(F["feeds"]["Lettuce and other greens"], -4); sf = sum(v for k, v in F["areas"].items() if k != "greenhouse")*p.SF
 def table(h, rows, right=()): return "| "+" | ".join(h)+" |\n| "+" | ".join("---:" if i in right else "---" for i in range(len(h)))+" |\n"+"\n".join("| "+" | ".join(map(str, r))+" |" for r in rows)+"\n"
 SRC = dict(usda="https://ers.usda.gov/publications/113622", cbpp="https://www.cbpp.org/blog/food-insecurity-remained-high-in-2024-administration-ends-data-collection-before-snap-cuts", nassau="https://lilifepolitics.com/?p=22761", li="https://patch.com/new-york/hauppauge/food-demand-li-cares-pantries-has-increased-30-2023-org", town="https://nlc.org/wp-content/uploads/2024/10/NLC100-Brief-1-Final-1.pdf", census="https://www.census.gov/library/stories/2020/05/america-a-nation-of-small-towns.html", veg="https://ers.usda.gov/data-products/charts-of-note/112836", lettuce="https://www.expanamarkets.com/insights/article/us-fresh-vegetable-consumption-declines-in-2024/", state="https://datarootlabs.com/blog/state-of-vertical-farming-2027", acres="https://verticalfarming.blog/80-acres-farms-shuts-down/", review="https://link.springer.com/article/10.1007/s13593-025-01055-w", energy="https://arpi.unipi.it/handle/11568/1297547", price="https://agfundernews.com/behind-the-greens-why-hydroponic-lettuce-is-not-competitive-yet", share="https://producebusiness.com/the-state-of-controlled-environmental-agriculture/", chp="https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/CHP_Reciprocating_Engines.pdf", psc="https://greencalculus.com/data/pseg-long-island-electricity-rates/", gas="https://commercialenergyadvisors.com/states/new-york/", rlb="https://www.irecruit.co/guides/high-rise-construction-cost", fmi="https://www.fmi.org/our-research/supermarket-facts", led="https://www.nature.com/articles/s41438-020-0283-7", glass="https://core.ac.uk/works/17488033", diffuse="https://edepot.wur.nl/692982", credits="https://www.grantthornton.com/insights/alerts/tax/2025/insights/energy-incentives-under-obbba-what-you-need-to-know", solar="https://www.seia.org/initiatives/finance-tax", mush="https://extension.psu.edu/specialty-mushrooms-on-the-rise-insights-from-the-2025-usda-report", numc="https://en.wikipedia.com/wiki/List_of_tallest_buildings_on_Long_Island", imports="https://ers.usda.gov/sites/default/files/_laserfiche/outlooks/114097/VGS-378.pdf?v=77857")
 SRC.update(nrel="https://www.nrel.gov/docs/fy18osti/70433.pdf", ordin="https://semspub.epa.gov/work/02/112793.pdf", plume="https://pubs.usgs.gov/wri/1990/4182/report.pdf", aero="https://foodinstitute.com/focus/aerofarms-unveils-worlds-biggest-aeroponic-smart-farm/", aerojobs="https://foodinstitute.com/?p=533284", nassaupop="https://www.census.gov/quickfacts/nassaucountynewyork", fmi2="https://fmi.org/our-research/food-industry-facts", dec="https://dec.ny.gov/environmental-protection/water/water-quantity", townwater="https://ecode360.com/15509137", nassewer="https://www.nassaucountyny.gov/1882/Wastewater-Management-Program", sewfee="https://www.nassaucountyny.gov/1874/Permits-Fees", tower="https://www.energy.gov/node/849241", sole="https://static1.squarespace.com/static/5b72eb5b8ab7222baffc8dbb/t/5d52bd9788d42a0001983acd/1565703580238/What+Does+Your+Water+Cost_+2019+CCE+8_9final+%28002%29.pdf", geo="https://dec.ny.gov/environmental-protection/water/water-quantity/water-well-contractor-program")
 from espalier import crops as cr
-CR = F["crops"]; CM = CR["model"]; MX = CR["mix"]; MB = CR["bestmix"]; VAR = CASE["Varied salad list, added up crop by crop"]; LET = CASE["Almost all lettuce, added up crop by crop"]; mon = lambda v: ("-" if v < 0 else "")+(f"${abs(v)/1e6:.1f} million" if abs(v) >= 95e3 else f"${round(abs(v), -3):,.0f}")
-assert VAR["dscr"] < 1 and LET["dscr"] < 1.1; paying = [k for k in cr.C if CM[k]["after"] > 0]; wins = [cr.C[k]["name"].lower() for k in paying if CM[k]["market"] >= .5]
+ret = lambda v: "Loses money" if isinstance(v, str) or v < 0 else f"{v*100:.1f}%"; pc = lambda v: "Loses money" if isinstance(v, str) else f"{v*100:.1f}%"; HELP = CASE["Grants cover 40%, loan covers 35% at 5.25%"]; BESTC = CASE["Best case: 15% grants, 5.25% loan, 82.5 kg, $7.05, $800 racks"]; OLD = CASE["First version of this plan: 82.5 kg, $7.05 a lb"]
+CR = F["crops"]; CM = CR["model"]; MX = CR["mix"]; MB = CR["bestmix"]; LET = CASE["Almost all lettuce"]; mon = lambda v: ("-" if v < 0 else "")+(f"${abs(v)/1e6:.1f} million" if abs(v) >= 95e3 else f"${round(abs(v), -3):,.0f}")
+assert M["dscr"] < 1 < LET["dscr"] < 1.1 and isinstance(M["irr"], str) and isinstance(HELP["irr"], str) and HELP["dscr"] > 1.25 and not isinstance(BESTC["irr"], str) and CASE["Staffed at AeroFarms' Virginia rate"]["noi"] < 0; ARO = f"${-CASE["Staffed at AeroFarms' Virginia rate"]["noi"]/1e6:.0f} million"; paying = [k for k in cr.C if CM[k]["after"] > 0]; wins = [cr.C[k]["name"].lower() for k in paying if CM[k]["market"] >= .5]
+HR = lambda a, b: f"{(F['jobs']['own']-F['jobs']['by']['Farm'])*b+F['jobs']['by']['Farm']*a:.0f}"
 K3 = lambda v: f"{round(v, -3):,.0f}"; mg = lambda ml: f"{ml/3.785:.1f}"; DAY = lambda ml: f"{round(ml*1e6/365/3.785, -2):,.0f}"
 PR = F["produce"]; PT = PR["total"]; PC = PR["crops"]; J = F["jobs"]; BJ = F["build"]; LQ = F["labor"]; PL = F["water_plain"]; PN = F["water_nowell"]; k2 = lambda v: f"{round(v, -2):,.0f}"; mm = lambda v: f"{v/1e6:.1f} million"
 L = lambda k, t: f"[{t}]({SRC[k]})"
@@ -24,9 +26,10 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 - **What it grows.** {M['sold']/1e6:.1f} million lb of food a year, mostly salad greens. That covers the greens of about {n0(ge)} people.
 - **What it costs.** {m(M['t26'])} in 2026 dollars, or {m(M['tc'])} to fund by 2032 with price growth and interest.
 - **What it earns.** About {m(M['noi'])} a year in operating profit once full, before loan payments. That is {pc(M['yoc'])} of its cost.
-- **The catch.** Owners would earn about {pc(M['irr'])} a year in the base plan. That is too little for the risk. With 15% in grants and a 5.25% loan it rises to {pc(CASE['Grants cover 15%, loan at 5.25%']['irr'])}. If everything goes right it reaches {pc(CASE['Best case: 15% grants, 5.25% loan, 99 kg, $800 racks']['irr'])}.
-- **The weak spot we found.** The base plan assumes 82.5 kg of greens per m². Adding up the actual crop list gives {MX['greens_y']:.0f} kg, which cuts profit to {m(VAR['noi'])} and does not cover the loan. See [Crops](crops.html).
-- **The advice.** Start with one test hall in a rented warehouse. Build the tower only after the greens sell at the planned price under contract.
+- **The catch.** That covers only {M['dscr']*100:.0f}% of the loan payment, so the tower cannot be built with a normal loan. Greens would have to net ${M['be2']:.2f} a lb, not ${M['price']:.2f}, to pay it.
+- **What could change that.** If grants paid 40% of the cost and a 5.25% loan covered 35%, the farm could pay its loan, but owners would still lose money. If everything goes right at once, owners earn {pc(BESTC['irr'])} a year.
+- **How we know.** Every pound comes from adding up the crop list one crop at a time. An earlier version used a published average for all greens and showed about twice the profit. See [Crops](crops.html).
+- **The advice.** Start with one test hall in a rented warehouse. Do not build the tower on these numbers.
 
 ## Why do it
 
@@ -41,7 +44,7 @@ A 151 m farm tower with a supermarket and marketplace at its feet. Concept, Dece
 The average American city or town had {L('town', 'about 11,000 people')} in 2020. {L('census', 'Three in four')} have fewer than 5,000.
 
 {table(['Food', 'Lb a person a year', 'Growing surface needed', 'In this tower'], [(k, v['lb'], f"{n0(v['m2'])} m²", f"{v['floors']*100:.0f}% of one {'greenhouse half' if v['crop'] in ('tomato', 'pepcuc') else 'hall or floor'}") for k, v in T.items()], (1, 2))}
-**One tall hall grows the greens for six average towns.** A town does not need a skyscraper. It needs a low building with about {n0(round(M['townst'], -2))} m² of racks and {n0(round(M['towngh'], -2))} m² of greenhouse. That costs about {m1(M['town'])}, or ${n0(round(M['townp'], -1))} a person, once.
+**One tall hall grows the greens for {1/T['Lettuce and other greens']['floors']:.1f} average towns.** A town does not need a skyscraper. It needs a low building with about {n0(round(M['townst'], -2))} m² of racks and {n0(round(M['towngh'], -2))} m² of greenhouse. That costs about {m1(M['town'])}, or ${n0(round(M['townp'], -1))} a person, once.
 
 **Nobody should grow a whole diet under lamps.** Every calorie for one person would take about {C['kwh_day']:.0f} kWh a day, ${C['cost']:.0f} of power at Long Island prices. For the town that is {C['mw']:.0f} megawatts, day and night. Grain, beans, potatoes, onions and most fruit stay in fields. The marketplace buys them from regional farms.
 
@@ -62,7 +65,7 @@ We modeled {len(cr.C)} crops from seed to harvest. After paying for the hall and
 ## The market
 
 - Indoor-grown salads are {L('share', 'up to 5% of the national retail market and over 15% in the Northeast')}, by one trade estimate.
-- Local greenhouse packs sold for {L('price', '$10 to $16 a lb on the shelf')} in a trade survey. The plan nets $7.80 a lb from grocers, and $7.05 on average across all buyers.
+- Local greenhouse packs sold for {L('price', '$10 to $16 a lb on the shelf')} in a trade survey. The plan nets $6.92 a lb from grocers for the mixed crop list, and ${M['price']:.2f} on average across all buyers.
 - The average American has {L('lettuce', '28.6 lb of lettuce')} available a year.
 - **Buyers, in order:** two or three grocery chains, one food-service distributor, the store downstairs, schools and hospitals.
 
@@ -90,7 +93,9 @@ That is a better plan, not a proof. **A skyscraper is still the most expensive w
 
 ## Money
 
-{table(['', 'Base plan'], [('Cost, 2026 dollars', m(M['t26'])), ('Total to fund, with growth and interest', m(M['tc'])), ('Sales in a full year, 2026 dollars', m(M['sales'])), ('Operating profit in a full year, 2026 dollars', m(M['noi'])), ('Profit over cost', pc(M['yoc'])), ('Return on the whole project, a year', pc(M['pirr'])), ('Return to owners, a year', pc(M['irr'])), ('Profit over loan payment, 2037', f"{M['dscr']:.2f}x")], (1,))}
+{table(['', 'Base plan'], [('Cost, 2026 dollars', m(M['t26'])), ('Total to fund, with growth and interest', m(M['tc'])), ('Sales in a full year, 2026 dollars', m(M['sales'])), ('Operating profit in a full year, 2026 dollars', m(M['noi'])), ('Profit over cost', pc(M['yoc'])), ('Return on the whole project, a year', pc(M['pirr'])), ('Return to owners, a year', ret(M['irr'])), ('Profit over loan payment, 2037', f"{M['dscr']:.2f}x"), ('Greens price needed to pay the loan', f"${M['be2']:.2f} a lb")], (1,))}
+A loan payment figure below 1.00x means the farm cannot pay its loan.
+
 ### What changes the answer
 
 {table(['Case', 'Profit a year', 'Profit over cost', "Owners' return"], [(n, m(d['noi']), pc(d['yoc']), "Loses money" if isinstance(d['irr'], str) or d['irr'] < 0 else pc(d['irr'])) for n, d, _ in F['cases']], (1, 2, 3))}
@@ -103,19 +108,19 @@ Nothing is funded and nobody has been asked.
 
 ## Steps
 
-{table(['When', 'Step', 'Go on only if'], [('2027 to mid-2028', 'Test hall in a rented warehouse', 'Greens sell at $7 a lb or more, at 80 kg a m²'), ('2027 to 2029', 'Contracts, land, rezoning, utility letters', 'Most of the greens are under contract'), ('2028 to 2029', 'Design and full-scale fire test of loaded racks', 'The fire official accepts tall halls'), ('2030', 'Close the loan, dig', 'Costs hold within 10%'), ('2033', 'Market opens, first halls planted', ''), ('2036', 'Full harvest', '')])}
+{table(['When', 'Step', 'Go on only if'], [('2027 to mid-2028', 'Test hall in a rented warehouse', f"Yield times price beats the plan by a fifth: greens near ${M['be2']:.2f} a lb at {MX['greens_y']:.0f} kg a m², or cheaper at higher yields"), ('2027 to 2029', 'Contracts, land, rezoning, utility letters', 'Most of the greens are under contract'), ('2028 to 2029', 'Design and full-scale fire test of loaded racks', 'The fire official accepts tall halls'), ('2030', 'Close the loan, dig', 'Costs hold within 10%'), ('2033', 'Market opens, first halls planted', ''), ('2036', 'Full harvest', '')])}
 ## People and jobs
 
 {table(['', 'Full-time jobs'], [('Farm crews', f"{J['by']['Farm']:.0f}"), ('Growers, food safety, sales, technicians, management', f"{J['by']['Farm office']:.0f}"), ('Plant operators, repairs, security, teaching', f"{J['by']['Building']:.0f}"), ('Supermarket, stalls, kitchens, lab, food bank', f"{J['by']['Tenants']:.0f}"), ('Delivery drivers', f"{J['by']['Contractors']:.0f}"), ('**Total**', f"**{J['total']:.0f}**")], (1,))}
 Building it takes about {BJ['craft_hours']/1e6:.2f} million craft hours, an average of {round(BJ['avg'], -1):.0f} workers on site for four years.
 
-**The crew size is the weakest number in this plan.** It needs each worker to be {LQ['ratio']:.1f} times as productive as the plan for {L('aero', "AeroFarms' Virginia farm")}. At their rate the farm would need about {round(LQ['need'], -1):.0f} people, and profit would drop to {m(CASE["Staffed at AeroFarms' Virginia rate"]['noi'])}, too little to pay the loan. The test hall must prove it.
+**The crew size is the weakest number in this plan.** It needs each worker to be {LQ['ratio']:.1f} times as productive as the plan for {L('aero', "AeroFarms' Virginia farm")}. At their rate the farm would need about {round(LQ['need'], -1):.0f} people, and it would lose about {ARO} a year before any loan payment. The test hall must prove it.
 
 Hire the head grower, the food safety lead and the sales lead during the test hall.
 
 ## Main risks
 
-{table(['Risk', 'What we do about it'], [('Greens price falls 15%', f"Profit drops to {m(CASE['Greens price 15% lower']['noi'])} and owners lose money. Fix prices in contracts before building"), ('Yield comes in low', f"A varied salad list already averages {MX['greens_y']:.0f} kg per m², not 82.5. Grow more lettuce, sign higher prices for the rest, and prove both for a year in the test hall"), ('The farm needs more workers than planned', 'Time every task in the test hall. Buy the cranes and packing line only after that'), ('Fire rules block 17-tier halls', 'Test first. Fallback is 5 m halls, which lose money at high-rise prices'), ('Power, gas, water or sewer cannot serve the site', 'Letters from all four before land'), ('The town says no to a tower', f"The tallest building in the county is {L('numc', '91 m')}, in the same hamlet. This one is 151 m. Look at denser towns too"), ('Plant disease', 'Halls are sealed from each other; water loops are split by mechanical floor')])}
+{table(['Risk', 'What we do about it'], [('Greens price falls 15%', f"The plan already falls short of its loan, and profit would drop to {m(CASE['Greens price 15% lower']['noi'])}. Fix prices in contracts before building"), ('Yield comes in low', f"At 20% less, profit is {m(CASE[[c for c in CASE if c.startswith('Yield 20% lower')][0]]['noi'])}. Grow more lettuce, sign higher prices for the rest, and prove both for a year in the test hall"), ('The farm needs more workers than planned', 'Time every task in the test hall. Buy the cranes and packing line only after that'), ('Fire rules block 17-tier halls', 'Test first. Fallback is 5 m halls, which lose money at high-rise prices'), ('Power, gas, water or sewer cannot serve the site', 'Letters from all four before land'), ('The town says no to a tower', f"The tallest building in the county is {L('numc', '91 m')}, in the same hamlet. This one is 151 m. Look at denser towns too"), ('Plant disease', 'Halls are sealed from each other; water loops are split by mechanical floor')])}
 ## What has not been done
 
 No architect, engineer, code official, grower, lender or buyer has reviewed this. The parcel is made up. Prices marked as estimates in the workbook are judgment. This is not investment advice.
@@ -128,8 +133,9 @@ PAGES = [("01-overview", "Overview", f"""The name comes from espalier, the old c
 
 1. **First try: ordinary 5 m floors.** Seven tiers a floor, with tomato floors behind glass near the top. It cost $612 million and earned 3.4% on cost.
 2. **Sun study.** Glass walls give a tall hall about a third of the light tomatoes need. The vines moved to the podium roof, where they get nearly all of it in summer.
-3. **Tall halls.** Ten-metre rooms with 17 tiers and cranes need half the slabs and far fewer aisles. Growing surface rose by {(sum(F['canopy'].values())/77000-1)*100:.0f}% for about the same money. Profit over cost more than doubled, to {pc(M['yoc'])}.
-4. **A way out.** Those tall halls also turned out to be the reusable part. One becomes two lab floors or three floors of homes.
+3. **Tall halls.** Ten-metre rooms with 17 tiers and cranes need half the slabs and far fewer aisles. Growing surface rose by {(sum(F['canopy'].values())/77000-1)*100:.0f}% for about the same money. On the yields we used then, profit over cost doubled, from 3.4% to {pc(OLD['yoc'])}.
+4. **Honest yields.** Counting eight kinds of greens one by one, instead of using one published average, cut profit over cost to {pc(M['yoc'])}.
+5. **A way out.** Those tall halls also turned out to be the reusable part. One becomes two lab floors or three floors of homes.
 """),
 ("02-sun-and-glass", "Sun and glass", f"""All sums are for latitude 40.7 north, with typical monthly sunshine for the New York area. Swap in a weather file before real design.
 
@@ -156,7 +162,7 @@ For leafy greens in a building, yes.
 - **Water.** A 2025 review puts lettuce at {L('review', 'about 140 g grown per litre')}, or 7 litres a kg. Here the crops breathe out {W['transpired']:.0f} million litres a year and the cooling coils catch about {W['condensate']:.0f} million of it for reuse.
 - **Weight.** No soil means racks average {5.1} kPa across the hall, well under the floor's 12.
 - **Cleanliness.** No soil pests, so no need for the pesticides the thesis worried about.
-- **The price is power.** Published farms use {L('energy', '10 to 18 kWh a kg')}. This design counts on {E['per_kg_greens_grid']:.1f}. That is good, not normal.
+- **The price is power.** Published farms use {L('energy', '10 to 18 kWh a kg')}. This design counts on {E['per_kg_greens_grid']:.1f}. That is near the low end.
 
 ## Watering
 
@@ -184,12 +190,12 @@ Each line is one hall for a year. "After paying for space" takes off {cr.CHARGE*
 
 The last column assumes one farm could win {cr.SHARE*100:.0f}% of what the New York metro area eats of that crop. For small crops the amount eaten is a guess.
 
-## What it did to the pro forma
+## How it feeds the pro forma
 
-The base plan uses one yield for all greens, 82.5 kg per m² a year, the middle of the published range. The crop list averages **{MX['greens_y']:.1f} kg** at **${MX['greens_price']:.2f}** a lb instead of ${M['price']:.2f}.
+The base plan uses this crop list: **{MX['greens_y']:.1f} kg** of greens per m² a year at **${MX['greens_price']:.2f}** a lb. The first version used one published average, 82.5 kg, for every kind of green. That made the farm look twice as profitable.
 
-{table(['Plan', 'Greens, kg per m²', 'Net price a lb', 'Profit a year', 'Profit over loan payment'], [('Base plan', '82.5', f"${M['price']:.2f}", m(M['noi']), f"{M['dscr']:.2f}x"), ('Varied list, crop by crop', f"{MX['greens_y']:.1f}", f"${MX['greens_price']:.2f}", m(VAR['noi']), f"{VAR['dscr']:.2f}x"), ('Almost all lettuce', f"{MB['greens_y']:.1f}", f"${MB['greens_price']:.2f}", m(LET['noi']), f"{LET['dscr']:.2f}x")], (1, 2, 3, 4))}
-Below 1.0 the farm cannot pay its loan. So 82.5 kg should be read as a target that only head lettuce reaches here.
+{table(['Plan', 'Greens, kg per m²', 'Net price a lb', 'Profit a year', 'Profit over loan payment'], [('Base plan, crop by crop', f"{MX['greens_y']:.1f}", f"${MX['greens_price']:.2f}", m(M['noi']), f"{M['dscr']:.2f}x"), ('Almost all lettuce', f"{MB['greens_y']:.1f}", f"${MB['greens_price']:.2f}", m(LET['noi']), f"{LET['dscr']:.2f}x"), ('First version, one average', '82.5', '$7.05', m(OLD['noi']), f"{OLD['dscr']:.2f}x")], (1, 2, 3, 4))}
+Below 1.0 the farm cannot pay its loan. Only head lettuce comes near 82.5 kg here.
 
 ## How a yield is checked
 
@@ -209,14 +215,14 @@ Days for lettuce, spinach, microgreens, herbs, vines and mushrooms rest on these
 ## The greens, hall by hall
 
 {table(['Crop', 'Halls', 'Sold, lb a year'], [(n, h, n0(round(v, -3))) for n, h, v in PR['plan']], (1, 2))}
-This is a planting plan, with every hall at the same average yield. Real yields differ: spinach is slower than lettuce. Any hall can switch crops within weeks.
+Each crop has its own yield, from the [crop model](03b-crops.md). Any hall can switch crops within weeks. For four of them, chard, mustards, bok choy and basil, this list grows more than the region is likely to buy, so more lettuce may have to take their place.
 
 ## Where the greens go
 
 {table(['Buyer', 'Share', 'Lb a year'], [(n, f"{PR['channels'][k]/PC['greens']['sold']*100:.0f}%", mm(PR['channels'][k])) for n, k in (('Grocery chains, packed', 'grocery'), ('Restaurants, schools, hospitals', 'food_service'), ('The supermarket downstairs', 'own_store'), ('Food banks, at cost', 'food_bank'))], (1, 2))}
 - **Packs.** Grocers would take about {n0(round(PT['packs_day'], -3))} five-ounce packs a day. That is the real test of this business.
 - **Share of the county.** The greens equal {PT['nassau']*100:.0f}% of what {L('nassaupop', "Nassau County's 1.4 million people")} eat. One building cannot win that much of one county, so it must also sell in Queens, Brooklyn and Suffolk.
-- **Trucks.** Three or four truckloads leave each day.
+- **Trucks.** Two or three truckloads leave each day.
 - **Food banks.** {mm(PR['channels']['food_bank'])} lb a year. By the usual 1.2 lb a meal that counts as {mm(PT['meals'])} meals, but only by weight.
 - **Loss.** About {mm(PT['waste'])} lb is trimmed or unsold each year. It goes to the digester or to compost.
 
@@ -346,11 +352,11 @@ These are hand formulas. A structural engineer must redo them.
 
 This plan sells about {k2(LQ['ours'])} lb for each farm-company job. AeroFarms' Virginia farm was announced at {L('aero', 'more than 3 million lb a year')} and {L('aerojobs', '158 jobs')}, or about {k2(LQ['theirs'])} lb a job. So this farm must be **{LQ['ratio']:.1f} times as productive per worker**, thanks to cranes, taller halls and packing machines.
 
-If it were staffed at their rate, it would need about {round(LQ['need'], -1):.0f} people. Operating profit would drop to {m(CASE["Staffed at AeroFarms' Virginia rate"]['noi'])} a year, too little to pay the loan. More jobs and a working business pull against each other here. The test hall has to prove the crew size as well as the yield.
+If it were staffed at their rate, it would need about {round(LQ['need'], -1):.0f} people. The farm would lose about {ARO} a year before any loan payment. More jobs and a working business pull against each other here. The test hall has to prove the crew size as well as the yield.
 
 ## Hiring over time
 
-{table(['Year', 'Farm company jobs', 'What is happening'], [('2032', '27', 'Growers, engineers and trainers hired early'), ('2033', '189', 'Market opens, first halls planted'), ('2034', '266', '70% of full harvest'), ('2035', '300', '90%'), ('2036', '317', 'Full')], (1,))}
+{table(['Year', 'Farm company jobs', 'What is happening'], [('2032', HR(0, .3), 'Growers, engineers and trainers hired early'), ('2033', HR(.5125, .8), 'Market opens, first halls planted'), ('2034', HR(.775, 1), '70% of full harvest'), ('2035', HR(.925, 1), '90%'), ('2036', HR(1, 1), 'Full')], (1,))}
 ## Building it
 
 - About {BJ['craft_hours']/1e6:.2f} million hours of craft work, or {round(BJ['craft'], -1):.0f} jobs lasting one year.
@@ -428,12 +434,12 @@ A concept for a 151 m farm tower with a supermarket and marketplace at its feet,
 
 ## At a glance
 
-{table(['', ''], [('Height', '151 m, as tall as 30 storeys'), ('Growing surface', f"{sum(F['canopy'].values())/4047:.0f} acres stacked on a four-acre site"), ('Food', f"{M['sold']/1e6:.1f} million lb a year, including greens for about {n0(ge)} people"), ('Power', f"{E['total']:.0f} million kWh a year, {E['chp']/E['total']*100:.0f}% from its own gas engines, {E['pv']/E['total']*100:.0f}% from solar"), ('Water', f"{K3(W['gpd'])} gallons a day from the city, {K3(W['well']*1e6/365/3.785)} from a small well, {K3(W['sewer_gpd'])} to the sewer"), ('Jobs', f"About {J['total']:.0f} full-time, {J['own']:.0f} of them on the farm's payroll"), ('Cost', m(M['t26'])+' in 2026 dollars'), ('Operating profit', m(M['noi'])+' in a full year, before loan payments'), ('Return to owners', f"{pc(M['irr'])} a year in the base plan, {pc(CASE['Grants cover 15%, loan at 5.25%']['irr'])} with grants and cheap loans")])}
+{table(['', ''], [('Height', '151 m, as tall as 30 storeys'), ('Growing surface', f"{sum(F['canopy'].values())/4047:.0f} acres stacked on a four-acre site"), ('Food', f"{M['sold']/1e6:.1f} million lb a year, including greens for about {n0(ge)} people"), ('Power', f"{E['total']:.0f} million kWh a year, {E['chp']/E['total']*100:.0f}% from its own gas engines, {E['pv']/E['total']*100:.0f}% from solar"), ('Water', f"{K3(W['gpd'])} gallons a day from the city, {K3(W['well']*1e6/365/3.785)} from a small well, {K3(W['sewer_gpd'])} to the sewer"), ('Jobs', f"About {J['total']:.0f} full-time, {J['own']:.0f} of them on the farm's payroll"), ('Cost', m(M['t26'])+' in 2026 dollars'), ('Operating profit', f"{m(M['noi'])} in a full year, {M['dscr']*100:.0f}% of the loan payment"), ('Return to owners', f"None in the base plan. {pc(BESTC['irr'])} a year if everything goes right")])}
 ## What we found
 
-- **It runs at a profit, but it is a poor investment without help.** The same racks in a tall warehouse cost about half as much.
+- **It covers its running costs, not its loan.** Greens would have to net ${M['be2']:.2f} a lb instead of ${M['price']:.2f}. The same racks in a tall warehouse cost about half as much.
 - **An average American town does not need a tower.** One low building for about {m(M['town'])} would grow the salad crops for 11,000 people.
-- **Lettuce carries the farm.** Of {len(cr.C)} crops modeled from seed to harvest, few pay for their space. A varied list yields {MX['greens_y']:.0f} kg per m², not the 82.5 in the base plan, and then the loan cannot be paid.
+- **Lettuce carries the farm.** Of {len(cr.C)} crops modeled from seed to harvest, few pay for their space. The planned list averages {MX['greens_y']:.0f} kg per m² of greens a year.
 - **Lamps cannot feed people calories.** A full diet grown indoors would take about {C['kwh_day']:.0f} kWh a person a day.
 - **Sun belongs on the roof.** Glass walls bring a stacked hall about a third of the light tomatoes need.
 - **An on-site plant pays here.** The farm needs power and cooling around the clock, and engines give both.
@@ -462,11 +468,11 @@ Espalier is a concept. "Checked" means a script passes. It does not mean the des
 ## Draft: real numbers, weak footing
 
 - **Prices.** Building cost, racks and most unit prices are estimates. The Inputs sheet marks which have a source.
-- **Yield.** 82 kg a m² a year is inside the published range, but no farm has shown it at this scale for years on end. Our own crop-by-crop count gives {MX['greens_y']:.0f} kg for a varied list.\n- **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
-- **Energy per kg.** Better than most published farms. It rests on lamps near the best sold today.
-- **Greens price.** The model sells about 15 million lb a year at $7.05 on average. No buyer has agreed.
+- **Yield.** {MX['greens_y']:.0f} kg of greens a m² a year is at the low end of the published range, but no farm has shown it at this scale for years on end.\n- **Crop library.** Growing days mostly have a source. Most yields, prices, labor hours and market sizes are estimates. Plant shapes show size and timing, not botany.
+- **Energy per kg.** Near the low end of published farms. It rests on lamps near the best sold today.
+- **Greens price.** The model sells about {PC['greens']['sold']/1e6:.0f} million lb a year at ${M['price']:.2f} on average. No buyer has agreed.
 - **Structure.** Hand formulas. No computer model, no earthquake check, no soil borings.
-- **Crew size.** Each worker must sell 2.8 times as much as at the best-documented large farm.\n- **Water.** Monthly balance from rules of thumb and average temperatures. Peak-day flow, water quality and utility capacity are not checked.\n- **Well.** No test well, no water sample, and no word from the county or town.\n- **Roof airflow.** Twelve coolers stand close together behind a screen. Nobody has checked that they do not breathe their own warm air.
+- **Crew size.** Each worker must sell {LQ['ratio']:.1f} times as much as at the best-documented large farm.\n- **Water.** Monthly balance from rules of thumb and average temperatures. Peak-day flow, water quality and utility capacity are not checked.\n- **Well.** No test well, no water sample, and no word from the county or town.\n- **Roof airflow.** Twelve coolers stand close together behind a screen. Nobody has checked that they do not breathe their own warm air.
 - **Weather.** Typical monthly sun, not a full-year weather file.
 - **Site.** The parcel is made up. Water, gas and power service are guesses.
 

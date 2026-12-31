@@ -91,17 +91,17 @@ Each line is one hall for a year. "After paying for space" takes off 8.5% a year
 
 The last column assumes one farm could win 5% of what the New York metro area eats of that crop. For small crops the amount eaten is a guess.
 
-## What it did to the pro forma
+## How it feeds the pro forma
 
-The base plan uses one yield for all greens, 82.5 kg per m² a year, the middle of the published range. The crop list averages **62.6 kg** at **$6.26** a lb instead of $7.05.
+The base plan uses this crop list: **62.6 kg** of greens per m² a year at **$6.26** a lb. The first version used one published average, 82.5 kg, for every kind of green. That made the farm look twice as profitable.
 
 | Plan | Greens, kg per m² | Net price a lb | Profit a year | Profit over loan payment |
 | --- | ---: | ---: | ---: | ---: |
-| Base plan | 82.5 | $7.05 | $45 million | 1.56x |
-| Varied list, crop by crop | 62.6 | $6.26 | $23 million | 0.78x |
-| Almost all lettuce | 69.3 | $6.59 | $30 million | 1.05x |
+| Base plan, crop by crop | 62.6 | $6.26 | $22 million | 0.74x |
+| Almost all lettuce | 69.3 | $6.59 | $29 million | 1.01x |
+| First version, one average | 82.5 | $7.05 | $44 million | 1.52x |
 
-Below 1.0 the farm cannot pay its loan. So 82.5 kg should be read as a target that only head lettuce reaches here.
+Below 1.0 the farm cannot pay its loan. Only head lettuce comes near 82.5 kg here.
 
 ## How a yield is checked
 
